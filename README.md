@@ -159,6 +159,7 @@ We follow an iterative release cadence with standalone testable builds for each 
 | :--- | :--- |
 | **Open Asset** | `Double Click` or `Space` on selected asset card |
 | **Quick Look** | `Space` on the selected file opens a small floating window over the grid with its viewer (audio and video start playing), `Space` or `Esc` closes it, the arrow keys move through the folder and the window follows, `Enter` or double-click opens the full viewer |
+| **Hover preview** | Rest the pointer on a video, audio, PDF, GIF / WebP or folder tile and it plays inside the tile; the strip along the bottom scrubs (pointer position = time), the mouse wheel over the strip steps one frame. Settings > Hover preview |
 | **Shortcut list** | `?` or `F1` shows every shortcut in the app, `Esc` closes it |
 | **Grid Resize** | `Ctrl + Mouse Wheel` (Large icons view only) |
 | **Move the selection** | `Arrow keys` in the folder view, `Home` / `End` for first / last, `Page Up` / `Page Down` a screen at a time |

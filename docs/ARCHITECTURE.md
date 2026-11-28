@@ -260,6 +260,7 @@ Local_WebFileBrowser_Tauri/
 │   │   ├── FolderIcon.jsx         # One folder's icon: user pick, Windows custom icon or default
 │   │   ├── FolderIconPicker.jsx   # "Change icon" dialog (library, my icons, search)
 │   │   ├── HdrExrInspector.jsx    # 360° skybox, EV grade, eyedropper, false color
+│   │   ├── HoverPreview.jsx       # Empty box over a tile's picture where its hover preview plays (video, audio, sequence, PDF, GIF, folder pictures)
 │   │   ├── Header.jsx             # Search bar, filter pills (icon + text when they fit, icons only when not), settings
 │   │   ├── ImageViewer.jsx        # 2D pan/zoom image & texture viewer
 │   │   ├── PdfViewer.jsx          # Continuous-scroll PDF viewer (pdf.js)
@@ -275,6 +276,7 @@ Local_WebFileBrowser_Tauri/
 │   │   ├── TextureSetModal.jsx    # "View as texture set": a material's maps side by side (opt-in)
 │   │   └── Viewport3D.jsx         # Three.js 3D viewport (PBR, wireframe, clay, MatCaps, turntable)
 │   ├── styles/
+│   │   ├── hover-preview.css      # Hover preview overlay: scrub strip, playhead, chips, hover bar moving above the strip
 │   │   └── index.css              # Colour scheme design system (dark, dark gray, true black, light)
 │   ├── hooks/
 │   │   └── useQuickLook.js        # Space / Esc for the Quick Look floating window
@@ -286,6 +288,8 @@ Local_WebFileBrowser_Tauri/
 │   │   ├── folderIconLibrary.js   # Built-in folder icon set (ids are saved in user settings)
 │   │   ├── folderIconStore.js     # Folder icon state hook, context and Windows-icon lookup
 │   │   ├── formatHelpers.js       # File category resolution & formatting utilities
+│   │   ├── hoverPreview.js        # Hover preview: settings, which tiles play, the per-tile pointer controller (dwell, scrub strip, wheel step)
+│   │   ├── hoverEngines.js        # Hover preview players: video, audio (Web Audio grains), image sequence, PDF, GIF / WebP, folder pictures (loaded on first hover)
 │   │   ├── imageDecoder.js        # TIFF/TGA client-side buffer decoding
 │   │   ├── gridSelection.js       # Multi-select helpers for the folder grid and Details list (Ctrl / Shift click, box select)
 │   │   ├── matcaps.js             # Procedural MatCap textures and shared materials for the 3D viewport
@@ -394,7 +398,7 @@ git remote set-url origin https://github.com/rajhansgithub/CG_Artist_File_Browse
 
 All agents (**Antigravity**, **Claude Code**) and human contributors must strictly adhere to **Semantic Versioning (`MAJOR.MINOR.PATCH`)** when determining the next release version.
 
-**Current release version:** `1.26.0`
+**Current release version:** `1.27.0`
 
 `npm run version:check` (also run in CI) fails unless `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and the line above all carry the same plain `MAJOR.MINOR.PATCH` version.
 

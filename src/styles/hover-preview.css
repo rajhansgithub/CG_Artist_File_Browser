@@ -1,0 +1,209 @@
+/* Hover preview: a tile that plays while the pointer rests on it (utils/hoverPreview.js, components/HoverPreview.jsx).
+   Everything inside .hp-host is built by hand while a tile is hovered and removed when it ends. The host sits over the
+   tile's picture and never takes the pointer, so clicks, drags and the right-click menu reach the tile as before.
+   Colours come from the same tokens as the tile badges and chips; the played part is in the accent colour. */
+
+.hp-host {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  --hp-p: 0;
+  --hp-x: 0;
+  --hp-bx: -50%;
+}
+
+.hp-host > * {
+  pointer-events: none;
+}
+
+.hp-media {
+  position: absolute;
+  inset: 0;
+}
+
+/* The line along the top of the tile that fills while the pointer rests before it starts */
+.hp-dwell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 4;
+  transition: opacity 0.2s ease;
+}
+
+.hp-host[data-phase='on'] .hp-dwell {
+  opacity: 0;
+}
+
+/* The scrub strip: a row of ticks over a dark fade. Its height is the scrub zone, max(34px, 28% of the tile). */
+.hp-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: max(34px, 28%);
+  padding: 0 8px 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.62));
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 3;
+}
+
+.hp-strip[hidden] {
+  display: none;
+}
+
+.hp-host[data-phase='on'] .hp-strip {
+  opacity: 1;
+}
+
+.hp-strip-label {
+  font: 800 9px/12px var(--font-sans);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.hp-host[data-instrip] .hp-strip-label {
+  color: var(--accent);
+}
+
+.hp-ticks {
+  position: relative;
+  height: 9px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 2px, transparent 2px 5px);
+  transition: height 0.2s ease;
+}
+
+.hp-host[data-instrip] .hp-ticks {
+  height: 15px;
+}
+
+/* The played part of the ticks */
+.hp-lit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--hp-p) * 100%);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 2px, transparent 2px 5px);
+}
+
+/* A few pages or pictures: one tick each */
+.hp-ticks.seg {
+  display: flex;
+  gap: 3px;
+  background: none;
+}
+
+.hp-ticks.seg i {
+  flex: 1;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.34);
+  transition: background 0.12s ease;
+}
+
+.hp-ticks.seg i.on {
+  background: var(--accent);
+}
+
+/* The playhead: a line at the pointer while scrubbing, with a pill that shows the time near the top of the tile */
+.hp-playhead {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--hp-x) * 100%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  z-index: 3;
+}
+
+.hp-host[data-mode='scrub'] .hp-playhead,
+.hp-host[data-mode='step'] .hp-playhead {
+  display: block;
+}
+
+.hp-bubble {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  transform: translateX(var(--hp-bx));
+  height: 20px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #ffffff;
+  font: 700 10.5px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* PLAY / SCRUB next to the badge, and the time at the top right (left of the star and A / B marks) */
+.hp-chip {
+  position: absolute;
+  top: 8px;
+  height: 20px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  font: 600 10px var(--font-sans);
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 3;
+}
+
+.hp-chip[hidden] {
+  display: none;
+}
+
+.hp-host[data-phase='on'] .hp-chip {
+  opacity: 1;
+}
+
+.hp-mode {
+  left: var(--hp-chip-left, 8px);
+}
+
+.hp-host[data-mode='scrub'] .hp-mode,
+.hp-host[data-mode='step'] .hp-mode {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.hp-time {
+  right: calc(8px + var(--hp-marks, 0) * 26px);
+}
+
+/* While a tile plays, the strip owns the bottom edge. The hover bar moves up to sit just above it, so every
+   button stays usable, and the name chip steps aside. */
+.asset-card .card-preview .card-actions {
+  transition: opacity 0.12s ease, transform 0.12s ease, bottom 0.15s ease;
+}
+
+.asset-card[data-hp='on'] .card-actions {
+  bottom: calc(max(34px, 28%) + 6px);
+}
+
+.asset-card[data-hp='on'] .card-meta {
+  opacity: 0;
+}

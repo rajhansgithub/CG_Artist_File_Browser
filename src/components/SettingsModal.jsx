@@ -5,6 +5,32 @@ import { THEMES } from '../utils/themes.js';
 import { AchievementSettings } from './AchievementsScreen.jsx';
 import UpdateSection from './UpdateSection.jsx';
 import { useExternalApps, addExternalApp, removeExternalApp, scanExternalApps } from '../utils/externalAppStore.js';
+import { DWELL_CHOICES, setHoverPreviewSettings, useHoverPreviewSettings } from '../utils/hoverPreview.js';
+
+// A row of choices where one is on, like the colour scheme buttons
+function ChoiceRow({ label, choices, value, onChange }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+      <span style={{ fontSize: 12, color: 'var(--text-secondary)', minWidth: 150 }}>{label}</span>
+      {choices.map((choice) => (
+        <button
+          key={String(choice.value)}
+          className={value === choice.value ? 'btn-primary' : 'btn-secondary'}
+          onClick={() => onChange(choice.value)}
+          aria-pressed={value === choice.value}
+        >
+          {choice.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const ON_OFF = [
+  { value: true, label: 'On' },
+  { value: false, label: 'Off' }
+];
+const DWELL_LABELS = { 0: 'Instant', 250: '250 ms', 600: '600 ms' };
 
 export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, onOpenGuide, onOpenAchievements }) {
   const [blenderPath, setBlenderPath] = useState('');
@@ -15,6 +41,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
   const [appPath, setAppPath] = useState('');
   const [appName, setAppName] = useState('');
   const [saving, setSaving] = useState(false);
+  const hoverPreview = useHoverPreviewSettings();
 
   useEffect(() => {
     if (isOpen) {
@@ -168,6 +195,40 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
                 </button>
               ))}
             </div>
+          </div>
+
+          <div style={{ height: 1, background: 'var(--border-subtle)' }} />
+
+          {/* Hover preview: rest the pointer on a video, audio file, PDF or sequence tile and it plays in the tile */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>
+              Hover preview
+            </label>
+            <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+              Rest the pointer on a video, audio file, PDF, image sequence, animated picture or folder tile and it plays inside the tile. The strip along the bottom scrubs.
+            </div>
+            <ChoiceRow
+              label="Play on hover"
+              choices={ON_OFF}
+              value={hoverPreview.enabled}
+              onChange={(enabled) => setHoverPreviewSettings({ enabled })}
+            />
+            {hoverPreview.enabled && (
+              <>
+                <ChoiceRow
+                  label="Sound for audio files"
+                  choices={ON_OFF}
+                  value={hoverPreview.sound}
+                  onChange={(sound) => setHoverPreviewSettings({ sound })}
+                />
+                <ChoiceRow
+                  label="Wait before it starts"
+                  choices={DWELL_CHOICES.map((value) => ({ value, label: DWELL_LABELS[value] }))}
+                  value={hoverPreview.dwell}
+                  onChange={(dwell) => setHoverPreviewSettings({ dwell })}
+                />
+              </>
+            )}
           </div>
 
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />

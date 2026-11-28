@@ -39,8 +39,10 @@ import {
   useJustifiedGrid
 } from '../utils/gridVirtual';
 import { MAX_ASPECT, MIN_ASPECT, knownAspect, rememberAspect } from '../utils/tileAspects';
+import { hoverKind } from '../utils/hoverPreview';
 import DetailsView from './DetailsView';
 import FolderIcon from './FolderIcon';
+import HoverPreview from './HoverPreview';
 import { FileLabelPopover } from './LabelPanels';
 
 // Tags shown on a card; the rest are counted
@@ -224,15 +226,11 @@ function AssetCard({
     // a thumbnail that is already waiting or decoding for this card.
   }, [item.path, item.isDirectory, thumbUrl]);
 
-  const marks = (
-    <CardMarks
-      item={item}
-      isFavorite={isFavorite}
-      onToggleFavorite={onToggleFavorite}
-      isA={isComparableItem(item) && compareAssetA?.path === item.path}
-      isB={isComparableItem(item) && compareAssetB?.path === item.path}
-    />
-  );
+  const isA = isComparableItem(item) && compareAssetA?.path === item.path;
+  const isB = isComparableItem(item) && compareAssetB?.path === item.path;
+  const marks = <CardMarks item={item} isFavorite={isFavorite} onToggleFavorite={onToggleFavorite} isA={isA} isB={isB} />;
+  // Hover preview: what this tile plays when the pointer rests on it, if anything (utils/hoverPreview.js)
+  const markCount = (isA ? 1 : 0) + (isB ? 1 : 0) + (isFavorite ? 1 : 0);
   const labelColor = getLabelColor(label?.color);
   const tags = label?.tags || [];
   const check = isSelected && (
@@ -269,6 +267,14 @@ function AssetCard({
           )}
           {check}
           {marks}
+          <HoverPreview
+            item={item}
+            kind={hoverKind(item, showPeek ? peekUrls.length : 0)}
+            cardRef={cardRef}
+            fit="cover"
+            peekUrls={peekUrls}
+            markCount={markCount}
+          />
 
           <div className="card-actions">
             <button
@@ -392,6 +398,15 @@ function AssetCard({
             {isLoadingThumb && <div className="card-loading">Loading...</div>}
           </div>
         )}
+
+        {/* What this tile plays while the pointer rests on it: video, audio, sequence, PDF, animated picture */}
+        <HoverPreview
+          item={item}
+          kind={hoverKind(item)}
+          cardRef={cardRef}
+          fit={showWhole ? 'contain' : 'cover'}
+          markCount={markCount}
+        />
 
         {/* Hover bar: open, set as A or B for Compare, open in its app, reveal, star, colour and tags */}
         <div className="card-actions">

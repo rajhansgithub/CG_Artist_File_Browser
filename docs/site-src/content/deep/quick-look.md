@@ -32,3 +32,14 @@ Quick Look is also a quick way to check a clip. Drag along the scrubber under a 
 ![Dragging the scrubber in a Quick Look video](media:quick-look-scrub.gif "Drag the scrubber to move through the clip")
 
 Audio files can be scrubbed by dragging as well.
+
+## Hover preview
+
+You do not need `Space` for a quick check. Rest the pointer on a video, audio file, PDF, animated GIF or WebP, or a folder with pictures in it, and the tile plays by itself after a short wait. A thin line at the top of the tile fills while it waits. Move off the tile and it stops and shows its picture again. The window and the tiles never play at the same time: opening Quick Look stops the tile.
+
+- **Scrub strip**: the bottom of a playing tile is the scrub strip, a row of small ticks. Put the pointer in it and the playback pauses; the pointer's position along the strip is the time, and a small bubble shows the timecode. Move the pointer back up and the tile plays on from there.
+- **Mouse wheel**: turn the wheel over the strip to step one frame (a page or a picture for PDFs and folders). Anywhere else on the tile the wheel scrolls the folder as usual.
+- **Hover bar**: while a tile plays, its row of buttons (open, A, B, star and so on) moves up to sit just above the strip, and the file name steps aside. Every button still works.
+- **Arrow keys** are not used by the preview. They keep moving the selection in the folder.
+
+Pressing the mouse button on a tile stops its preview, so clicking, double-clicking, dragging a file out and the right-click menu work as they always did. Nothing starts while you box-select. Settings > Hover preview turns the feature off, turns the sound off for audio files and sets the wait. See [Settings and themes](@deep/settings-themes#hover-preview).

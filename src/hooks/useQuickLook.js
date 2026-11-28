@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { isQuickLookItem, isTextEntryTarget } from '../utils/quickLook';
+import { stopHoverPreview } from '../utils/hoverPreview';
 
 // A focused button would also be pressed when Space is released, so focus is dropped first
 function dropButtonFocus(target) {
@@ -37,6 +38,8 @@ export function useQuickLook({ viewMode, previewOpen, setPreviewOpen, selectedAs
         e.preventDefault();
         e.stopImmediatePropagation();
         dropButtonFocus(e.target);
+        // A tile playing under the pointer would play on beside the window (audio especially)
+        stopHoverPreview();
         s.setPreviewOpen(true);
       }
     };

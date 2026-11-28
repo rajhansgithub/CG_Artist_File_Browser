@@ -2,11 +2,11 @@
 title: Release notes
 layer: shared
 nav: Release notes
-summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.26.0.
+summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.27.0.
 order: 2
 ---
 
-The current version is **1.26.0**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+The current version is **1.27.0**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
 
 ## Folders, network and navigation
 
@@ -33,6 +33,8 @@ The current version is **1.26.0**. This list groups the changes by what you see 
 
 - Multi-select with `Ctrl` and `Shift`, box selection, and a right-click menu.
 - Quick Look with `Space`: a floating preview that follows the arrow keys and can scrub video.
+- Hover preview: rest the pointer on a tile and it plays inside the tile. Videos, audio files (with sound), PDFs (page by page), animated GIF and WebP files, and folders (cycling through the pictures inside) all play, and so do image sequences wherever one is shown as a single tile. A thin line at the top fills while it waits to start.
+- Scrub with the strip along the bottom of a playing tile: the pointer's position is the time, and the mouse wheel steps one frame, page or picture. Move the pointer back up and it plays on from there. Settings > Hover preview turns it off, turns the sound off and sets how long it waits (instant, 250 ms or 600 ms). Only one tile plays at a time, and nothing starts while you click, drag or box select.
 - Colour labels and tags for files and folders, with a label filter.
 - Custom folder icons from a CG library, plus your own PNG, SVG, ICO, WebP and JPG files.
 - Send to apps from the right-click menu.
