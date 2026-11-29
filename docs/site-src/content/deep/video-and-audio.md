@@ -21,6 +21,8 @@ MP4, MOV, WebM, MKV and AVI files open in the video player. The bar under the pi
 
 You can also drag the scrubber in Quick Look, and the video keeps playing while you scrub. See [Quick Look](@deep/quick-look).
 
+In the folder view, resting the pointer on a video tile plays it right in the tile, and the strip along the bottom scrubs it. Videos play silently there. See [Hover preview](@deep/quick-look#hover-preview).
+
 ## Audio
 
 WAV, MP3, OGG, FLAC, AAC, AIFF and M4A open in the audio player, with a waveform and the file properties.
@@ -30,3 +32,4 @@ WAV, MP3, OGG, FLAC, AAC, AIFF and M4A open in the audio player, with a waveform
 - **Seamless loop** (`L`) repeats the file without a gap, which is useful for checking game loops.
 - **Pitch** changes the pitch in semitones without changing the speed. Click the value to reset it to 0.
 - Previous and next move through the folder; stop returns to the start.
+- **Hover preview**: resting the pointer on an audio tile plays it with sound (switch the sound off in Settings > Hover preview). The tile shows a waveform with the played part lit, and the strip along the bottom scrubs with short bursts of sound. See [Hover preview](@deep/quick-look#hover-preview).

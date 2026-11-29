@@ -62,6 +62,14 @@ export const SHORTCUT_GROUPS = [
     ]
   },
   {
+    // utils/hoverPreview.js (the strip along the bottom of a tile that is playing). Arrow keys are not used here:
+    // they keep moving the selection.
+    title: 'Hover preview',
+    items: [
+      { keys: [['Mouse wheel']], action: 'On the strip along the bottom of a playing tile: step one frame, page or picture' }
+    ]
+  },
+  {
     // ImageViewer.jsx, TxTexViewer.jsx
     title: 'Image and texture viewers',
     items: [
