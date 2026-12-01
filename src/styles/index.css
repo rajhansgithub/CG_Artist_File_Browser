@@ -1,59 +1,72 @@
-/* Farm & dailies look (1.28.0). Two surface palettes, charcoal (dark) and eggshell (light); the accent colour
+/* Clean & tactile look (1.29.0), on the farm & dailies structure (1.28.0). Two surface palettes from the studio
+   palette: Graphite (dark) and Paper (light). Colour is used only where it means something: the accent (buttons,
+   switches, focus, selection), file types, compare A / B, ratings, warnings, done and danger. The accent colour
    is set on top of either by utils/accent.js (--acc, --acc-text, --acc-soft, --acc-line, --acc-ink, --acc-glow).
    data-theme on <html> is always 'dark' or 'light': utils/themes.js resolves System to one of them.
    The older token names (--bg-primary, --text-main ...) stay and point at the same palette. */
 :root {
-  --bg: #101112;
-  --panel: #151617;
-  --raised: #1c1e1f;
-  --hover: #222525;
-  --line: #26292a;
-  --line2: #34383a;
-  --fg: #eef0e8;
-  --dim: #8c9089;
-  --faint: #5b5f59;
+  --bg: #121110;
+  --panel: #161513;
+  --raised: #1d1c1a;
+  --hover: #252422;
+  --line: #292826;
+  --line2: #34332f;
+  --fg: #f2f1ec;
+  --dim: #a2a19d;
+  --faint: #6d6c67;
 
-  /* accent defaults (Lime); accent.js overwrites them */
-  --acc: #c6f24e;
-  --acc-ink: #101112;
-  --acc-text: #c6f24e;
-  --acc-soft: rgba(198, 242, 78, 0.1);
-  --acc-line: rgba(198, 242, 78, 0.5);
-  --acc-rgb: 198 242 78;
-  --acc-glow: rgba(198, 242, 78, 0.55);
-  --fail: #ef4444;
-  --ok: #4ade80;
-  --warn: #f5b83d;
-  --crit: #ef4444;
+  /* accent defaults (Indigo); accent.js overwrites them */
+  --acc: #7e9afe;
+  --acc-ink: #121110;
+  --acc-text: #7e9afe;
+  --acc-soft: rgba(126, 154, 254, 0.12);
+  --acc-line: rgba(126, 154, 254, 0.5);
+  --acc-rgb: 126 154 254;
+  --acc-glow: rgba(126, 154, 254, 0.5);
+
+  /* the studio palette, tuned per theme: each one has a single job */
+  --c-indigo: #7e9afe; /* 3D files */
+  --c-sky: #6ba7d9; /* images, network, info, compare B */
+  --c-coral: #ec7e65; /* video, compare A, in / out marks */
+  --c-amber: #e4b46c; /* HDR, ratings, warnings, clipped highlights */
+  --c-sage: #8eab8f; /* audio, done, OK */
+  --c-crimson: #ed7a71; /* PDF, missing frames, delete */
+  --c-slate: #9da2a8; /* text files, work in progress */
+  --fail: var(--c-crimson);
+  --ok: var(--c-sage);
+  --warn: var(--c-amber);
+  --crit: var(--c-crimson);
 
   /* dots: LED numerals, chunk strips, meters */
-  --dot-off: #232625;
-  --dot-on: #c6f24e;
-  --dot-mid: #5d6a3c;
-  --farm-done: #c6f24e;
-  --farm-q: #2a2e2c;
-  --ink-rgb: 238 240 232; /* the text colour as r g b, for translucent lines and fills */
+  --dot-off: #262523;
+  --dot-on: var(--acc);
+  --dot-mid: #55524c;
+  --farm-done: var(--acc);
+  --farm-q: #2b2a27;
+  --ink-rgb: 242 241 236; /* the text colour as r g b, for translucent lines and fills */
 
-  --chip-bg: rgba(14, 15, 15, 0.78);
-  --chip-fg: #eef0e8;
-  --tip-bg: #eef0e8;
-  --tip-fg: #101112;
-  --scrim: rgba(6, 7, 7, 0.62);
+  --glass: rgba(30, 29, 27, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.075);
+  --chip-bg: rgba(18, 17, 16, 0.72);
+  --chip-fg: #f2f1ec;
+  --tip-bg: #f2f1ec;
+  --tip-fg: #121110;
+  --scrim: rgba(10, 9, 8, 0.6);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
   --shadow-s: 0 8px 24px rgba(0, 0, 0, 0.45);
 
   /* slate and burn-ins are always dark, whatever the theme */
-  --slate-bg: #0b0c0c;
-  --slate-fg: #eef0e8;
-  --slate-line: rgba(238, 240, 232, 0.22);
-  --slate-dim: rgba(238, 240, 232, 0.5);
-  --burn-fg: #f4f5f0;
-  --burn-bg: rgba(0, 0, 0, 0.52);
-  --led-off-d: rgba(238, 240, 232, 0.08);
+  --slate-bg: #0c0b0a;
+  --slate-fg: #f2f1ec;
+  --slate-line: rgba(242, 241, 236, 0.22);
+  --slate-dim: rgba(242, 241, 236, 0.5);
+  --burn-fg: #f2f1ec;
+  --burn-bg: rgba(0, 0, 0, 0.5);
+  --led-off-d: rgba(242, 241, 236, 0.08);
 
-  --f-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --f-sans: 'Inter Tight', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
-  --spring: cubic-bezier(0.3, 1.45, 0.45, 1);
+  --f-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --f-sans: 'Geist', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --spring: cubic-bezier(0.3, 1.35, 0.5, 1);
   --out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* previous names */
@@ -61,23 +74,23 @@
   --bg-secondary: var(--panel);
   --bg-tertiary: var(--raised);
   --bg-elevated: var(--hover);
-  --bg-glass: rgba(21, 22, 23, 0.88);
-  --bg-hover: rgba(238, 240, 232, 0.06);
-  --bg-active: rgba(238, 240, 232, 0.11);
+  --bg-glass: rgba(22, 21, 19, 0.86);
+  --bg-hover: rgba(242, 241, 236, 0.055);
+  --bg-active: rgba(242, 241, 236, 0.085);
 
   --border-subtle: var(--line);
   --border-medium: var(--line2);
-  --border-strong: #4b5052;
+  --border-strong: #4a4843;
   --border-focus: var(--acc-text);
 
   --text-main: var(--fg);
   --text-secondary: var(--dim);
-  --text-muted: #6b6f69;
-  --text-inverse: #101112;
+  --text-muted: #85847f;
+  --text-inverse: #121110;
 
   --accent-white: var(--fg);
-  --accent-light: #d6d8d0;
-  --accent-mid: #5d6a3c;
+  --accent-light: #d8d7d2;
+  --accent-mid: #55524c;
   --accent-dark: var(--hover);
   --accent-glow: var(--acc-soft);
   --accent-emerald: var(--ok);
@@ -86,7 +99,7 @@
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --radius-xl: 18px;
+  --radius-xl: 16px;
 
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.6);
@@ -96,52 +109,59 @@
   --font-mono: var(--f-mono);
 
   color-scheme: dark;
-  scrollbar-color: rgba(238, 240, 232, 0.18) transparent;
+  scrollbar-color: rgba(242, 241, 236, 0.18) transparent;
   scrollbar-width: thin;
 }
 
 [data-theme='light'] {
-  --bg: #efeee9;
-  --panel: #f6f5f1;
-  --raised: #ffffff;
-  --hover: #e6e5df;
-  --line: #dcdad2;
-  --line2: #c8c5bc;
-  --fg: #141514;
-  --dim: #6b6a64;
-  --faint: #a3a199;
+  --bg: #f2f1ec;
+  --panel: #ecebe6;
+  --raised: #faf9f6;
+  --hover: #e4e2dc;
+  --line: #dcdad3;
+  --line2: #c4c2ba;
+  --fg: #1f1e1c;
+  --dim: #6d6c67;
+  --faint: #a2a19d;
 
-  --ink-rgb: 20 21 20;
-  --dot-off: #dedcd4;
-  --dot-on: #161716;
-  --dot-mid: #9a988f;
-  --farm-q: #d3d1c7;
-  --ok: #1f9d55;
-  --warn: #b7791f;
+  --c-indigo: #3b4fd2;
+  --c-sky: #3071a1;
+  --c-coral: #d4573a;
+  --c-amber: #b17900;
+  --c-sage: #5c7558;
+  --c-crimson: #c23838;
+  --c-slate: #6b7076;
 
-  --chip-bg: rgba(255, 255, 255, 0.84);
-  --chip-fg: #141514;
-  --tip-bg: #141514;
-  --tip-fg: #efeee9;
-  --scrim: rgba(225, 224, 218, 0.62);
+  --ink-rgb: 31 30 28;
+  --dot-off: #dedcd5;
+  --dot-mid: #a2a19d;
+  --farm-q: #d8d7d2;
+
+  --glass: rgba(250, 249, 246, 0.78);
+  --glass-line: rgba(31, 30, 28, 0.08);
+  --chip-bg: rgba(250, 249, 246, 0.84);
+  --chip-fg: #1f1e1c;
+  --tip-bg: #1f1e1c;
+  --tip-fg: #f2f1ec;
+  --scrim: rgba(228, 226, 220, 0.6);
   --shadow: 0 24px 60px rgba(40, 38, 30, 0.22);
   --shadow-s: 0 8px 22px rgba(40, 38, 30, 0.14);
 
-  --bg-glass: rgba(246, 245, 241, 0.9);
-  --bg-hover: rgba(20, 21, 20, 0.05);
-  --bg-active: rgba(20, 21, 20, 0.09);
-  --border-strong: #a9a69c;
-  --text-muted: #8d8b84;
-  --text-inverse: #efeee9;
-  --accent-light: #2b2c2a;
-  --accent-mid: #9a988f;
+  --bg-glass: rgba(250, 249, 246, 0.9);
+  --bg-hover: rgba(31, 30, 28, 0.05);
+  --bg-active: rgba(31, 30, 28, 0.075);
+  --border-strong: #a2a19d;
+  --text-muted: #878681;
+  --text-inverse: #f2f1ec;
+  --accent-light: #3b3a38;
+  --accent-mid: #a2a19d;
 
   --shadow-sm: 0 2px 6px rgba(40, 38, 30, 0.12);
   --shadow-md: 0 6px 18px rgba(40, 38, 30, 0.16);
   --shadow-lg: 0 12px 32px rgba(40, 38, 30, 0.22);
 
   color-scheme: light;
-  scrollbar-color: rgba(20, 21, 20, 0.22) transparent;
+  scrollbar-color: rgba(31, 30, 28, 0.22) transparent;
 }
 
 /* Scrollbar fallback */

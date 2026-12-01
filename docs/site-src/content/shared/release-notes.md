@@ -2,11 +2,22 @@
 title: Release notes
 layer: shared
 nav: Release notes
-summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.28.0.
+summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.29.0.
 order: 2
 ---
 
-The current version is **1.28.0**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+The current version is **1.29.0**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+
+## A cleaner, quieter look (1.29.0)
+
+- A calmer look built on a studio palette: graphite and paper surfaces, with colour only where it means something. Indigo is the new default accent (Lime is still a preset), and the ten accent presets are Indigo, Sky, Coral, Amber, Sage, Crimson, Slate, Stone, Paper white and Lime.
+- New fonts: Geist for words and Geist Mono for numbers, sizes, paths and keys. Both are built into the app.
+- The toolbar and the filter dock are frosted glass capsules. Each tile's file type chip has a small dot in that type's colour, versions show as a quiet `v012` chip, and colour labels show as a dot on the tile (with the label's name elsewhere). Compare A is coral, B is sky, and stars are amber.
+- Folder tiles are **Exploded**: up to four real pictures from inside the folder float in layers over a tilted plate. Move the pointer across the tile to bring each picture to the front.
+- A **filmstrip** under every viewer: a glass pill shows the open file and where it is in the folder. Click it (or press `T`) to slide up a row of the files around it, and click one to open it. It starts hidden in the 3D viewer, video, image sequences and audio, where the room matters most, and remembers what you chose for each kind of viewer.
+- The sidebar can be hidden for more room: `Ctrl` + `B`, the button at the bottom of the rail (or next to the name in Pro mode), and the button at the left of the toolbar brings it back. It is remembered.
+- Very quiet tactile sounds for clicks, toggles, opening a viewer, stars, deletes and finished copies, never on hover or scroll and silent while media plays. Settings > **Sound** turns them on or off, sets the volume, picks one of three sets and lets you try each one.
+- Settings has a list on the left with an icon for each part that jumps to it.
 
 ## A new look: farm and dailies (1.28.0)
 

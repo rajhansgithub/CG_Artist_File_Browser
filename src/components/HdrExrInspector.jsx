@@ -1780,13 +1780,13 @@ export default function HdrExrInspector({
 
                 <div className="hdr-histogram-stats">
                   <span title="Pure black clipping (< 0.001)">
-                    Black: <strong style={{ color: Number(histStats.blackClipPct) > 5 ? '#ef4444' : '#ffffff' }}>{histStats.blackClipPct}%</strong>
+                    Black: <strong style={{ color: Number(histStats.blackClipPct) > 5 ? 'var(--c-crimson)' : 'var(--fg)' }}>{histStats.blackClipPct}%</strong>
                   </span>
                   <span title="18% Photography Mid-Gray Standard">
                     Mid: <strong style={{ color: '#ffffff' }}>18%</strong>
                   </span>
                   <span title="Standard LDR Highlight Clipping (> 1.0)">
-                    Clip: <strong style={{ color: Number(histStats.highlightClipPct) > 5 ? '#ef4444' : '#ffffff' }}>{histStats.highlightClipPct}%</strong>
+                    Clip: <strong style={{ color: Number(histStats.highlightClipPct) > 5 ? 'var(--c-crimson)' : 'var(--fg)' }}>{histStats.highlightClipPct}%</strong>
                   </span>
                   <span title="Peak Luminance Value">
                     Peak: <strong style={{ color: '#ffffff' }}>{histStats.maxLum}</strong>
@@ -2290,7 +2290,7 @@ export default function HdrExrInspector({
                     Radiometric Linear Float (Raw 32-bit):
                   </div>
                   <div style={{ display: 'flex', gap: 8, fontFamily: 'var(--font-mono)', fontSize: 11 }}>
-                    <span style={{ color: '#ef4444' }}>R: {probeData.rLin}</span>
+                    <span style={{ color: 'var(--c-crimson)' }}>R: {probeData.rLin}</span>
                     <span style={{ color: '#22c55e' }}>G: {probeData.gLin}</span>
                     <span style={{ color: '#3b82f6' }}>B: {probeData.bLin}</span>
                   </div>
@@ -2366,7 +2366,7 @@ export default function HdrExrInspector({
       {/* Error */}
       {loadError && (
         <div className="loading-overlay">
-          <div style={{ color: '#ef4444', fontSize: 16, fontWeight: 600 }}>Failed to Load HDR/EXR</div>
+          <div style={{ color: 'var(--c-crimson)', fontSize: 16, fontWeight: 600 }}>Failed to Load HDR/EXR</div>
           <div style={{ color: 'var(--text-secondary)', maxWidth: 450, textAlign: 'center', fontSize: 13 }}>
             {loadError}
           </div>

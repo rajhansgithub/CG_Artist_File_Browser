@@ -265,7 +265,8 @@ Local_WebFileBrowser_Tauri/
 │   │   ├── ImageViewer.jsx        # 2D pan/zoom image & texture viewer
 │   │   ├── PdfViewer.jsx          # Continuous-scroll PDF viewer (pdf.js)
 │   │   ├── MarkdownViewer.jsx     # Markdown reading page: images/GIFs, tables, code, outline, links
-│   │   ├── SettingsModal.jsx      # Appearance (Dark / Light / System), accent colour, dailies (slate, burn-ins), updates, About, Blender path settings & cache management
+│   │   ├── SettingsModal.jsx      # Settings with an icon list on the left: appearance, accent, dailies, hover preview, sound, updates, About, Blender path, send-to apps & cache
+│   │   ├── FilmstripDock.jsx      # Glass pill + filmstrip under the viewers (T); starts hidden in 3D, video, sequences and audio; remembered per viewer
 │   │   ├── AccentPicker.jsx       # HSV accent picker (square, hue strip, scrub fields, hex, eyedropper, presets) for Settings and the toolbar pop-over
 │   │   ├── AccentPreview.jsx      # Row of dots in one colour, the accent preview in Settings and on the preset cards
 │   │   ├── AppMark.jsx            # The app mark (clapper slate over two rings, as dots) as SVG; follows the accent and the theme
@@ -284,9 +285,10 @@ Local_WebFileBrowser_Tauri/
 │   │   └── Viewport3D.jsx         # Three.js 3D viewport (PBR, wireframe, clay, MatCaps, turntable)
 │   ├── styles/
 │   │   ├── hover-preview.css      # Hover preview overlay: scrub strip, playhead, chips, hover bar moving above the strip
-│   │   ├── fonts.css              # @font-face for the bundled JetBrains Mono and Inter Tight (src/assets/fonts, SIL Open Font License)
-│   │   ├── farm.css               # Farm & dailies look, loaded last: tiles, strips, slate, burn-ins, accent picker, jobs, reduced-motion rules
-│   │   └── index.css              # Design tokens: charcoal (dark) and eggshell (light) surfaces, legacy token names mapped onto them
+│   │   ├── fonts.css              # @font-face for the bundled Geist and Geist Mono (src/assets/fonts, SIL Open Font License)
+│   │   ├── farm.css               # Farm & dailies look: tiles, strips, slate, burn-ins, accent picker, jobs, reduced-motion rules
+│   │   ├── clean.css              # Clean & tactile look, loaded last: glass toolbar and dock, type dots, chips, Exploded folders, filmstrip, Settings list
+│   │   └── index.css              # Design tokens: graphite (dark) and paper (light) surfaces, the studio palette (--c-*), legacy token names mapped onto them
 │   ├── hooks/
 │   │   └── useQuickLook.js        # Space / Esc for the Quick Look floating window
 │   ├── utils/
@@ -320,6 +322,7 @@ Local_WebFileBrowser_Tauri/
 │   │   ├── ledFont.js             # 5x7 dot-matrix glyphs for the LED numerals
 │   │   ├── dailies.js             # Slate / burn-in settings, version and shot parsing, version stack, series (chunk) index, shared file-header cache
 │   │   ├── jobsStore.js           # Sidebar Jobs: file transfers and the running batch convert, one dot per file
+│   │   ├── uiSound.js             # Quiet synthesized UI sounds (WebAudio, three sets), Settings > Sound, muted while media plays
 │   │   ├── stage3d.js             # 3D stage colours (background, grid, wire) that follow the theme and accent
 │   │   └── viewportCamera.js      # 3D viewport camera rig: lens presets, ortho, snap views, view state
 │   ├── App.jsx                    # Root view routing & global state
@@ -415,7 +418,7 @@ git remote set-url origin https://github.com/rajhansgithub/CG_Artist_File_Browse
 
 All agents (**Antigravity**, **Claude Code**) and human contributors must strictly adhere to **Semantic Versioning (`MAJOR.MINOR.PATCH`)** when determining the next release version.
 
-**Current release version:** `1.28.0`
+**Current release version:** `1.29.0`
 
 `npm run version:check` (also run in CI) fails unless `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and the line above all carry the same plain `MAJOR.MINOR.PATCH` version.
 

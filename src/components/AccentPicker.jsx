@@ -313,7 +313,7 @@ export function AccentSection() {
           <div className="acc-actions">
             <button type="button" className="btn-secondary" onClick={resetAccent}>
               <RotateCcw size={13} />
-              Reset to Lime
+              Reset to Indigo
             </button>
             <span className="dim-note">Drag the H, S, V labels to scrub. Shift: fine. Ctrl: coarse.</span>
           </div>
@@ -381,7 +381,7 @@ export function AccentPopover({ onClose, onMore }) {
       <div className="accpop-foot">
         <button type="button" className="btn-secondary" onClick={resetAccent}>
           <RotateCcw size={13} />
-          Lime
+          Indigo
         </button>
         <button type="button" className="btn-secondary" onClick={onMore}>
           All accent settings

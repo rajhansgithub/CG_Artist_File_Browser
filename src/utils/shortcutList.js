@@ -6,7 +6,7 @@
 export const SHORTCUT_GROUPS = [
   {
     // AssetGrid.jsx (keyboard listener), App.jsx (Ctrl + L, F5 / Ctrl + R, Alt + arrows, mouse side buttons, Delete,
-    // F2, Alt + Up, Ctrl + F, Ctrl + Shift + C, Ctrl + C / X / V, Ctrl + Shift + N, right-click on empty space)
+    // F2, Alt + Up, Ctrl + F, Ctrl + B, Ctrl + Shift + C, Ctrl + C / X / V, Ctrl + Shift + N, right-click on empty space)
     title: 'Folders and selection',
     items: [
       { keys: [['Arrow keys']], action: 'Move the selection (up and down move a row)' },
@@ -19,6 +19,7 @@ export const SHORTCUT_GROUPS = [
       { keys: [['Mouse back'], ['Mouse forward']], action: 'Side buttons on the mouse: back / forward' },
       { keys: [['Ctrl', 'L'], ['Alt', 'D']], action: 'Type a folder path or network address' },
       { keys: [['Ctrl', 'F']], action: 'Type in the filter box (top right)' },
+      { keys: [['Ctrl', 'B']], action: 'Hide or show the sidebar' },
       { keys: [['Delete']], action: 'Delete the selected files and folders: moved to the Recycle Bin after a confirm' },
       { keys: [['Shift', 'Delete']], action: 'Delete the selection for good, skipping the Recycle Bin (type DELETE to confirm)' },
       { keys: [['F2']], action: 'Rename the selected item (one item at a time)' },
@@ -47,9 +48,12 @@ export const SHORTCUT_GROUPS = [
   },
   {
     // Every viewer's own Escape handler (ImageViewer, TxTexViewer, VideoPlayer, ImageSequencePlayer, AudioPlayer,
-    // PdfViewer, MarkdownViewer, Viewport3D, HdrExrInspector)
+    // PdfViewer, MarkdownViewer, Viewport3D, HdrExrInspector), FilmstripDock.jsx (T)
     title: 'Any viewer',
-    items: [{ keys: [['Esc']], action: 'Close the viewer (leaves full screen first)' }]
+    items: [
+      { keys: [['Esc']], action: 'Close the viewer (leaves full screen first)' },
+      { keys: [['T']], action: 'Show or hide the filmstrip under the viewer (remembered for each kind of viewer)' }
+    ]
   },
   {
     // useQuickLook.js (Space and Esc), QuickLookWindow.jsx (the floating preview)

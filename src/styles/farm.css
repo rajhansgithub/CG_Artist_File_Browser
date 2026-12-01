@@ -8,8 +8,8 @@
 /* ---------- base ---------- */
 
 body {
-  font-family: var(--f-mono);
-  font-size: 12px;
+  font-family: var(--f-sans);
+  font-size: 12.5px;
 }
 
 button,
@@ -87,10 +87,10 @@ kbd {
   flex: none;
 }
 .app-mark .mk-plate {
-  fill: #101112;
+  fill: #121110;
 }
 .app-mark.plated .mk-ink {
-  fill: #eef0e8;
+  fill: #f2f1ec;
 }
 .app-mark.plated .mk-acc {
   fill: var(--acc);
@@ -837,7 +837,7 @@ input[type='range'] {
 }
 .asset-card .card-mark.slot-b {
   background: var(--slot-b);
-  color: #101112;
+  color: #121110;
 }
 .asset-card .card-mark.star {
   color: var(--acc-text);
@@ -971,7 +971,7 @@ input[type='range'] {
 }
 .asset-card .card-act.letter.b.active {
   background: var(--slot-b);
-  color: #101112;
+  color: #121110;
 }
 .asset-card .card-act.on {
   color: var(--acc-text);
@@ -1263,12 +1263,12 @@ input[type='range'] {
   overflow: hidden;
 }
 .aplate.dk {
-  background: #151617;
-  color: #eef0e8;
-  border-color: #26292a;
+  background: #161513;
+  color: #f2f1ec;
+  border-color: #292826;
 }
 .aplate.lt {
-  background: #f6f5f1;
+  background: #ecebe6;
   color: #141514;
   border-color: #dcdad2;
 }
@@ -1395,7 +1395,7 @@ input[type='range'] {
   height: 10px;
   padding: 2px 4px;
   border-radius: 4px;
-  background: #101112;
+  background: #121110;
   opacity: 0;
   transform: translateY(5px);
   transition: opacity 0.2s, transform 0.3s var(--spring);

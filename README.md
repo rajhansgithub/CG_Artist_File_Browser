@@ -39,7 +39,15 @@
 - **Series at a glance**: image sequences, UDIM sets and texture sets show a strip of dots on the tile, one per chunk, with missing frames or tiles left dim. A `v012` in the name shows as a small numeral on the tile, and the Inspector lists the other versions of the file in the folder.
 - **Slate and burn-ins**: a short slate with the file's own details before a viewer or Quick Look opens, and burn-ins (name, shot, version, frame, timecode, pixel size) in the corners of pictures and video. Both are switches in Settings > Dailies.
 - **Jobs**: copies, moves and batch conversions show in the sidebar while they run.
-- Fonts (JetBrains Mono and Inter Tight, SIL Open Font License) are built into the app, so it never asks the network for them.
+- Fonts (Geist and Geist Mono, SIL Open Font License) are built into the app, so it never asks the network for them.
+
+### ✨ Clean & Tactile Look (v1.29.0)
+- A calmer **studio palette** (graphite and paper, Indigo accent by default) with colour only where it carries meaning: one colour per file type, coral / sky for Compare A / B, amber for stars.
+- **Geist** and **Geist Mono** fonts, bundled (SIL Open Font License). Frosted glass toolbar and filter dock.
+- **Exploded folder tiles**: real pictures from inside the folder float in layers; move across the tile to bring each to the front.
+- **Viewer filmstrip**: a glass pill under every viewer (or `T`) slides up the folder's files; it starts hidden in 3D, video, sequences and audio and remembers your choice per viewer.
+- **Hide the sidebar** with `Ctrl` + `B`.
+- **Tactile sounds**: very quiet clicks, never on hover or scroll, silent while media plays. Settings > Sound: on / off, volume, three sets and a preview.
 
 ### 🧊 3D Studio Viewport (WebGL / Three.js)
 - **Interactive Orbit Controls**: Smooth orbit, pan, and zoom with auto-centering and framing bounding boxes.
@@ -158,6 +166,7 @@ We follow an iterative release cadence with standalone testable builds for each 
 - [x] **v1.0.9**: Multi-threaded folder indexing (Rayon), native Rust thumbnail pipeline (HDR, EXR, TIFF, TGA, PNG, JPEG, WebP, BMP), raw IPC ArrayBuffer streaming, and Hold-E exposure EV grading in HDR/EXR inspector.
 - [x] **v1.0.10**: Seamless viewport lifecycle management — auto-closes any open asset viewer when navigating to folders from sidebar, pinned favorites, drives, or breadcrumbs.
 - [x] **v1.28.0**: Farm & dailies look: Dark / Light / System with a picked accent colour, a new app icon, series strips and version numerals on tiles, version stack in the Inspector, slate and burn-ins, and a Jobs list.
+- [x] **v1.29.0**: Clean & tactile look: studio palette with an Indigo accent, Geist fonts, Exploded folder tiles, a filmstrip pill under the viewers, sidebar hide (`Ctrl` + `B`), quiet UI sounds and Settings > Sound.
 - [ ] **v1.0.11**: Next patch release (bug fixes, small UI adjustments, dependency updates, and maintenance).
 - [ ] **v1.1.0**: Next feature milestone release (features from [`docs/ROADMAP.md`](docs/ROADMAP.md) like USD hierarchy inspection, image sequence playback, batch converter).
 

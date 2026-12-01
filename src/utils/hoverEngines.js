@@ -33,7 +33,7 @@ function fillTile(node, fit) {
 // The app's accent colour, read once so canvases can paint with it
 function accentColor() {
   const value = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-  return value || '#c6f24e';
+  return value || '#7e9afe';
 }
 
 class Engine {

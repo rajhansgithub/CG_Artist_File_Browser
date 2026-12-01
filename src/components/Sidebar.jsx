@@ -13,7 +13,8 @@ import {
   CircleHelp,
   SlidersHorizontal,
   Activity,
-  Trophy
+  Trophy,
+  PanelLeftClose
 } from 'lucide-react';
 import { useAchievementLevel } from '../achievements/level.js';
 import AppMark from './AppMark';
@@ -87,7 +88,8 @@ export default function Sidebar({
   onConnectNetwork,
   recentFolders,
   onClearRecentFolders,
-  transferJobs
+  transferJobs,
+  onHide
 }) {
   const { openMenu } = useFolderIcons();
   const convertJob = useConvertJob();
@@ -321,6 +323,11 @@ export default function Sidebar({
         <div className="sidebar-brand">
           <AppMark size={30} />
           <span>CG Artist File Browser</span>
+          {onHide && (
+            <button className="icon-btn sb-hide-btn" onClick={onHide} title="Hide the sidebar (Ctrl + B)" aria-label="Hide the sidebar">
+              <PanelLeftClose size={15} />
+            </button>
+          )}
         </div>
         <div className="sidebar-scroll">
           {drivesSection()}
@@ -404,6 +411,11 @@ export default function Sidebar({
           })}
         </div>
         <div className="rail-spacer" />
+        {onHide && (
+          <button className="rail-btn" onClick={onHide} title="Hide the sidebar (Ctrl + B)" aria-label="Hide the sidebar">
+            <PanelLeftClose size={19} strokeWidth={1.7} />
+          </button>
+        )}
         {jobs.length > 0 && (
           <button className={`rail-btn rail-jobs ${flyout === 'jobs' ? 'active' : ''}`} onClick={() => setFlyout((o) => (o === 'jobs' ? null : 'jobs'))} title={`${jobs.length} running`} aria-label="Jobs">
             <Activity size={19} strokeWidth={1.7} />

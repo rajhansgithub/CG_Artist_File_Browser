@@ -61,6 +61,8 @@ import { groupImageSequences, sequenceContaining } from './utils/imageSequence';
 import { findTextureSet } from './utils/textureSets';
 import { buildSeriesIndex, findVersionStack, SLATE_VIEWS } from './utils/dailies';
 import Slate from './components/Slate';
+import FilmstripDock from './components/FilmstripDock';
+import { playSound } from './utils/uiSound';
 import { parseNetworkError } from './utils/networkErrors';
 import { useExternalApps, refreshExternalApps, sendToExternalApp } from './utils/externalAppStore';
 import { useQuickLook } from './hooks/useQuickLook';
@@ -88,7 +90,7 @@ import {
   AchievementsScreen
 } from './components/lazyViewers';
 import { track as trackAchievement } from './achievements/observer.js';
-import { ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, ArrowLeftRight, Split, TextCursorInput, LayoutGrid, List, Info } from 'lucide-react';
+import { ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, ArrowLeftRight, Split, TextCursorInput, LayoutGrid, List, Info, PanelLeftOpen } from 'lucide-react';
 
 // How long the search box waits after the last keystroke before the folder is searched again
 const SEARCH_DEBOUNCE_MS = 250;
@@ -184,6 +186,25 @@ export default function App() {
     }
   };
 
+  // The sidebar (or rail) can be hidden for more room: Ctrl + B, or the buttons in the sidebar and the toolbar. Remembered.
+  const [sidebarHidden, setSidebarHidden] = useState(() => {
+    try {
+      return localStorage.getItem('cg_artist_sidebar_hidden') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleSidebar = useCallback(() => {
+    setSidebarHidden((hidden) => {
+      try {
+        localStorage.setItem('cg_artist_sidebar_hidden', hidden ? '0' : '1');
+      } catch {
+        /* storage unavailable: the choice just won't be remembered */
+      }
+      return !hidden;
+    });
+  }, []);
+
   // Interactive Grid Sizing (Ctrl + Mouse Scroll Wheel). Each folder keeps its own size; see utils/folderGridSize.js
   const [gridSize, setGridSize] = useState(loadGlobalGridSize);
   const gridSizeRef = useRef(gridSize);
@@ -223,6 +244,16 @@ export default function App() {
   searchTermRef.current = debouncedSearchTerm;
   parentPathRef.current = parentPath;
   folderItemsRef.current = folderItems;
+
+  // A viewer opening or closing makes one soft sound (Settings > Sound)
+  const lastViewRef = useRef(viewMode);
+  useEffect(() => {
+    const was = lastViewRef.current;
+    lastViewRef.current = viewMode;
+    if (was === viewMode) return;
+    if (was === 'grid') playSound('open');
+    else if (viewMode === 'grid') playSound('close');
+  }, [viewMode]);
 
   // Sorting (remembered per folder), back / forward history and the listings kept for instant "back"
   const [sort, setSort] = useState({ ...DEFAULT_SORT });
@@ -647,6 +678,18 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Ctrl + B hides or shows the sidebar
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key?.toLowerCase() !== 'b' || !e.ctrlKey || e.altKey || e.shiftKey || e.metaKey || e.repeat) return;
+      if (windowOpenRef.current || isTextEntryTarget(e.target)) return;
+      e.preventDefault();
+      toggleSidebar();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [toggleSidebar]);
+
   // Help: opens the built-in user guide in the default browser; the error window explains if the browser cannot be started
   const handleOpenGuide = async () => {
     const res = await window.electronAPI?.openUserGuide?.();
@@ -664,6 +707,7 @@ export default function App() {
   const handleToggleFavorite = async (item) => {
     if (!window.electronAPI) return;
     const updated = await window.electronAPI.toggleFavorite(item);
+    if (Array.isArray(updated) && updated.some((f) => f.path === item.path)) playSound('fav');
     setFavorites(updated);
   };
 
@@ -744,6 +788,7 @@ export default function App() {
         await handleToggleFavorite(item);
       }
     }
+    playSound('trash');
     setItemAction(null);
     await refreshCurrentFolder();
     return null;
@@ -781,6 +826,7 @@ export default function App() {
 
   // A paste has ended: the open folder is read again when it was the source or the target, and the pasted items are selected
   const handleTransferFinished = async (job) => {
+    if (!job.summary?.failed && !job.summary?.cancelled) playSound('done');
     const done = job.rows.filter((row) => row.status === 'done' && row.outPath);
     if (job.mode === 'move') await followMovedItems(done.filter((row) => !samePlace(row.path, row.outPath)));
     const here = currentPathRef.current;
@@ -1320,6 +1366,16 @@ export default function App() {
     saveFolderSort(currentPath, next);
   };
 
+  // The files the viewer filmstrip walks through: the folder in its on-screen order, an image sequence as one item
+  const inViewer = viewMode !== 'grid';
+  const filmItems = useMemo(
+    () => (inViewer ? groupImageSequences(displayedItems).filter((item) => !item.isDirectory) : []),
+    [inViewer, displayedItems]
+  );
+  const filmCurrent = selectedAsset
+    ? filmItems.find((i) => i.path === selectedAsset.path) || sequenceContaining(sequenceGroups, selectedAsset) || selectedAsset
+    : null;
+
   // Only a selection that is in the folder on screen is shown in the status bar
   const selectionInFolder = selectedAsset ? displayedItems.find((item) => item.path === selectedAsset.path) || null : null;
 
@@ -1482,11 +1538,11 @@ export default function App() {
 
   return (
     <FolderIconsContext.Provider value={folderIconsValue}>
-    <div className="app-container" data-ui={uiMode}>
+    <div className={`app-container ${sidebarHidden ? 'sidebar-hidden' : ''}`} data-ui={uiMode}>
       {/* Main Workspace */}
       <div className="main-workspace">
         {/* Sidebar */}
-        <Sidebar
+        {!sidebarHidden && <Sidebar
           drives={drives}
           currentPath={currentPath}
           onNavigate={(p, isFile) => navigateTo(p, isFile)}
@@ -1506,7 +1562,8 @@ export default function App() {
           onOpenFolderPicker={handleOpenFolderPicker}
           uiMode={uiMode}
           transferJobs={transfers.jobs}
-        />
+          onHide={toggleSidebar}
+        />}
 
 
         {/* Content Area */}
@@ -1526,6 +1583,17 @@ export default function App() {
             onOpenSettings={() => setIsSettingsOpen(true)}
             navNode={
               <>
+            {sidebarHidden && (
+              <button
+                className="icon-btn"
+                style={{ width: 28, height: 28 }}
+                onClick={toggleSidebar}
+                title="Show the sidebar (Ctrl + B)"
+                aria-label="Show the sidebar"
+              >
+                <PanelLeftOpen size={14} />
+              </button>
+            )}
             <button
               className="icon-btn"
               style={{ width: 28, height: 28 }}
@@ -2015,6 +2083,17 @@ export default function App() {
             />
           )}
           </Suspense>
+
+          {/* The filmstrip under the viewers. Compare has its own strip */}
+          {viewMode !== 'grid' && viewMode !== 'compare' && (
+            <FilmstripDock
+              viewMode={viewMode}
+              items={filmItems}
+              current={filmCurrent}
+              onPick={openAsset}
+              paused={isWindowOpen || achievementsOpen}
+            />
+          )}
         </div>
 
       </div>
