@@ -1,5 +1,4 @@
 import React from 'react';
-import Led from './Led';
 
 // Small pieces of the farm & dailies look that tiles, the Inspector and the viewers share.
 
@@ -47,7 +46,7 @@ export function VersionTag({ version }) {
   if (!version) return null;
   return (
     <span className="ver-tag" title={`Version ${version.text} (from the file name)`}>
-      <Led text={version.text.toUpperCase()} s={2} />
+      {version.text.toLowerCase()}
     </span>
   );
 }
@@ -56,8 +55,9 @@ export function VersionTag({ version }) {
 export function Stamp({ color, s = 1.7 }) {
   if (!color) return null;
   return (
-    <span className="stamp" style={{ '--stamp': color.hex }} title={`${color.name} label`}>
-      <Led text={color.name.toUpperCase()} s={s} />
+    <span className="stamp" style={{ '--stamp': color.hex }} title={`${color.name} label`} data-size={s}>
+      <i />
+      <span>{color.name}</span>
     </span>
   );
 }

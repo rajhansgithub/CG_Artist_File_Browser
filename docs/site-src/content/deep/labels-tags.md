@@ -15,7 +15,7 @@ There are seven colours: red, orange, yellow, green, blue, purple and gray. Each
 
 Folders take labels and tags in the same way.
 
-A colour label also shows at the top right of the tile as a stamp written in dots, with the name of the colour (RED, GREEN and so on).
+A colour label also shows at the top right of the tile as a small dot in the label's colour. Hover it to see the name.
 
 ## Tags
 

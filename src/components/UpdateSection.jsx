@@ -137,7 +137,7 @@ export default function UpdateSection() {
       )}
 
       {u.status === 'error' && u.error && (
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, color: '#ef4444', fontSize: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, color: 'var(--c-crimson)', fontSize: 12 }}>
           <AlertCircle size={14} style={{ flex: 'none', marginTop: 1 }} />
           <span>{u.error}</span>
         </div>

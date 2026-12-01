@@ -1,5 +1,25 @@
-import React, { useState, useEffect } from 'react';
-import { Settings, CheckCircle2, AlertCircle, Trash2, RefreshCw, CircleHelp } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  Settings,
+  CheckCircle2,
+  AlertCircle,
+  Trash2,
+  RefreshCw,
+  CircleHelp,
+  Palette,
+  Droplet,
+  Clapperboard,
+  MousePointer2,
+  Volume2,
+  Download,
+  Trophy,
+  BookOpen,
+  Info,
+  Box,
+  ExternalLink,
+  Database,
+  FileType
+} from 'lucide-react';
 import { APP_VERSION } from '../version.js';
 import { THEMES } from '../utils/themes.js';
 import { AchievementSettings } from './AchievementsScreen.jsx';
@@ -9,6 +29,87 @@ import { AccentSection } from './AccentPicker.jsx';
 import AppMark from './AppMark.jsx';
 import { setDailiesSettings, useDailiesSettings } from '../utils/dailies.js';
 import { DWELL_CHOICES, setHoverPreviewSettings, useHoverPreviewSettings } from '../utils/hoverPreview.js';
+import { SOUND_KITS, playSound, setSoundSettings, useSoundSettings } from '../utils/uiSound.js';
+
+// The list on the left: one entry per section, a click scrolls to it
+const SECTIONS = [
+  { id: 'appearance', label: 'Appearance', icon: Palette },
+  { id: 'accent', label: 'Accent', icon: Droplet },
+  { id: 'dailies', label: 'Dailies', icon: Clapperboard },
+  { id: 'hover', label: 'Hover preview', icon: MousePointer2 },
+  { id: 'sound', label: 'Sound', icon: Volume2 },
+  { id: 'updates', label: 'Updates', icon: Download },
+  { id: 'achievements', label: 'Achievements', icon: Trophy },
+  { id: 'help', label: 'User guide', icon: BookOpen },
+  { id: 'about', label: 'About', icon: Info },
+  { id: 'blender', label: 'Blender', icon: Box },
+  { id: 'apps', label: 'Send to apps', icon: ExternalLink },
+  { id: 'cache', label: 'Cache', icon: Database },
+  { id: 'formats', label: 'File formats', icon: FileType }
+];
+
+const TRY_SOUNDS = [
+  { id: 'tap', label: 'Tap' },
+  { id: 'tick', label: 'Toggle' },
+  { id: 'select', label: 'Select' },
+  { id: 'open', label: 'Open' },
+  { id: 'fav', label: 'Star' },
+  { id: 'done', label: 'Done' }
+];
+
+// Settings > Sound: the quiet clicks of utils/uiSound.js
+function SoundSection() {
+  const snd = useSoundSettings();
+  return (
+    <div data-sec="sound" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>Sound</label>
+      <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+        Very quiet clicks when you press a button, pick a file, open a viewer, star or delete something, or a copy finishes. Never on
+        hover or scroll, and silent while a video or audio file plays.
+      </div>
+      <ChoiceRow label="UI sounds" choices={ON_OFF} value={snd.enabled} onChange={(enabled) => setSoundSettings({ enabled })} />
+      {snd.enabled && (
+        <>
+          <div className="snd-row">
+            <span style={{ fontSize: 12, color: 'var(--text-secondary)', minWidth: 150, flex: 'none' }}>Volume</span>
+            <input
+              type="range"
+              className="snd-vol"
+              min={0}
+              max={100}
+              step={5}
+              value={Math.round(snd.volume * 100)}
+              onChange={(e) => setSoundSettings({ volume: Number(e.target.value) / 100 })}
+              aria-label="Sound volume"
+            />
+            <span className="num" style={{ fontSize: 11, color: 'var(--faint)', fontFamily: 'var(--f-mono)' }}>
+              {Math.round(snd.volume * 100)}%
+            </span>
+          </div>
+          <ChoiceRow
+            label="Sound set"
+            choices={SOUND_KITS.map((k) => ({ value: k.id, label: k.label }))}
+            value={snd.kit}
+            onChange={(kit) => {
+              setSoundSettings({ kit });
+              playSound('tap', { preview: true });
+            }}
+          />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: 12, color: 'var(--text-secondary)', minWidth: 150 }}>Try them</span>
+            <div className="snd-try" data-snd="off">
+              {TRY_SOUNDS.map((t) => (
+                <button key={t.id} type="button" onClick={() => playSound(t.id, { preview: true })}>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 // A row of choices where one is on, like the colour scheme buttons
 function ChoiceRow({ label, choices, value, onChange }) {
@@ -157,6 +258,33 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
     }
   };
 
+  // The section list follows the scroll, and a click on it scrolls to the section
+  const bodyRef = useRef(null);
+  const [activeSec, setActiveSec] = useState(SECTIONS[0].id);
+  const onBodyScroll = () => {
+    const body = bodyRef.current;
+    if (!body) return;
+    const top = body.getBoundingClientRect().top;
+    let current = SECTIONS[0].id;
+    for (const el of body.querySelectorAll('[data-sec]')) {
+      if (el.getBoundingClientRect().top - top <= 48) current = el.dataset.sec;
+    }
+    if (body.scrollTop + body.clientHeight >= body.scrollHeight - 2) {
+      const all = body.querySelectorAll('[data-sec]');
+      if (all.length) current = all[all.length - 1].dataset.sec;
+    }
+    setActiveSec(current);
+  };
+  const goToSection = (id) => {
+    const body = bodyRef.current;
+    const el = body?.querySelector(`[data-sec="${id}"]`);
+    if (!el) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const top = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 12;
+    body.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    setActiveSec(id);
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -177,9 +305,24 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           </button>
         </div>
 
-        <div className="modal-body">
+        <div className="set-layout">
+        <nav className="set-nav" aria-label="Settings sections">
+          {SECTIONS.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              className={`set-nav-btn ${activeSec === id ? 'on' : ''}`}
+              onClick={() => goToSection(id)}
+              aria-current={activeSec === id ? 'true' : undefined}
+            >
+              <Icon className="set-nav-ico" />
+              <span>{label}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="modal-body" ref={bodyRef} onScroll={onBodyScroll}>
           {/* Appearance: colour scheme, remembered between runs */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-sec="appearance" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>
               Appearance
             </label>
@@ -204,7 +347,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* Accent: one colour for every signal in the app (utils/accent.js) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-sec="accent" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>Accent</label>
             <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
               One colour drives the selection, the dots and numerals, the 3D wire and the app icon inside the app.
@@ -215,7 +358,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* Dailies: the slate before a viewer and the burn-ins in its corners (utils/dailies.js) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-sec="dailies" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>Dailies</label>
             <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
               A short slate with the file's own details appears before a viewer or Quick Look opens, and burn-ins in the corners show the
@@ -229,7 +372,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* Hover preview: rest the pointer on a video, audio file, PDF or sequence tile and it plays in the tile */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-sec="hover" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>
               Hover preview
             </label>
@@ -262,13 +405,20 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
 
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
+          {/* Sound: quiet tactile clicks (utils/uiSound.js) */}
+          <SoundSection />
+
+          <div style={{ height: 1, background: 'var(--border-subtle)' }} />
+
           {/* Updates: check, see what's new, download and install (docs/UPDATES.md) */}
-          <UpdateSection />
+          <div data-sec="updates">
+            <UpdateSection />
+          </div>
 
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* Achievements: pop-ups and the Emulsion bubble's look (docs/ACHIEVEMENTS.md) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-sec="achievements" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>
               Achievements
             </label>
@@ -288,7 +438,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* Documentation: the user guide that ships inside the app */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-sec="help" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>
               Documentation
             </label>
@@ -306,19 +456,19 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* About: the app mark follows the accent */}
-          <div className="about-card">
+          <div className="about-card" data-sec="about">
             <AppMark size={56} />
             <div className="about-text">
               <div className="about-name">CG Artist File Browser</div>
               <div className="about-sub">Version {APP_VERSION} · for Windows · works offline</div>
-              <div className="about-sub">Fonts: JetBrains Mono and Inter Tight (SIL Open Font License), bundled with the app.</div>
+              <div className="about-sub">Fonts: Geist and Geist Mono (SIL Open Font License), bundled with the app.</div>
             </div>
           </div>
 
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* Blender Integration Section */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-sec="blender" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>
               Blender Executable Path (for .abc & .usd conversion)
             </label>
@@ -355,7 +505,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
                   <span>Blender is detected and ready for .abc / .usd conversion</span>
                 </div>
               ) : (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#ef4444', fontSize: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--c-crimson)', fontSize: 12 }}>
                   <AlertCircle size={14} />
                   <span>Blender not found. Please provide path to blender.exe</span>
                 </div>
@@ -366,7 +516,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* External apps: the Send to… entries of the right-click menu */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-sec="apps" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>
               External Apps (Send to…)
             </label>
@@ -392,7 +542,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
                     }}
                   >
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ color: '#ffffff', fontWeight: 600 }}>{app.name}</div>
+                      <div style={{ color: 'var(--text-main)', fontWeight: 600 }}>{app.name}</div>
                       <div
                         title={app.path}
                         style={{
@@ -406,7 +556,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
                         {app.path}
                       </div>
                     </div>
-                    <button className="filter-btn" onClick={() => handleRemoveApp(app)} title="Remove from the list" style={{ color: '#ef4444' }}>
+                    <button className="filter-btn" onClick={() => handleRemoveApp(app)} title="Remove from the list" style={{ color: 'var(--c-crimson)' }}>
                       <Trash2 size={13} />
                       Remove
                     </button>
@@ -451,7 +601,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* Cache Management */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div data-sec="cache" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>
               Asset Cache Management
             </label>
@@ -474,15 +624,15 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
               >
                 <div>
                   <span>Disk Used: </span>
-                  <span style={{ color: '#ffffff', fontWeight: 600 }}>{cacheStats.sizeMB} MB</span>
+                  <span style={{ color: 'var(--text-main)', fontWeight: 600 }}>{cacheStats.sizeMB} MB</span>
                   <span style={{ margin: '0 8px', color: 'var(--border-medium)' }}>|</span>
                   <span>Cached Items: </span>
-                  <span style={{ color: '#ffffff', fontWeight: 600 }}>{cacheStats.fileCount}</span>
+                  <span style={{ color: 'var(--text-main)', fontWeight: 600 }}>{cacheStats.fileCount}</span>
                 </div>
                 <button
                   className="filter-btn"
                   onClick={handleClearCache}
-                  style={{ color: '#ef4444' }}
+                  style={{ color: 'var(--c-crimson)' }}
                 >
                   <Trash2 size={13} />
                   Clear Cache
@@ -494,19 +644,19 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 
           {/* Supported Formats Info */}
-          <div>
+          <div data-sec="formats">
             <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>
               Supported File Formats
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 12 }}>
               <div style={{ background: 'var(--bg-tertiary)', padding: 10, borderRadius: 6 }}>
-                <span style={{ color: '#ffffff', fontWeight: 600 }}>3D Formats:</span>
+                <span style={{ color: 'var(--text-main)', fontWeight: 600 }}>3D Formats:</span>
                 <div style={{ color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.5 }}>
                   OBJ, FBX, GLTF, GLB, STL, PLY, USDZ, USD, USDC, USDA, ABC (Alembic)
                 </div>
               </div>
               <div style={{ background: 'var(--bg-tertiary)', padding: 10, borderRadius: 6 }}>
-                <span style={{ color: '#ffffff', fontWeight: 600 }}>HDR & Textures:</span>
+                <span style={{ color: 'var(--text-main)', fontWeight: 600 }}>HDR & Textures:</span>
                 <div style={{ color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.5 }}>
                   Radiance HDR (.hdr), OpenEXR (.exr), PNG, JPG, WebP, TGA
                 </div>
@@ -515,10 +665,11 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
           </div>
 
           {statusMsg && (
-            <div style={{ fontSize: 12, color: '#ffffff', fontWeight: 500 }}>
+            <div style={{ fontSize: 12, color: 'var(--text-main)', fontWeight: 500 }}>
               {statusMsg}
             </div>
           )}
+        </div>
         </div>
 
         <div className="modal-footer">

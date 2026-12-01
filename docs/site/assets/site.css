@@ -1,73 +1,73 @@
-/* User guide styles. Colours and type follow the app's farm and dailies look (see src/styles/index.css):
-   charcoal and eggshell, one Lime accent, JetBrains Mono and Inter Tight (bundled in assets/fonts, SIL Open Font License). */
+/* User guide styles. Colours and type follow the app's clean & tactile look (see src/styles/index.css):
+   graphite and paper, the Indigo accent, Geist and Geist Mono (bundled in assets/fonts, SIL Open Font License). */
 
-@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Inter Tight'; src: url('fonts/inter-tight-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('fonts/geist-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('fonts/geist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
 
 :root {
-  --bg: #101112;
-  --panel: #151617;
-  --panel-2: #1c1e1f;
-  --panel-3: #26292a;
-  --line: #26292a;
-  --line-strong: #34383a;
-  --text: #eef0e8;
-  --muted: #9a9d95;
-  --faint: #6b6e68;
-  --accent: #c6f24e;
-  --accent-ink: #101112;
+  --bg: #121110;
+  --panel: #161513;
+  --panel-2: #1d1c1a;
+  --panel-3: #292826;
+  --line: #292826;
+  --line-strong: #34332f;
+  --text: #f2f1ec;
+  --muted: #a2a19d;
+  --faint: #6d6c67;
+  --accent: #7e9afe;
+  --accent-ink: #121110;
   --hover: rgba(255, 255, 255, 0.06);
   --active: rgba(255, 255, 255, 0.12);
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-  --tip: #3fb27f;
-  --note: #6aa8ff;
-  --warn: #e0a03a;
+  --tip: #8eab8f;
+  --note: #6ba7d9;
+  --warn: #e4b46c;
   --radius: 8px;
-  --font: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, 'Fira Code', 'Courier New', monospace;
+  --font: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Geist Mono', 'Cascadia Mono', Consolas, 'Fira Code', 'Courier New', monospace;
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-  --bg: #efeee9;
-  --panel: #f6f5f1;
-  --panel-2: #ffffff;
-  --panel-3: #dedcd4;
-  --line: #dcdad2;
-  --line-strong: #c8c5bc;
-  --text: #141514;
+  --bg: #f2f1ec;
+  --panel: #ecebe6;
+  --panel-2: #faf9f6;
+  --panel-3: #e4e2dc;
+  --line: #dcdad3;
+  --line-strong: #c4c2ba;
+  --text: #1f1e1c;
   --muted: #5d5f59;
   --faint: #8c8e86;
-  --accent: #4f6a00;
+  --accent: #3b4fd2;
   --accent-ink: #ffffff;
   --hover: rgba(0, 0, 0, 0.04);
   --active: rgba(0, 0, 0, 0.08);
   --shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
-  --tip: #1e8a5a;
-  --note: #2d6fd0;
-  --warn: #a86a00;
+  --tip: #5c7558;
+  --note: #3071a1;
+  --warn: #b17900;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
-    --bg: #efeee9;
-    --panel: #f6f5f1;
-    --panel-2: #ffffff;
-    --panel-3: #dedcd4;
-    --line: #dcdad2;
-    --line-strong: #c8c5bc;
-    --text: #141514;
+    --bg: #f2f1ec;
+    --panel: #ecebe6;
+    --panel-2: #faf9f6;
+    --panel-3: #e4e2dc;
+    --line: #dcdad3;
+    --line-strong: #c4c2ba;
+    --text: #1f1e1c;
     --muted: #5d5f59;
     --faint: #8c8e86;
-    --accent: #4f6a00;
+    --accent: #3b4fd2;
     --accent-ink: #ffffff;
     --hover: rgba(0, 0, 0, 0.04);
     --active: rgba(0, 0, 0, 0.08);
     --shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
-    --tip: #1e8a5a;
-    --note: #2d6fd0;
-    --warn: #a86a00;
+    --tip: #5c7558;
+    --note: #3071a1;
+    --warn: #b17900;
     color-scheme: light;
   }
 }

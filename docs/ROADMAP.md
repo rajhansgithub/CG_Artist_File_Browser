@@ -249,6 +249,9 @@ Sound designers and game developers need fast, zero-latency inspection of game a
 ### 7.5 Farm & Dailies Look `[COMPLETED in 1.28.0]`
 - Series strips (frames, UDIM tiles, texture sets), version numerals and colour-label stamps on tiles, a Version stack in the Inspector, a slate before viewers, burn-ins in the corners of pictures and video, a Jobs list in the sidebar, and the batch converter shown as a job with per-file times. Everything shown comes from the file names, the file headers or the app's own state.
 
+### 7.6 Clean & Tactile Look `[COMPLETED in 1.29.0]`
+- Studio palette (graphite / paper, Indigo accent), Geist fonts, glass toolbar and dock, file type colour dots, Exploded folder tiles, a filmstrip pill under the viewers (auto-hidden in 3D, video, sequences and audio), sidebar hide, and quiet synthesized UI sounds with Settings > Sound.
+
 **Later (not built, on purpose):** review notes pinned to a frame, a farm queue (the app has no render farm to read from) and an approval workflow. They need real data the app does not have yet.
 
 ---

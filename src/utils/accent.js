@@ -1,26 +1,29 @@
 // The accent colour. One HSV value drives every signal in the app: selection, LED numerals, stamps, chunk dots,
 // slates, burn-ins, the 3D wire and the app mark. From it this file builds the CSS variables for both themes,
-// nudging the colour where it would be hard to read on charcoal or eggshell (contrast targets below), and tells
+// nudging the colour where it would be hard to read on Graphite or Paper (contrast targets below), and tells
 // canvases and 3D scenes to redraw when it changes. Saved in localStorage like the other preferences.
 import { useSyncExternalStore } from 'react';
 
+// The studio palette (1.29.0). Indigo is the default; Lime stays for anyone who liked the 1.28.0 look.
 export const ACCENT_PRESETS = [
-  { name: 'Lime', hex: '#c6f24e' },
-  { name: 'Kodak gold', hex: '#ffc21a' },
-  { name: 'Tungsten 3200K', hex: '#ff9d52' },
-  { name: 'Ember', hex: '#ff5a36' },
-  { name: 'Grade magenta', hex: '#ff4fb8' },
-  { name: 'Crypto violet', hex: '#a98bff' },
-  { name: 'Rec.709 blue', hex: '#4f8cff' },
-  { name: 'Daylight 5600K', hex: '#4fd6f0' },
-  { name: 'Chroma green', hex: '#2ee86b' },
-  { name: 'Slate white', hex: '#e8e9e4' }
+  { name: 'Indigo', hex: '#5b78fa' },
+  { name: 'Sky', hex: '#4c93c9' },
+  { name: 'Coral', hex: '#e2664c' },
+  { name: 'Amber', hex: '#e0a23b' },
+  { name: 'Sage', hex: '#6f8a6a' },
+  { name: 'Crimson', hex: '#c23838' },
+  { name: 'Slate', hex: '#6b7076' },
+  { name: 'Stone', hex: '#dad6cd' },
+  { name: 'Paper white', hex: '#f2f1ec' },
+  { name: 'Lime', hex: '#c6f24e' }
 ];
-export const DEFAULT_ACCENT = '#c6f24e';
+export const DEFAULT_ACCENT = '#5b78fa';
+export const DEFAULT_ACCENT_NAME = 'Indigo';
+const FAIL = '#d95350'; // Crimson
 
 const STORAGE_KEY = 'cg_artist_accent';
-const DARK_BG = [16, 17, 18];
-const LIGHT_BG = [239, 238, 233];
+const DARK_BG = [18, 17, 16]; // Graphite
+const LIGHT_BG = [242, 241, 236]; // Paper
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -70,7 +73,7 @@ export const contrast = (a, b) => {
 };
 const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
 
-// Walk the colour (lighter on charcoal, darker on eggshell) until it reaches the contrast target
+// Walk the colour (lighter on Graphite, darker on Paper) until it reaches the contrast target
 function fit(hsv, bg, target, dir) {
   let { h, s, v } = hsv;
   for (let i = 0; i < 260; i++) {
@@ -90,16 +93,16 @@ const asArr = (o) => [o.h, o.s, o.v];
 // Everything derived from one HSV value
 export function computeAccent(hsv) {
   const base = hsvToRgb(hsv.h, hsv.s, hsv.v);
-  // charcoal: fill >= 3.2:1, text >= 5:1
+  // Graphite: fill >= 3.2:1, text >= 5:1
   const dA = hsvToRgb(...asArr(fit(hsv, DARK_BG, 3.2, 1)));
   const dT = hsvToRgb(...asArr(fit(rgbToHsv(...dA), DARK_BG, 5, 1)));
-  // eggshell: text >= 4.5:1, dots >= 2.6:1
+  // Paper: text >= 4.5:1, dots >= 2.6:1
   const lT = hsvToRgb(...asArr(fit(hsv, LIGHT_BG, 4.5, -1)));
   const lD = hsvToRgb(...asArr(fit(hsv, LIGHT_BG, 2.6, -1)));
-  const ink = contrast(dA, DARK_BG) >= contrast(dA, [255, 255, 255]) ? '#101112' : '#ffffff';
+  const ink = contrast(dA, DARK_BG) >= contrast(dA, [255, 255, 255]) ? '#121110' : '#ffffff';
   // the failed colour moves off red when the accent is near red
   const nearRed = Math.min(hsv.h, 360 - hsv.h);
-  const fail = hsv.s > 35 && nearRed < 32 ? (hsv.h <= 180 ? '#e0368f' : '#ff7a1a') : '#ef4444';
+  const fail = hsv.s > 35 && nearRed < 32 ? (hsv.h <= 180 ? '#e0368f' : '#ff7a1a') : FAIL;
   return {
     base: toHex(base),
     acc: toHex(dA),
@@ -114,7 +117,7 @@ export function computeAccent(hsv) {
     fail,
     darkAdj: toHex(dA) !== toHex(base),
     lightAdj: toHex(lT) !== toHex(base),
-    failAdj: fail !== '#ef4444'
+    failAdj: fail !== FAIL
   };
 }
 
@@ -123,7 +126,7 @@ export function accentCss(V) {
   const shared = `--acc:${V.acc};--acc-ink:${V.ink};--acc-rgb:${V.accRGB.join(' ')};--acc-glow:rgba(${a},.55);--fail:${V.fail};`;
   const light =
     `${shared}--acc-text:${V.lText};--acc-soft:rgba(${V.lDRGB.join(',')},.2);--acc-line:rgba(${V.lTRGB.join(',')},.55);` +
-    `--farm-done:${V.lDone};--dot-on:#161716;--dot-mid:#9a988f`;
+    `--farm-done:${V.lDone};--dot-on:${V.lText};--dot-mid:#a2a19d`;
   return (
     `:root{${shared}--acc-text:${V.text};--acc-soft:rgba(${a},.10);--acc-line:rgba(${a},.5);` +
     `--dot-on:${V.acc};--dot-mid:${V.mid};--farm-done:${V.acc}}\n` +

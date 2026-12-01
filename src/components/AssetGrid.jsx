@@ -266,11 +266,7 @@ function AssetCard({
       >
         <div className="card-preview folder-preview" style={{ cursor: 'pointer' }}>
           {showPeek ? (
-            <div className={`folder-peek n${Math.min(peekUrls.length, 4)}`}>
-              {peekUrls.slice(0, 4).map((url) => (
-                <img key={url} src={url} alt="" draggable={false} />
-              ))}
-            </div>
+            <FolderLayers urls={peekUrls} color={labelColor?.hex} />
           ) : (
             <FolderIcon item={item} size={52} color="var(--accent)" strokeWidth={1.25} />
           )}
@@ -279,9 +275,11 @@ function AssetCard({
             <Stamp color={labelColor} />
             {marks}
           </div>
+          {/* Folders with pictures show them as layers that spread on hover (FolderLayers), so the folder
+              slideshow only plays on folders drawn with their icon */}
           <HoverPreview
             item={item}
-            kind={hoverKind(item, showPeek ? peekUrls.length : 0)}
+            kind={showPeek ? null : hoverKind(item, 0)}
             cardRef={cardRef}
             fit="cover"
             peekUrls={peekUrls}
@@ -373,7 +371,7 @@ function AssetCard({
       <div className={`card-preview ${showWhole ? 'show-whole' : ''}`}>
         {/* Pro shows the extension; Simple shows a small kind icon on anything that is not a plain picture */}
         <div className="card-tl">
-          <span className={`card-badge card-badge-ext ${badgeClass}`}>{ext || 'FILE'}</span>
+          <span className={`card-badge card-badge-ext ${badgeClass}`} data-kind={item.isSequence ? 'sequence' : item.category}>{ext || 'FILE'}</span>
           {KindIcon && (
             <span className="card-badge card-badge-kind" title={ext}>
               <KindIcon size={12} />
@@ -520,6 +518,44 @@ function AssetCard({
             {item.isSequence ? `${item.frameCount} frames` : formatBytes(item.size)}
           </span>
         </span>
+      </div>
+    </div>
+  );
+}
+
+// Folder tile, "Exploded": up to four pictures from inside the folder float as layers over a folder plate, seen
+// at an angle. Hovering spreads the layers apart, and moving the pointer across the tile brings the picture under
+// it to the top, so you can look through what the folder holds without opening it. CSS only while at rest.
+function FolderLayers({ urls, color }) {
+  const layers = urls.slice(0, 4);
+  const [front, setFront] = useState(-1);
+  const onMove = (e) => {
+    if (layers.length < 2) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const i = Math.min(layers.length - 1, Math.max(0, Math.floor(((e.clientX - box.left) / box.width) * layers.length)));
+    if (i !== front) setFront(i);
+  };
+  return (
+    <div
+      className={`folder-explode n${layers.length}`}
+      style={color ? { '--fc': color } : undefined}
+      onMouseMove={onMove}
+      onMouseLeave={() => setFront(-1)}
+    >
+      <div className="fx-plate">
+        <span className="fx-base" />
+        {layers
+          .map((url, i) => (
+            <img
+              key={url}
+              src={url}
+              alt=""
+              draggable={false}
+              className={`fx-l l${i} ${front === i ? 'front' : ''}`}
+              style={{ '--i': i }}
+            />
+          ))
+          .reverse()}
       </div>
     </div>
   );

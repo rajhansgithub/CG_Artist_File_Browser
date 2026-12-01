@@ -116,12 +116,12 @@ export function markSvg(o = {}) {
   const plate = o.plate === undefined ? 'dark' : o.plate;
   const dark = plate !== 'light';
   const N = o.N || markGridFor(size);
-  const ink = o.ink || (dark ? '#eef0e8' : '#141514');
-  const acc = o.acc || '#c6f24e';
+  const ink = o.ink || (dark ? '#f2f1ec' : '#1f1e1c');
+  const acc = o.acc || '#7e9afe';
   const off = o.offColor || (dark ? '#202322' : '#dedcd4');
   const paths = markPaths(size, { N, px: o.px, off: o.off, plate: !!plate, ang: o.ang });
   const bg = plate
-    ? `<rect width="${size}" height="${size}" rx="${f(size * 0.22)}" fill="${dark ? '#101112' : '#efeee9'}"${dark ? '' : ' stroke="rgba(20,21,20,.12)"'}/>`
+    ? `<rect width="${size}" height="${size}" rx="${f(size * 0.22)}" fill="${dark ? '#121110' : '#f2f1ec'}"${dark ? '' : ' stroke="rgba(31,30,28,.12)"'}/>`
     : '';
   const p = (d, c) => (d ? `<path d="${d}" fill="${c}"/>` : '');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${bg}${p(paths.off, off)}${p(paths.ink, ink)}${p(paths.acc, acc)}</svg>`;

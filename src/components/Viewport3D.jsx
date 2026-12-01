@@ -1588,7 +1588,7 @@ export default function Viewport3D({
       {/* Error Overlay */}
       {loadError && (
         <div className="loading-overlay" style={{ background: 'rgba(15, 23, 42, 0.95)' }}>
-          <div style={{ color: '#ef4444', fontSize: 16, fontWeight: 600 }}>Failed to Load 3D Asset</div>
+          <div style={{ color: 'var(--c-crimson)', fontSize: 16, fontWeight: 600 }}>Failed to Load 3D Asset</div>
           <div style={{ color: 'var(--text-secondary)', maxWidth: 450, textAlign: 'center', fontSize: 13 }}>
             {loadError}
           </div>
