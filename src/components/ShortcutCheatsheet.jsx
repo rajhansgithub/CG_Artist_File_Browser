@@ -1,4 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
+import AppMark from './AppMark';
 import { SHORTCUT_GROUPS } from '../utils/shortcutList';
 import { isTextEntryTarget } from '../utils/quickLook';
 import '../styles/shortcut-cheatsheet.css';
@@ -45,7 +46,10 @@ export default function ShortcutCheatsheet({ onOpenGuide }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-header">
-          <span>Keyboard shortcuts</span>
+          <span className="with-mark">
+            <AppMark size={22} />
+            Keyboard shortcuts
+          </span>
           <button className="icon-btn" style={{ width: 28, height: 28 }} onClick={() => setIsOpen(false)} aria-label="Close">
             ✕
           </button>

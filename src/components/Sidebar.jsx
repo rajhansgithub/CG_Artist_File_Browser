@@ -12,10 +12,13 @@ import {
   History,
   CircleHelp,
   SlidersHorizontal,
-  Layers,
+  Activity,
   Trophy
 } from 'lucide-react';
 import { useAchievementLevel } from '../achievements/level.js';
+import AppMark from './AppMark';
+import { ChunkDots } from './FarmBits';
+import { sidebarJobs, useConvertJob } from '../utils/jobsStore';
 import FolderIcon from './FolderIcon';
 import RecentFolders from './RecentFolders';
 import { useFolderIcons } from '../utils/folderIconStore';
@@ -60,7 +63,8 @@ const FLYOUTS = {
   locations: { title: 'Drives and network', icon: HardDrive },
   folders: { title: 'Folders', icon: FolderTree },
   recent: { title: 'Recent folders', icon: History },
-  starred: { title: 'Starred assets', icon: Star }
+  starred: { title: 'Starred assets', icon: Star },
+  jobs: { title: 'Jobs', icon: Activity }
 };
 
 // Simple mode shows a slim icon rail whose buttons open the same lists as pop-outs. Pro mode shows the full sidebar.
@@ -82,9 +86,12 @@ export default function Sidebar({
   onRemoveNetworkLocation,
   onConnectNetwork,
   recentFolders,
-  onClearRecentFolders
+  onClearRecentFolders,
+  transferJobs
 }) {
   const { openMenu } = useFolderIcons();
+  const convertJob = useConvertJob();
+  const jobs = sidebarJobs(transferJobs, convertJob);
   const ach = useAchievementLevel();
   const updates = useUpdates();
   const updateTitle = hasNewVersion(updates) ? `Update available: v${updates.found.version}` : '';
@@ -283,6 +290,26 @@ export default function Sidebar({
       </div>
     );
 
+  // Copies, moves and a running batch convert, each with one dot per file. Nothing is shown when there are none.
+  const jobsSection = () =>
+    jobs.length ? (
+      <div className="sidebar-jobs" role="status" aria-live="polite">
+        <div className="sidebar-section-title">
+          <span>Jobs</span>
+          <span className="count">{jobs.length}</span>
+        </div>
+        {jobs.map((job) => (
+          <div key={job.id} className="job-row" title={`${job.title}: ${job.detail}`}>
+            <div className="job-top">
+              <span className="job-name">{job.title}</span>
+              <span className="job-pct">{job.percent}%</span>
+            </div>
+            <ChunkDots dots={job.dots} s={7} className="job-dots" />
+          </div>
+        ))}
+      </div>
+    ) : null;
+
   const blenderReady = !!blenderStatus?.available;
   const blenderTitle = blenderReady
     ? 'Blender converter is ready (for ABC and USD). Click to configure.'
@@ -292,9 +319,7 @@ export default function Sidebar({
     return (
       <aside className="sidebar sidebar-pro">
         <div className="sidebar-brand">
-          <div className="brand-mark">
-            <Layers size={13} />
-          </div>
+          <AppMark size={30} />
           <span>CG Artist File Browser</span>
         </div>
         <div className="sidebar-scroll">
@@ -305,6 +330,7 @@ export default function Sidebar({
           {starredSection()}
           {subfoldersSection()}
         </div>
+        {jobsSection()}
         <div className="sidebar-foot">
           <button className="foot-btn" onClick={onOpenFolderPicker} title="Open Folder...">
             <FolderOpen size={14} />
@@ -346,8 +372,8 @@ export default function Sidebar({
   return (
     <>
       <nav className="sidebar sidebar-rail" ref={railRef} aria-label="Places">
-        <div className="brand-mark rail-brand" title="CG Artist File Browser">
-          <Layers size={14} />
+        <div className="rail-brand" title="CG Artist File Browser">
+          <AppMark size={32} />
         </div>
         <button className="rail-btn" onClick={onOpenFolderPicker} title="Open Folder..." aria-label="Open Folder">
           <FolderOpen size={19} strokeWidth={1.7} />
@@ -378,6 +404,12 @@ export default function Sidebar({
           })}
         </div>
         <div className="rail-spacer" />
+        {jobs.length > 0 && (
+          <button className={`rail-btn rail-jobs ${flyout === 'jobs' ? 'active' : ''}`} onClick={() => setFlyout((o) => (o === 'jobs' ? null : 'jobs'))} title={`${jobs.length} running`} aria-label="Jobs">
+            <Activity size={19} strokeWidth={1.7} />
+            <span className="rail-jobs-n">{jobs.length}</span>
+          </button>
+        )}
         <button className={`rail-btn ach-rail-btn is-m${ach.rank.m}`} onClick={onOpenAchievements} title={achTitle} aria-label={achTitle}>
           <Trophy size={19} strokeWidth={1.7} />
           <span className="ach-rail-lv">{ach.level}</span>
@@ -408,6 +440,7 @@ export default function Sidebar({
             </>
           )}
           {flyout === 'recent' && (recentFolders?.length ? recentSection() : <div className="nav-empty">No recent folders yet</div>)}
+          {flyout === 'jobs' && (jobs.length ? jobsSection() : <div className="nav-empty">No jobs running</div>)}
           {flyout === 'starred' && (favoriteFiles.length ? starredSection() : <div className="nav-empty">Star a file to find it here</div>)}
         </div>
       )}

@@ -23,6 +23,7 @@ import {
 } from '../utils/imageSequence';
 import { SequenceFrameLoader } from '../utils/sequenceFrameLoader';
 import { watched } from '../achievements/observer.js';
+import BurnIns from './BurnIns';
 
 // Color Matrix for channel soloing (RGB, R, G, B, Alpha, Lum) and exposure EV (same maths as the video player)
 function getColorMatrix(channel, exposure) {
@@ -1146,6 +1147,13 @@ export default function ImageSequencePlayer({
         onDoubleClick={handleStageDoubleClick}
       >
         <canvas ref={canvasRef} className="video-element" style={getStageStyle()} />
+        <BurnIns
+          asset={asset}
+          frame={frameNumber}
+          timecode={formatTimecode(idx / fps, fps)}
+          size={dims}
+          floating={floating}
+        />
 
         {/* Guides Overlay */}
         {guideMode !== 'none' && (
@@ -1207,7 +1215,7 @@ export default function ImageSequencePlayer({
               transform: 'translateX(-50%)',
               background: 'rgba(12, 12, 12, 0.92)',
               backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(56, 189, 248, 0.4)',
+              border: '1px solid rgb(var(--acc-rgb) / 0.4)',
               borderRadius: 8,
               padding: '8px 18px',
               display: 'flex',
@@ -1230,7 +1238,7 @@ export default function ImageSequencePlayer({
             title="Click or Double-Click to Reset Zoom (0)"
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Maximize2 size={15} color="#38bdf8" />
+              <Maximize2 size={15} color="var(--acc-text)" />
               <span style={{ fontSize: 13, fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-mono)' }}>
                 Zoom: {Math.round(zoomLevel * 100)}%
               </span>
@@ -1252,7 +1260,7 @@ export default function ImageSequencePlayer({
               transform: 'translateX(-50%)',
               background: 'rgba(12, 12, 12, 0.92)',
               backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(56, 189, 248, 0.5)',
+              border: '1px solid rgb(var(--acc-rgb) / 0.5)',
               borderRadius: 8,
               padding: '8px 18px',
               display: 'flex',
@@ -1265,7 +1273,7 @@ export default function ImageSequencePlayer({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Film size={15} color="#38bdf8" />
+              <Film size={15} color="var(--acc-text)" />
               <span style={{ fontSize: 13, fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-mono)' }}>
                 Frame {formatFrameNumber(seq, frameNumber)} / {seq.last}
               </span>
@@ -1323,7 +1331,7 @@ export default function ImageSequencePlayer({
           {exposure !== 0 && (
             <span
               className="loop-indicator-badge"
-              style={{ background: 'rgba(245, 158, 11, 0.2)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.4)' }}
+              style={{ background: 'rgb(245 158 11 / 0.2)', color: 'var(--warn)', border: '1px solid rgb(245 158 11 / 0.4)' }}
             >
               EXP: {exposure >= 0 ? `+${exposure.toFixed(2)}` : exposure.toFixed(2)} EV
             </span>
@@ -1331,7 +1339,7 @@ export default function ImageSequencePlayer({
           {zoomLevel !== 1.0 && (
             <span
               className="loop-indicator-badge"
-              style={{ background: 'rgba(56, 189, 248, 0.2)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.4)' }}
+              style={{ background: 'rgb(var(--acc-rgb) / 0.2)', color: 'var(--acc-text)', border: '1px solid rgb(var(--acc-rgb) / 0.4)' }}
             >
               ZOOM: {Math.round(zoomLevel * 100)}%
             </span>

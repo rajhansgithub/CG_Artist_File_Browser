@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { AccentPopover } from './AccentPicker';
 import { LabelFilterMenu } from './LabelPanels';
 import { Search, RefreshCw, X } from 'lucide-react';
 
@@ -21,9 +22,11 @@ export default function Header({
   uiMode,
   onChangeUiMode,
   navNode,
-  toolsNode
+  toolsNode,
+  onOpenSettings
 }) {
   const pro = uiMode === 'pro';
+  const [accentOpen, setAccentOpen] = useState(false);
 
   return (
     <div className="topbar-area">
@@ -63,6 +66,28 @@ export default function Header({
             </button>
           ) : (
             <kbd className="tb-search-key">Ctrl F</kbd>
+          )}
+        </div>
+
+        <div className="acc-wrap">
+          <button
+            className={`acc-btn ${accentOpen ? 'on' : ''}`}
+            onClick={() => setAccentOpen((v) => !v)}
+            title="Accent colour"
+            aria-label="Accent colour"
+            aria-expanded={accentOpen}
+          >
+            <i />
+            {pro && <span>Accent</span>}
+          </button>
+          {accentOpen && (
+            <AccentPopover
+              onClose={() => setAccentOpen(false)}
+              onMore={() => {
+                setAccentOpen(false);
+                onOpenSettings?.();
+              }}
+            />
           )}
         </div>
 

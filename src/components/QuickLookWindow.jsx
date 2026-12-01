@@ -11,6 +11,7 @@ import {
   Viewport3D,
   HdrExrInspector
 } from './lazyViewers';
+import Slate from './Slate';
 import { getQuickLookViewer } from '../utils/quickLook';
 
 // The same viewers the full view uses, shown here in a small window with `floating` set (see the .quick-look-window CSS)
@@ -118,6 +119,7 @@ export default function QuickLookWindow({ asset, folderItems, sequenceGroups, on
         </button>
       </div>
       <div className="quick-look-body">
+        {!asset.isDirectory && Viewer && <Slate key="ql-slate" asset={asset} />}
         {Viewer ? (
           <Suspense fallback={null}>
             <Viewer

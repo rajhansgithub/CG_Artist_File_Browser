@@ -243,11 +243,13 @@ Sound designers and game developers need fast, zero-latency inspection of game a
   - `Alt + Left/Right`: Navigate folder history
   - `Ctrl + Wheel`: Zoom thumbnail grid size
 
-### 7.4 Studio Color Themes
-- **Obsidian Dark** (default pure neutral `#0a0a0a`)
-- **VFX Slate** (deep blue-gray `#0f172a`, familiar to Maya / Nuke users)
-- **Blender Dark** (`#212121` with warm neutral accents)
-- **High Contrast Studio** (maximum readability under bright studio lighting)
+### 7.4 Studio Color Themes `[COMPLETED in 1.28.0]`
+- **Dark** (charcoal), **Light** (eggshell) and **System** (follows Windows), with one accent colour picked by the user (HSV picker, hex, eyedropper, ten presets). Older saved themes map onto Dark and Light.
+
+### 7.5 Farm & Dailies Look `[COMPLETED in 1.28.0]`
+- Series strips (frames, UDIM tiles, texture sets), version numerals and colour-label stamps on tiles, a Version stack in the Inspector, a slate before viewers, burn-ins in the corners of pictures and video, a Jobs list in the sidebar, and the batch converter shown as a job with per-file times. Everything shown comes from the file names, the file headers or the app's own state.
+
+**Later (not built, on purpose):** review notes pinned to a frame, a farm queue (the app has no render farm to read from) and an approval workflow. They need real data the app does not have yet.
 
 ---
 

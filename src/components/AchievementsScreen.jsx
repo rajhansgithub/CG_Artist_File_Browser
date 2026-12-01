@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import AppMark from './AppMark.jsx';
 import { X } from 'lucide-react';
 import { renderScreen, mountSettings, STRINGS } from '../achievements/ui.js';
 
@@ -24,6 +25,7 @@ export default function AchievementsScreen({ onClose }) {
   return (
     <div className="ach-screen" role="dialog" aria-modal="true" aria-label={STRINGS.title}>
       <div className="ach-screen-bar">
+        <AppMark size={26} />
         <h2>{STRINGS.title}</h2>
         <p>{STRINGS.sub}</p>
         <button ref={closeRef} type="button" className="ach-screen-x" onClick={onClose} aria-label={STRINGS.close} title={STRINGS.close}>

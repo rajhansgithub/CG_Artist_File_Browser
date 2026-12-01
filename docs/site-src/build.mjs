@@ -10,6 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { markSvg } from '../../src/utils/appMark.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CONTENT = join(HERE, 'content');
@@ -366,6 +367,7 @@ function pageHtml(p) {
 <meta name="color-scheme" content="dark light">
 <title>${esc(p.meta.title)} · CG Artist File Browser guide</title>
 <meta name="description" content="${esc(p.meta.summary || '')}">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(markSvg({ size: 64, N: 16, plate: 'dark' }))}">
 <link rel="stylesheet" href="${p.prefix}assets/site.css">
 <script>window.SITE_ROOT=${JSON.stringify(p.prefix)};try{var t=localStorage.getItem('cg_guide_theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -375,7 +377,7 @@ function pageHtml(p) {
   <button class="icon-btn menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Show the page list">
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
   </button>
-  <a class="brand" href="${p.prefix}index.html">CG Artist File Browser <span>guide</span></a>
+  <a class="brand" href="${p.prefix}index.html">${markSvg({ size: 28, N: 16, plate: 'dark' })}<b>CG Artist File Browser</b> <span>guide</span></a>
   <nav class="levels" aria-label="Reading level">
     <a href="${p.prefix}${quickHref}.html" class="${layer === 'quick' ? 'on' : ''}">Quick start</a>
     <a href="${p.prefix}${deepHref}.html" class="${layer === 'deep' ? 'on' : ''}">Deep dive</a>

@@ -14,6 +14,7 @@ import { isQuickLookNavKey } from '../utils/quickLook';
 import { formatBytes, isTxTexFormat } from '../utils/formatHelpers';
 import { decodeTiffToRGBA } from '../utils/tiffDecoder';
 import { opened, openFailed } from '../achievements/observer.js';
+import BurnIns from './BurnIns';
 
 export default function ImageViewer({
   asset,
@@ -406,7 +407,7 @@ export default function ImageViewer({
       ref={containerRef}
       className="viewport-wrapper"
       style={{
-        background: '#0a0a0a',
+        background: 'var(--bg)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -441,7 +442,7 @@ export default function ImageViewer({
             transform: 'translateX(-50%)',
             background: 'rgba(12, 12, 12, 0.94)',
             backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(56, 189, 248, 0.4)',
+            border: '1px solid rgb(var(--acc-rgb) / 0.4)',
             borderRadius: 8,
             padding: '8px 18px',
             display: 'flex',
@@ -464,7 +465,7 @@ export default function ImageViewer({
           title="Click or Double-Click to Reset Zoom (0)"
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <ZoomIn size={15} color="#38bdf8" />
+            <ZoomIn size={15} color="var(--acc-text)" />
             <span style={{ fontSize: 13, fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-mono)' }}>
               Zoom: {Math.round(scale * 100)}%
             </span>
@@ -477,10 +478,10 @@ export default function ImageViewer({
                 fitToScreen();
               }}
               style={{
-                background: 'rgba(56, 189, 248, 0.2)',
-                border: '1px solid #38bdf8',
+                background: 'rgb(var(--acc-rgb) / 0.2)',
+                border: '1px solid var(--acc-text)',
                 borderRadius: 4,
-                color: '#38bdf8',
+                color: 'var(--acc-text)',
                 fontSize: 10,
                 fontWeight: 700,
                 padding: '2px 8px',
@@ -497,6 +498,8 @@ export default function ImageViewer({
           </div>
         </div>
       )}
+
+      <BurnIns asset={asset} size={dimensions} floating={floating} />
 
       {/* Top Floating Controls Toolbar */}
       <div className="viewport-hud">

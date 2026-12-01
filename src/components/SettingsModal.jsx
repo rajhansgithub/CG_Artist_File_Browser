@@ -5,6 +5,9 @@ import { THEMES } from '../utils/themes.js';
 import { AchievementSettings } from './AchievementsScreen.jsx';
 import UpdateSection from './UpdateSection.jsx';
 import { useExternalApps, addExternalApp, removeExternalApp, scanExternalApps } from '../utils/externalAppStore.js';
+import { AccentSection } from './AccentPicker.jsx';
+import AppMark from './AppMark.jsx';
+import { setDailiesSettings, useDailiesSettings } from '../utils/dailies.js';
 import { DWELL_CHOICES, setHoverPreviewSettings, useHoverPreviewSettings } from '../utils/hoverPreview.js';
 
 // A row of choices where one is on, like the colour scheme buttons
@@ -42,6 +45,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
   const [appName, setAppName] = useState('');
   const [saving, setSaving] = useState(false);
   const hoverPreview = useHoverPreviewSettings();
+  const dailies = useDailiesSettings();
 
   useEffect(() => {
     if (isOpen) {
@@ -157,7 +161,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-card settings-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Settings size={16} color="var(--text-main)" />
@@ -180,7 +184,7 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
               Appearance
             </label>
             <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-              Colour scheme for the whole app. Your choice is remembered next time you open it.
+              Dark, Light or System (follows the Windows setting). Your choice is remembered next time you open it.
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
               {THEMES.map((t) => (
@@ -195,6 +199,31 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
                 </button>
               ))}
             </div>
+          </div>
+
+          <div style={{ height: 1, background: 'var(--border-subtle)' }} />
+
+          {/* Accent: one colour for every signal in the app (utils/accent.js) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>Accent</label>
+            <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+              One colour drives the selection, the dots and numerals, the 3D wire and the app icon inside the app.
+            </div>
+            <AccentSection />
+          </div>
+
+          <div style={{ height: 1, background: 'var(--border-subtle)' }} />
+
+          {/* Dailies: the slate before a viewer and the burn-ins in its corners (utils/dailies.js) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>Dailies</label>
+            <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+              A short slate with the file's own details appears before a viewer or Quick Look opens, and burn-ins in the corners show the
+              name, version, frame, timecode and size as the file reports them. Click or press any key to skip the slate. The slate is off when
+              Windows asks for reduced motion.
+            </div>
+            <ChoiceRow label="Slate before viewers" choices={ON_OFF} value={dailies.slate} onChange={(slate) => setDailiesSettings({ slate })} />
+            <ChoiceRow label="Burn-ins in viewers" choices={ON_OFF} value={dailies.burnIns} onChange={(burnIns) => setDailiesSettings({ burnIns })} />
           </div>
 
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
@@ -271,6 +300,18 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
                 <CircleHelp size={13} style={{ marginRight: 6, verticalAlign: -2 }} />
                 Open the user guide
               </button>
+            </div>
+          </div>
+
+          <div style={{ height: 1, background: 'var(--border-subtle)' }} />
+
+          {/* About: the app mark follows the accent */}
+          <div className="about-card">
+            <AppMark size={56} />
+            <div className="about-text">
+              <div className="about-name">CG Artist File Browser</div>
+              <div className="about-sub">Version {APP_VERSION} · for Windows · works offline</div>
+              <div className="about-sub">Fonts: JetBrains Mono and Inter Tight (SIL Open Font License), bundled with the app.</div>
             </div>
           </div>
 

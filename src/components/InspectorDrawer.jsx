@@ -10,6 +10,8 @@ import {
 } from '../utils/formatHelpers';
 import { getCachedThumbnail } from '../utils/thumbnailService';
 import { LABEL_COLORS } from '../utils/fileLabelStore';
+import { readFileInfo as readInfo, parseShot } from '../utils/dailies';
+import { ChunkDots, VersionTag, Stamp } from './FarmBits';
 import FolderIcon from './FolderIcon';
 import { FileLabelPopover } from './LabelPanels';
 import '../styles/inspector-drawer.css';
@@ -18,20 +20,6 @@ import '../styles/inspector-drawer.css';
 // layout, the EXR channels and a video or audio file's codecs, frame rate, sample rate, channels and bit depth come from
 // the backend's header read. The duration (and a video's frame size) come from the browser's own metadata, which loads
 // only the start of the media file; the backend's reading stands in when the browser cannot play the format.
-const INFO_CACHE_LIMIT = 300;
-const infoCache = new Map();
-
-function readInfo(item) {
-  const key = `${item.path}|${item.modified}`;
-  if (infoCache.has(key)) return Promise.resolve(infoCache.get(key));
-  const request = window.electronAPI?.getFileInfo ? window.electronAPI.getFileInfo(item.path) : Promise.resolve(null);
-  return request.catch(() => null).then((info) => {
-    if (infoCache.size >= INFO_CACHE_LIMIT) infoCache.delete(infoCache.keys().next().value);
-    infoCache.set(key, info);
-    return info;
-  });
-}
-
 // "Rgba8" → "RGBA, 8-bit", "Rgb32F" → "RGB, 32-bit float"
 const COLOUR_NAMES = { L: 'Grey', La: 'Grey and alpha', Rgb: 'RGB', Rgba: 'RGBA' };
 function describeColour(colorType) {
@@ -196,7 +184,10 @@ export default function InspectorDrawer({
   externalApps,
   onSendToApp,
   label,
-  labelActions
+  labelActions,
+  versionStack,
+  onSelectVersion,
+  series
 }) {
   const [tagAnchor, setTagAnchor] = useState(null);
   const path = item?.path || '';
@@ -364,6 +355,51 @@ export default function InspectorDrawer({
             <Row label="Created">{info?.created ? formatDate(info.created) : info === null ? 'Reading…' : ''}</Row>
             <Row label="Modified">{formatDate(item.modified)}</Row>
           </dl>
+
+          {/* Other versions of this file in the same folder, from the version in the names (v001, v002 ...) */}
+          {versionStack?.length > 1 && (
+            <div className="inspector-section version-stack">
+              <h4>
+                Version stack <span className="count">{versionStack.length} versions</span>
+              </h4>
+              <div className="vs-rows" role="listbox" aria-label="Versions of this file">
+                {versionStack.map((v) => (
+                  <button
+                    key={v.num}
+                    role="option"
+                    aria-selected={v.current}
+                    className={`vs-row ${v.current ? 'current' : ''}`}
+                    onClick={() => !v.current && onSelectVersion?.(v.item)}
+                    title={v.current ? 'This version' : `Select ${v.item.name}`}
+                  >
+                    <b>{v.text}</b>
+                    <span className="vs-date">{formatDate(v.modified)}</span>
+                    <span className="vs-size">{v.count > 1 ? `${v.count} frames` : formatBytes(v.size)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* A numbered series: which frames (or UDIM tiles, or maps) are there and which are missing */}
+          {series && (
+            <div className="inspector-section series-info">
+              <h4>
+                {series.kind === 'udim' ? 'UDIM tiles' : series.kind === 'texset' ? 'Texture maps' : 'Frames'}
+                <span className="count">
+                  {series.kind === 'texset' ? `${series.found} maps` : `${series.found} of ${series.total}`}
+                </span>
+              </h4>
+              <ChunkDots dots={series.dots} s={9} className="big" />
+              <div className="series-note">
+                {series.kind === 'texset'
+                  ? 'Maps of one material found next to each other.'
+                  : series.total === series.found
+                    ? 'None missing.'
+                    : `${series.total - series.found} missing${series.chunk > 1 ? `. One dot is ${series.chunk} frames.` : '.'}`}
+              </div>
+            </div>
+          )}
 
           {textureSet && (
             <div className="inspector-section">

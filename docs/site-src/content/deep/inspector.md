@@ -23,6 +23,12 @@ The fields depend on the type of file:
 - **Video and audio**: duration and media information.
 - **Folders**: the folder's created and modified dates.
 
+## Version stack and series
+
+When a file name carries a version (`v012`, `_v3`) and the same folder holds other versions of that file, the Inspector lists them under **Version stack**, newest first, with the date and size of each. Click a version to select it. An image sequence counts as one version. Nothing is listed when the name has no version or there is only one.
+
+For an image sequence, a UDIM set or a texture set, the Inspector shows one dot per chunk: lit for what is there, dim for what is missing. The same dots appear on the tile.
+
 ## Resizing
 
 Drag the left edge of the Inspector to make it wider or narrower.

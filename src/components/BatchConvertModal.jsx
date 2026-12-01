@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FileOutput, FolderOpen, X } from 'lucide-react';
+import { ChunkDots } from './FarmBits';
+import { jobDots, publishConvertJob } from '../utils/jobsStore';
 
 const FORMATS = [
   { id: 'png', label: 'PNG' },
@@ -43,6 +45,15 @@ const STATUS_TEXT = {
   cancelled: 'Cancelled'
 };
 
+// Time a file took, as measured between the app's own events: 840 ms, 2.3 s, 1 min 05 s
+const fmtMs = (ms) => {
+  if (!ms || ms < 1) return '';
+  if (ms < 1000) return `${Math.round(ms)} ms`;
+  const s = ms / 1000;
+  if (s < 60) return `${s.toFixed(s < 10 ? 1 : 0)} s`;
+  return `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, '0')} s`;
+};
+
 const lastPart = (path) => String(path || '').split(/[\\/]/).pop();
 
 // Right-click "Convert...": writes converted copies of the selected images. The work runs in Rust
@@ -65,6 +76,16 @@ export default function BatchConvertModal({ items, onClose }) {
 
   // Stops listening if the dialog goes away mid-batch
   useEffect(() => () => unlistenRef.current?.(), []);
+
+  // The sidebar lists this batch as a job while it runs
+  const jobId = useRef(`convert-${Date.now()}`).current;
+  useEffect(() => {
+    if (rows === null) return undefined;
+    publishConvertJob({ id: jobId, title: items.length === 1 ? `Converting ${items[0].name}` : `Converting ${items.length} files`, rows, ended: !!summary });
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows, summary]);
+  useEffect(() => () => publishConvertJob(null), []);
 
   // A multi-layer EXR lets the user pick which layer to convert; only the headers are read
   const hasExr = items.some((item) => (item.extension || '').toLowerCase() === '.exr');
@@ -109,7 +130,15 @@ export default function BatchConvertModal({ items, onClose }) {
           prev &&
           prev.map((row) =>
             row.index === payload.index
-              ? { ...row, status: payload.status, outPath: payload.outPath, error: payload.error }
+              ? {
+                  ...row,
+                  status: payload.status,
+                  outPath: payload.outPath,
+                  error: payload.error,
+                  // measured here, between the converting event and the end event of this file
+                  startedAt: payload.status === 'converting' ? performance.now() : row.startedAt,
+                  ms: payload.status === 'done' || payload.status === 'failed' ? (row.startedAt != null ? performance.now() - row.startedAt : null) : row.ms
+                }
               : row
           )
         );
@@ -260,47 +289,34 @@ export default function BatchConvertModal({ items, onClose }) {
         ) : (
           <>
             <div className="modal-body">
-              <div style={{ height: 6, borderRadius: 3, background: 'var(--bg-tertiary)', overflow: 'hidden' }}>
-                <div
-                  style={{
-                    width: `${rows.length ? Math.round((done / rows.length) * 100) : 0}%`,
-                    height: '100%',
-                    background: 'var(--accent-mid)',
-                    transition: 'width 0.2s'
-                  }}
-                />
-              </div>
-              <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-                {summary ? summaryText() : `${done} of ${rows.length}`}
+              <div className="convert-job">
+                <div className="convert-bar">
+                  <div style={{ width: `${rows.length ? Math.round((done / rows.length) * 100) : 0}%` }} />
+                </div>
+                <div className="convert-head">
+                  <span>{summary ? summaryText() : `${done} of ${rows.length}`}</span>
+                  <span className="convert-total">
+                    {fmtMs(rows.reduce((t, r) => t + (r.ms || 0), 0))}
+                  </span>
+                </div>
+                <ChunkDots dots={jobDots(rows.map((r) => r.status))} s={11} className="big" />
               </div>
 
-              <div style={{ maxHeight: 280, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <div className="convert-rows">
                 {rows.map((row) => (
-                  <div
-                    key={row.index}
-                    style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12, padding: '2px 0' }}
-                  >
-                    <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={row.path}>
+                  <div key={row.index} className={`convert-row ${row.status}`}>
+                    <span className="convert-dot" aria-hidden="true" />
+                    <span className="convert-name" title={row.path}>
                       {row.name}
                     </span>
-                    <span
-                      style={{
-                        flexShrink: 0,
-                        color:
-                          row.status === 'failed'
-                            ? '#ff6666'
-                            : row.status === 'done'
-                              ? 'var(--text-secondary)'
-                              : 'var(--text-muted)'
-                      }}
-                      title={row.error || row.outPath || ''}
-                    >
+                    <span className="convert-status" title={row.error || row.outPath || ''}>
                       {row.status === 'done'
                         ? `Saved as ${lastPart(row.outPath)}`
                         : row.status === 'failed'
                           ? `Failed: ${row.error}`
                           : STATUS_TEXT[row.status]}
                     </span>
+                    <span className="convert-ms">{row.ms != null ? fmtMs(row.ms) : ''}</span>
                   </div>
                 ))}
               </div>

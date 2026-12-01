@@ -447,7 +447,7 @@ export default function PdfViewer({
     <div
       className="viewport-wrapper"
       style={{
-        background: '#0a0a0a',
+        background: 'var(--bg)',
         display: 'flex',
         flexDirection: 'column',
         userSelect: 'none',

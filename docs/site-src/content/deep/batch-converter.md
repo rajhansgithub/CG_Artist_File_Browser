@@ -13,6 +13,10 @@ Select the images, right-click one of them, and choose **Convert…**. The dialo
 
 ![The batch converter dialog](media:batch-converter.webp "Pick the format and where the converted files go")
 
+## The job view
+
+While a batch runs, each file has a dot (lit when done, a ring while converting, dim while waiting, red when it failed) and the time it took, measured by the app. The same batch also shows in the sidebar under **Jobs** until it ends.
+
 ## Formats
 
 - PNG

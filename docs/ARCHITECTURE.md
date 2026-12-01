@@ -265,7 +265,14 @@ Local_WebFileBrowser_Tauri/
 │   │   ├── ImageViewer.jsx        # 2D pan/zoom image & texture viewer
 │   │   ├── PdfViewer.jsx          # Continuous-scroll PDF viewer (pdf.js)
 │   │   ├── MarkdownViewer.jsx     # Markdown reading page: images/GIFs, tables, code, outline, links
-│   │   ├── SettingsModal.jsx      # Appearance (colour scheme), updates, Blender path settings & cache management
+│   │   ├── SettingsModal.jsx      # Appearance (Dark / Light / System), accent colour, dailies (slate, burn-ins), updates, About, Blender path settings & cache management
+│   │   ├── AccentPicker.jsx       # HSV accent picker (square, hue strip, scrub fields, hex, eyedropper, presets) for Settings and the toolbar pop-over
+│   │   ├── AccentPreview.jsx      # Row of dots in one colour, the accent preview in Settings and on the preset cards
+│   │   ├── AppMark.jsx            # The app mark (clapper slate over two rings, as dots) as SVG; follows the accent and the theme
+│   │   ├── BurnIns.jsx            # Viewer corner text: name with SEQ / SH codes, version, frame, timecode, pixel size (real values only)
+│   │   ├── FarmBits.jsx           # Chunk dots and strip for series, version numeral, label stamp
+│   │   ├── Led.jsx                # Dot-matrix numerals and letters as SVG
+│   │   ├── Slate.jsx              # The slate shown for about half a second before a viewer or Quick Look
 │   │   ├── UpdateSection.jsx      # Settings > Updates: check, what's new, download and install
 │   │   ├── UpdateNotice.jsx       # Corner notice: updated, update failed, or a new version is out
 │   │   ├── TxTexViewer.jsx        # Arnold .tx / RenderMan .tex viewer: mip levels, "will it be sharp enough?" check
@@ -277,7 +284,9 @@ Local_WebFileBrowser_Tauri/
 │   │   └── Viewport3D.jsx         # Three.js 3D viewport (PBR, wireframe, clay, MatCaps, turntable)
 │   ├── styles/
 │   │   ├── hover-preview.css      # Hover preview overlay: scrub strip, playhead, chips, hover bar moving above the strip
-│   │   └── index.css              # Colour scheme design system (dark, dark gray, true black, light)
+│   │   ├── fonts.css              # @font-face for the bundled JetBrains Mono and Inter Tight (src/assets/fonts, SIL Open Font License)
+│   │   ├── farm.css               # Farm & dailies look, loaded last: tiles, strips, slate, burn-ins, accent picker, jobs, reduced-motion rules
+│   │   └── index.css              # Design tokens: charcoal (dark) and eggshell (light) surfaces, legacy token names mapped onto them
 │   ├── hooks/
 │   │   └── useQuickLook.js        # Space / Esc for the Quick Look floating window
 │   ├── utils/
@@ -305,7 +314,13 @@ Local_WebFileBrowser_Tauri/
 │   │   ├── txTexAnalysis.js       # Sharpness maths and plain-words verdicts for .tx / .tex
 │   │   ├── txTexDecoder.js        # TIFF mip-pyramid reader for .tx / .tex (tiles, region decoding)
 │   │   ├── txTexPreview.js        # Canvas painting of a texture at final-render pixel size
-│   │   ├── themes.js              # Colour scheme list, remembered choice and apply (Settings > Appearance)
+│   │   ├── themes.js              # Dark / Light / System, remembered choice (old saved themes migrate), apply
+│   │   ├── accent.js              # The accent colour: HSV state, contrast fitting for dark and light, CSS variables, redraw hooks for canvases and 3D
+│   │   ├── appMark.js             # Geometry of the app mark (dots), shared by the component, the favicon, the guide and scripts/make-icons.mjs
+│   │   ├── ledFont.js             # 5x7 dot-matrix glyphs for the LED numerals
+│   │   ├── dailies.js             # Slate / burn-in settings, version and shot parsing, version stack, series (chunk) index, shared file-header cache
+│   │   ├── jobsStore.js           # Sidebar Jobs: file transfers and the running batch convert, one dot per file
+│   │   ├── stage3d.js             # 3D stage colours (background, grid, wire) that follow the theme and accent
 │   │   └── viewportCamera.js      # 3D viewport camera rig: lens presets, ortho, snap views, view state
 │   ├── App.jsx                    # Root view routing & global state
 │   ├── main.jsx                   # React 19 entrypoint
@@ -326,6 +341,8 @@ Local_WebFileBrowser_Tauri/
 │   │   └── user_guide.rs          # Help: docs/site is embedded (build.rs lists it), saved to the app data folder, opened in the browser
 │   ├── Cargo.toml                 # Rust dependencies (tauri, rayon, image, exr, sysinfo)
 │   └── tauri.conf.json            # Window dimensions, bundle targets, asset protocol
+├── scripts/
+│   └── make-icons.mjs             # Renders the app mark into src-tauri/icons (png, ico, icns); run it again after changing utils/appMark.js
 ├── package.json                   # Pure Tauri scripts and dependencies
 ├── vite.config.mjs                # Vite build configuration
 └── README.md                      # Public documentation and versioned roadmap
@@ -398,7 +415,7 @@ git remote set-url origin https://github.com/rajhansgithub/CG_Artist_File_Browse
 
 All agents (**Antigravity**, **Claude Code**) and human contributors must strictly adhere to **Semantic Versioning (`MAJOR.MINOR.PATCH`)** when determining the next release version.
 
-**Current release version:** `1.27.0`
+**Current release version:** `1.28.0`
 
 `npm run version:check` (also run in CI) fails unless `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and the line above all carry the same plain `MAJOR.MINOR.PATCH` version.
 

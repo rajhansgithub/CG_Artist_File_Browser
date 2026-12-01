@@ -1,3 +1,4 @@
+import { stageColors } from '../utils/stage3d';
 import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -31,6 +32,7 @@ import {
   ChevronUp
 } from 'lucide-react';
 import { opened, openFailed } from '../achievements/observer.js';
+import BurnIns from './BurnIns';
 
 const SPHERE_SIZES = {
   big_bada: { id: 'big_bada', name: 'Big bada sphere = 300 meters', radius: 150, meters: 300 },
@@ -218,7 +220,7 @@ export default function HdrExrInspector({
     const height = containerRef.current.clientHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0a0a0a);
+    scene.background = new THREE.Color(stageColors().bg);
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
@@ -1384,6 +1386,7 @@ export default function HdrExrInspector({
       onDoubleClick={handleDoubleClick}
     >
       <div ref={containerRef} className="canvas-container" />
+      <BurnIns asset={asset} floating={floating} />
 
       {/* Floating Exposure HUD when holding E (same look as the video player's exposure HUD) */}
       {isEActive && (
@@ -1432,7 +1435,7 @@ export default function HdrExrInspector({
             transform: 'translateX(-50%)',
             background: 'rgba(12, 12, 12, 0.94)',
             backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(56, 189, 248, 0.4)',
+            border: '1px solid rgb(var(--acc-rgb) / 0.4)',
             borderRadius: 8,
             padding: '8px 18px',
             display: 'flex',
@@ -1455,12 +1458,12 @@ export default function HdrExrInspector({
           title="Click or Double-Click to Reset Zoom (0)"
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Maximize2 size={15} color="#38bdf8" />
+            <Maximize2 size={15} color="var(--acc-text)" />
             <span style={{ fontSize: 13, fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-mono)' }}>
               {viewMode === 'pano' ? `360° Zoom: ${Math.round((60 / currentFov) * 100)}%` : 'Zoom Adjusted'}
             </span>
             {viewMode === 'pano' && (
-              <span style={{ fontSize: 11, color: '#38bdf8' }}>
+              <span style={{ fontSize: 11, color: 'var(--acc-text)' }}>
                 (FOV: {currentFov.toFixed(1)}°)
               </span>
             )}
@@ -1470,10 +1473,10 @@ export default function HdrExrInspector({
                 resetZoom();
               }}
               style={{
-                background: 'rgba(56, 189, 248, 0.2)',
-                border: '1px solid #38bdf8',
+                background: 'rgb(var(--acc-rgb) / 0.2)',
+                border: '1px solid var(--acc-text)',
                 borderRadius: 4,
-                color: '#38bdf8',
+                color: 'var(--acc-text)',
                 fontSize: 10,
                 fontWeight: 700,
                 padding: '2px 8px',
@@ -1716,7 +1719,7 @@ export default function HdrExrInspector({
           {/* Header */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 6, borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 12.5, color: '#ffffff' }}>
-              <SunMedium size={15} color="#38bdf8" />
+              <SunMedium size={15} color="var(--acc-text)" />
               <span>HDR / EXR STUDIO</span>
               <span style={{ fontSize: 9.5, color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                 {textureInfo?.format || asset.extension}
@@ -1753,7 +1756,7 @@ export default function HdrExrInspector({
               title={collapsedSections.histogram ? "Click to expand histogram" : "Click to collapse histogram"}
             >
               <div className="inspector-section-title">
-                <BarChart3 size={13} color="#38bdf8" />
+                <BarChart3 size={13} color="var(--acc-text)" />
                 <span>HISTOGRAM</span>
               </div>
               <div className="inspector-section-meta">
@@ -1801,7 +1804,7 @@ export default function HdrExrInspector({
               title={collapsedSections.pass ? "Click to expand passes" : "Click to collapse passes"}
             >
               <div className="inspector-section-title">
-                <Layers size={13} color="#38bdf8" />
+                <Layers size={13} color="var(--acc-text)" />
                 <span>RENDER PASS / AOV</span>
                 {loading && <Loader2 size={11} className="animate-spin" style={{ color: 'var(--accent-primary)' }} />}
               </div>
@@ -1898,7 +1901,7 @@ export default function HdrExrInspector({
               title={collapsedSections.exposure ? "Click to expand exposure" : "Click to collapse exposure"}
             >
               <div className="inspector-section-title">
-                <SunMedium size={13} color="#38bdf8" />
+                <SunMedium size={13} color="var(--acc-text)" />
                 <span>EXPOSURE</span>
               </div>
               <div className="inspector-section-meta">
@@ -1995,7 +1998,7 @@ export default function HdrExrInspector({
               title={collapsedSections.whiteBalance ? "Click to expand white balance" : "Click to collapse white balance"}
             >
               <div className="inspector-section-title">
-                <Thermometer size={13} color="#38bdf8" />
+                <Thermometer size={13} color="var(--acc-text)" />
                 <span>WHITE BALANCE</span>
               </div>
               <div className="inspector-section-meta">
@@ -2085,7 +2088,7 @@ export default function HdrExrInspector({
               title={collapsedSections.toneMapping ? "Click to expand tone mapping" : "Click to collapse tone mapping"}
             >
               <div className="inspector-section-title">
-                <Activity size={13} color="#38bdf8" />
+                <Activity size={13} color="var(--acc-text)" />
                 <span>TONE MAPPING</span>
               </div>
               <div className="inspector-section-meta">
@@ -2122,7 +2125,7 @@ export default function HdrExrInspector({
               title={collapsedSections.wipe ? "Click to expand wipe controls" : "Click to collapse wipe controls"}
             >
               <div className="inspector-section-title">
-                <Columns size={13} color="#38bdf8" />
+                <Columns size={13} color="var(--acc-text)" />
                 <span>A/B CURTAIN WIPE</span>
               </div>
               <div className="inspector-section-meta">
@@ -2175,7 +2178,7 @@ export default function HdrExrInspector({
                 title={collapsedSections.metadata ? "Click to expand metadata" : "Click to collapse metadata"}
               >
                 <div className="inspector-section-title">
-                  <Sliders size={13} color="#38bdf8" />
+                  <Sliders size={13} color="var(--acc-text)" />
                   <span>METADATA & SPECS</span>
                 </div>
                 <div className="inspector-section-meta">
@@ -2202,7 +2205,7 @@ export default function HdrExrInspector({
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: 'var(--text-secondary)' }}>Orientation:</span>
-                    <span style={{ color: flipVertical ? '#38bdf8' : '#ffffff' }}>
+                    <span style={{ color: flipVertical ? 'var(--acc-text)' : '#ffffff' }}>
                       {flipVertical ? 'Flipped (V)' : 'Standard'}
                     </span>
                   </div>
@@ -2217,7 +2220,7 @@ export default function HdrExrInspector({
           <div className="pixel-probe-hud">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: 'var(--text-main)' }}>
-                <Pipette size={13} color="#38bdf8" />
+                <Pipette size={13} color="var(--acc-text)" />
                 <span>32-BIT COLOR PROBE</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -2230,7 +2233,7 @@ export default function HdrExrInspector({
                   }}
                   title={isProbePinned ? 'Unpin Eyedropper' : 'Pin Eyedropper'}
                 >
-                  {isProbePinned ? <Lock size={11} color="#38bdf8" /> : <Unlock size={11} color="#888888" />}
+                  {isProbePinned ? <Lock size={11} color="var(--acc-text)" /> : <Unlock size={11} color="#888888" />}
                 </button>
                 <button
                   className="icon-btn"
@@ -2304,7 +2307,7 @@ export default function HdrExrInspector({
                 {/* Luminance & IRE Rating */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
                   <span style={{ color: 'var(--text-secondary)' }}>Luminance / IRE:</span>
-                  <span style={{ color: probeData.ire > 100 ? '#eab308' : '#ffffff', fontWeight: 600 }}>
+                  <span style={{ color: probeData.ire > 100 ? 'var(--warn)' : '#ffffff', fontWeight: 600 }}>
                     {probeData.lumLin} ({probeData.ire}% IRE)
                   </span>
                 </div>
@@ -2325,7 +2328,7 @@ export default function HdrExrInspector({
           onClick={() => setSidebarOpen(true)}
           title="Open HDR / EXR Studio Inspector (Press I or N)"
         >
-          <Sliders size={13} color="#38bdf8" />
+          <Sliders size={13} color="var(--acc-text)" />
           <span>Inspector</span>
           <ChevronLeft size={13} />
         </button>

@@ -2,7 +2,9 @@
 
 <div align="center">
 
-[![Release](https://img.shields.io/github/v/release/rajhansgithub/CG_Artist_File_Browser?include_prereleases&color=00e5ff&style=flat-square)](https://github.com/rajhansgithub/CG_Artist_File_Browser/releases)
+<img src="docs/app-mark.svg" width="96" height="96" alt="CG Artist File Browser icon: a clapper slate over two rings, made of dots">
+
+[![Release](https://img.shields.io/github/v/release/rajhansgithub/CG_Artist_File_Browser?include_prereleases&color=c6f24e&style=flat-square)](https://github.com/rajhansgithub/CG_Artist_File_Browser/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue?style=flat-square)](https://github.com/rajhansgithub/CG_Artist_File_Browser)
 [![Tauri](https://img.shields.io/badge/Tauri-v2-FFC131?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
@@ -31,6 +33,13 @@
 - **Multi-File Compare Drop**: Drop two images or HDR maps simultaneously to automatically launch the side-by-side comparison workspace.
 - **In-App Dragging**: Drag asset cards within the browser directly onto the floating Compare Dock slots.
 - **Network Drives & Shares**: Mapped network drives (`Z:`) show up next to local drives. Click the empty part of the path bar (or press `Ctrl`+`L`) and type a path such as `\\mypc\library` or `//mypc/library`, just like File Explorer; opened shares are remembered in the sidebar. If Windows blocks a share the app cannot sign in to (error 1272), use the **+** next to NETWORK LOCATIONS to connect with a username and password; the password is kept in Windows Credential Manager and the share reconnects every time the app starts. Slow or offline shares never freeze the app.
+
+### 🎞️ Farm & Dailies Look (v1.28.0)
+- **Dark, Light or System** theme with one **accent colour** you pick (HSV picker, hex, eyedropper, ten presets; the Accent button in the top bar). Everything in the app follows it, including the 3D wire and the app icon.
+- **Series at a glance**: image sequences, UDIM sets and texture sets show a strip of dots on the tile, one per chunk, with missing frames or tiles left dim. A `v012` in the name shows as a small numeral on the tile, and the Inspector lists the other versions of the file in the folder.
+- **Slate and burn-ins**: a short slate with the file's own details before a viewer or Quick Look opens, and burn-ins (name, shot, version, frame, timecode, pixel size) in the corners of pictures and video. Both are switches in Settings > Dailies.
+- **Jobs**: copies, moves and batch conversions show in the sidebar while they run.
+- Fonts (JetBrains Mono and Inter Tight, SIL Open Font License) are built into the app, so it never asks the network for them.
 
 ### 🧊 3D Studio Viewport (WebGL / Three.js)
 - **Interactive Orbit Controls**: Smooth orbit, pan, and zoom with auto-centering and framing bounding boxes.
@@ -148,6 +157,7 @@ We follow an iterative release cadence with standalone testable builds for each 
 - [x] **v1.0.8**: Viewport wireframe overhaul, dynamic polygonOffset, USD/Alembic embedded converter, and performance tuning.
 - [x] **v1.0.9**: Multi-threaded folder indexing (Rayon), native Rust thumbnail pipeline (HDR, EXR, TIFF, TGA, PNG, JPEG, WebP, BMP), raw IPC ArrayBuffer streaming, and Hold-E exposure EV grading in HDR/EXR inspector.
 - [x] **v1.0.10**: Seamless viewport lifecycle management — auto-closes any open asset viewer when navigating to folders from sidebar, pinned favorites, drives, or breadcrumbs.
+- [x] **v1.28.0**: Farm & dailies look: Dark / Light / System with a picked accent colour, a new app icon, series strips and version numerals on tiles, version stack in the Inspector, slate and burn-ins, and a Jobs list.
 - [ ] **v1.0.11**: Next patch release (bug fixes, small UI adjustments, dependency updates, and maintenance).
 - [ ] **v1.1.0**: Next feature milestone release (features from [`docs/ROADMAP.md`](docs/ROADMAP.md) like USD hierarchy inspection, image sequence playback, batch converter).
 

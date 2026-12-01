@@ -99,7 +99,7 @@ export default function UpdateSection() {
                   style={{
                     height: '100%',
                     width: u.status === 'installing' ? '100%' : `${pct ?? 30}%`,
-                    background: 'var(--accent, #0a84ff)',
+                    background: 'var(--acc)',
                     transition: 'width 0.2s ease',
                   }}
                 />

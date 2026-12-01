@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { buildUvLines, POLYGON_WIRE_MAX_TRIANGLES } from '../utils/meshTopology';
+import { accentCss2d, useAccent } from '../utils/accent';
 import { randomMeshColor } from '../utils/smoothPreview';
 import '../styles/viewport-panels.css';
 
@@ -25,6 +26,7 @@ export default function UvView({ root, selected, onClose }) {
   const [view, setView] = useState(null); // { cx, cy, scale } scale = pixels per UV unit; null = fit
   const [colorByMesh, setColorByMesh] = useState(true);
   const dragRef = useRef(null);
+  const accent = useAccent(); // redraw when the accent changes
 
   // Line data per mesh, built once per picked object
   const data = useMemo(() => {
@@ -103,7 +105,7 @@ export default function UvView({ root, selected, onClose }) {
     // Mesh edges
     ctx.lineWidth = 1;
     for (const set of data.sets) {
-      ctx.strokeStyle = colorByMesh && data.sets.length > 1 ? randomMeshColor(set.number).getStyle() : '#38bdf8';
+      ctx.strokeStyle = colorByMesh && data.sets.length > 1 ? randomMeshColor(set.number).getStyle() : accentCss2d();
       ctx.beginPath();
       const l = set.lines;
       for (let k = 0; k < l.length; k += 4) {
@@ -112,7 +114,7 @@ export default function UvView({ root, selected, onClose }) {
       }
       ctx.stroke();
     }
-  }, [data, cam, colorByMesh]);
+  }, [data, cam, colorByMesh, accent.colors]);
 
   const onWheel = (e) => {
     e.preventDefault();

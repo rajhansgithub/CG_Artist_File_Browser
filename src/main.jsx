@@ -1,12 +1,16 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
+import './styles/fonts.css';
 import './styles/index.css';
 import './styles/mac-shell.css';
+import './styles/farm.css';
 import { setupTauriBridge } from './tauriBridge.js';
+import { loadAccent } from './utils/accent.js';
 import { watchBridge, start as startAchievements } from './achievements/observer.js';
 
 setupTauriBridge();
+loadAccent();
 // Achievements (docs/ACHIEVEMENTS.md): watch only. The pop-ups and shaders load a moment after the app, on their own.
 watchBridge(window.electronAPI);
 startAchievements();

@@ -892,7 +892,7 @@ vec4 dIris(vec2 p, float r, float aa, float t){
 }
 #endif
 #if DSH==4
-// 2. LAYERS: the app's own mark. Two stacked plates; the rhombus is the seat (a lozenge-cut stone), the two chevrons under it.
+// 2. LAYERS: stacked layers (the mip levels). Two stacked plates; the rhombus is the seat (a lozenge-cut stone), the two chevrons under it.
 vec4 dLayers(vec2 p, float r, float aa, float t){
   vec3 base=dBase(), v=gV;
   vec2 rq=r>1e-4?p/r:vec2(1.,0.);
@@ -1174,7 +1174,7 @@ void main(){
   function scheduleCheck() { if (chk) return; chk = setTimeout(() => { chk = 0; if (still()) draw(performance.now()); else if (!raf && items.length) raf = requestAnimationFrame(loop); }, 60); }
   /** Award plaques: everything etched on the plate (the badge icon small and thin in the pocket, the text lines, the
       app's mark + name at the bottom), drawn white on a clear canvas (1024 px for the full view, 512 / 256 for smaller badges) and used as one texture (mipmapped). */
-  const MARK_LINES = 'M12 3.2l7.4 3-7.4 3-7.4-3zM4.6 9.6l7.4 3 7.4-3M4.6 12.6l7.4 3 7.4-3', MARK_PLAY = '';   // the Layers mark
+  const MARK_LINES = 'M1.74 4.62L21.94 1.78M1.92 7.2H22.08M13.8 15.84a4.92 4.92 0 1 1-9.84 0a4.92 4.92 0 1 1 9.84 0M20.04 15.84a4.92 4.92 0 1 1-9.84 0a4.92 4.92 0 1 1 9.84 0', MARK_PLAY = '';   // the app mark: clapper and two rings
   function detail(it) {
     const key = [it.icon, it.pre, it.title, it.line, it.sub, it.kind].join('|');
     if (it.det && it.det.key === key) return it.det;
@@ -1200,8 +1200,8 @@ void main(){
       const [lx, ly] = P(0, it.kind > 1.5 ? -0.74 : -0.6);   // stone plaques: above the pavé
       const mx = lx - w / 2 + R;
       x.beginPath(); x.arc(mx, ly, R, 0, Math.PI * 2); x.fill();
-      x.save(); x.globalCompositeOperation = 'destination-out'; x.translate(mx - R, ly - R); x.scale(R * 2 / 24, R * 2 / 24);
-      x.lineWidth = 2; x.lineCap = 'round'; x.stroke(new Path2D(MARK_LINES)); x.fill(new Path2D(MARK_PLAY)); x.restore();
+      x.save(); x.globalCompositeOperation = 'destination-out'; x.translate(mx - R, ly - R); x.scale(R * 2 / 24, R * 2 / 24); x.translate(12, 12); x.scale(0.74, 0.74); x.translate(-12, -11.27);
+      x.lineWidth = 2.7; x.lineCap = 'round'; x.stroke(new Path2D(MARK_LINES)); x.fill(new Path2D(MARK_PLAY)); x.restore();
       x.textAlign = 'left'; x.fillText(name, mx + R + gap, ly + U(0.004));
       try {
         rec.tex = rec.tex || gl.createTexture();
