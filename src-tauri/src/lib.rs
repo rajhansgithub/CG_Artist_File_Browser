@@ -15,6 +15,7 @@ mod network;
 mod network_login;
 mod open_url;
 mod recent_folders;
+mod shell_icons;
 mod thumbnails;
 mod user_guide;
 
@@ -1716,6 +1717,9 @@ pub fn run() {
             // Sign back in to shares saved with a password, without holding up the window
             let handle = app.handle().clone();
             std::thread::spawn(move || reconnect_saved_logins(&handle));
+            // First start of a new version: make Windows drop its cached copy of the old app icon
+            let icon_dir = get_app_dir(app.handle());
+            std::thread::spawn(move || shell_icons::refresh_after_update(&icon_dir));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

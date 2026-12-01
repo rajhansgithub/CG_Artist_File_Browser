@@ -4,7 +4,7 @@
 
 <img src="docs/app-mark.svg" width="96" height="96" alt="CG Artist File Browser icon: a clapper slate over two rings, made of dots">
 
-[![Release](https://img.shields.io/github/v/release/rajhansgithub/CG_Artist_File_Browser?include_prereleases&color=c6f24e&style=flat-square)](https://github.com/rajhansgithub/CG_Artist_File_Browser/releases)
+[![Release](https://img.shields.io/github/v/release/rajhansgithub/CG_Artist_File_Browser?include_prereleases&color=5b78fa&style=flat-square)](https://github.com/rajhansgithub/CG_Artist_File_Browser/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue?style=flat-square)](https://github.com/rajhansgithub/CG_Artist_File_Browser)
 [![Tauri](https://img.shields.io/badge/Tauri-v2-FFC131?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
@@ -166,6 +166,7 @@ We follow an iterative release cadence with standalone testable builds for each 
 - [x] **v1.0.9**: Multi-threaded folder indexing (Rayon), native Rust thumbnail pipeline (HDR, EXR, TIFF, TGA, PNG, JPEG, WebP, BMP), raw IPC ArrayBuffer streaming, and Hold-E exposure EV grading in HDR/EXR inspector.
 - [x] **v1.0.10**: Seamless viewport lifecycle management — auto-closes any open asset viewer when navigating to folders from sidebar, pinned favorites, drives, or breadcrumbs.
 - [x] **v1.28.0**: Farm & dailies look: Dark / Light / System with a picked accent colour, a new app icon, series strips and version numerals on tiles, version stack in the Inspector, slate and burn-ins, and a Jobs list.
+- [x] **v1.29.1**: The app icon in Indigo, and Windows now refreshes its cached shortcut icons after an update.
 - [x] **v1.29.0**: Clean & tactile look: studio palette with an Indigo accent, Geist fonts, Exploded folder tiles, a filmstrip pill under the viewers, sidebar hide (`Ctrl` + `B`), quiet UI sounds and Settings > Sound.
 - [ ] **v1.0.11**: Next patch release (bug fixes, small UI adjustments, dependency updates, and maintenance).
 - [ ] **v1.1.0**: Next feature milestone release (features from [`docs/ROADMAP.md`](docs/ROADMAP.md) like USD hierarchy inspection, image sequence playback, batch converter).

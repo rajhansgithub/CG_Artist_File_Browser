@@ -1,6 +1,6 @@
 // Renders the app mark (src/utils/appMark.js) into the Windows and Tauri icon files in src-tauri/icons:
 // 32x32.png, 128x128.png, 128x128@2x.png, icon.png, icon.ico (16 to 256) and icon.icns.
-// The mark is drawn in the default Lime on a charcoal plate. 16 px uses the pixel version, 24 and 32 px the
+// The mark is drawn in the default Indigo on a graphite plate (1.29.1; it was Lime on charcoal in 1.28.0). 16 px uses the pixel version, 24 and 32 px the
 // small 16-dot grid, bigger sizes a finer grid. Needs only Node: it has its own tiny rasterizer and PNG writer.
 //
 //   node scripts/make-icons.mjs
@@ -13,8 +13,8 @@ import { markDots, markGridFor } from '../src/utils/appMark.js';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(rootDir, 'src-tauri', 'icons');
 
-const PLATE = [16, 17, 18];
-const COLORS = { ink: [238, 240, 232], acc: [198, 242, 78] };
+const PLATE = [18, 17, 16]; // Graphite #121110
+const COLORS = { ink: [242, 241, 236], acc: [126, 154, 254] }; // Paper white #f2f1ec, Indigo #7e9afe
 
 // Draw the icon at `size` px with `ss`x supersampling, return straight (non-premultiplied) RGBA
 function render(size, ss, variant) {
