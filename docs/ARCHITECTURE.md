@@ -338,6 +338,7 @@ Local_WebFileBrowser_Tauri/
 │   │   ├── main.rs                # Windows entrypoint (#![windows_subsystem = "windows"])
 │   │   ├── network_login.rs       # Share sign-in (WNetAddConnection2) and Credential Manager password storage
 │   │   ├── recent_folders.rs      # Recent folders for the sidebar: read back (existing ones only) and clear
+│   │   ├── shell_icons.rs         # First start of a new version: refresh the Windows icon cache so shortcuts show the current icon
 │   │   ├── network.rs             # UNC path parsing, timeout-guarded probe, extra/network drives, Explorer network shortcuts
 │   │   ├── thumbnails.rs          # Native Rust multi-threaded thumbnail decoders
 │   │   ├── open_url.rs            # open_url: web / mail links from Markdown documents
@@ -345,7 +346,7 @@ Local_WebFileBrowser_Tauri/
 │   ├── Cargo.toml                 # Rust dependencies (tauri, rayon, image, exr, sysinfo)
 │   └── tauri.conf.json            # Window dimensions, bundle targets, asset protocol
 ├── scripts/
-│   └── make-icons.mjs             # Renders the app mark into src-tauri/icons (png, ico, icns); run it again after changing utils/appMark.js
+│   └── make-icons.mjs             # Renders the app mark (Indigo on graphite) into src-tauri/icons (png, ico, icns); run it again after changing utils/appMark.js
 ├── package.json                   # Pure Tauri scripts and dependencies
 ├── vite.config.mjs                # Vite build configuration
 └── README.md                      # Public documentation and versioned roadmap
@@ -418,7 +419,7 @@ git remote set-url origin https://github.com/rajhansgithub/CG_Artist_File_Browse
 
 All agents (**Antigravity**, **Claude Code**) and human contributors must strictly adhere to **Semantic Versioning (`MAJOR.MINOR.PATCH`)** when determining the next release version.
 
-**Current release version:** `1.29.0`
+**Current release version:** `1.29.1`
 
 `npm run version:check` (also run in CI) fails unless `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and the line above all carry the same plain `MAJOR.MINOR.PATCH` version.
 

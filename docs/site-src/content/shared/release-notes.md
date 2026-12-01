@@ -2,11 +2,16 @@
 title: Release notes
 layer: shared
 nav: Release notes
-summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.29.0.
+summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.29.1.
 order: 2
 ---
 
-The current version is **1.29.0**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+The current version is **1.29.1**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+
+## App icon in Indigo (1.29.1)
+
+- The app icon (window, taskbar, installer, desktop and Start menu shortcuts) now uses the Indigo of the new look on a graphite plate, instead of Lime.
+- Windows keeps its own copy of program icons, so a shortcut could go on showing an old icon after an update. On the first start of each new version the app now asks Windows to refresh that copy once.
 
 ## A cleaner, quieter look (1.29.0)
 
