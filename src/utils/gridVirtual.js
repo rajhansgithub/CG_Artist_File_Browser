@@ -1,8 +1,9 @@
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { subscribeAspects, tileAspect } from './tileAspects';
 
-// Hairline between tiles, across and down. The grid has no side padding.
-export const GRID_GAP = 2;
+// Space between tiles, across and down, and at the left and right edge of the grid
+export const GRID_GAP = 6;
+export const GRID_SIDE = 10;
 // Space under the last row, so the bottom filter dock never covers it
 export const GRID_BOTTOM_SPACE = 76;
 // Rows kept mounted above and below the viewport, in viewport heights
@@ -176,7 +177,7 @@ export function useJustifiedGrid({ items, rowHeight, enabled }) {
 
     let frame = 0;
     const readViewport = () => {
-      const width = grid.clientWidth;
+      const width = grid.clientWidth - GRID_SIDE * 2;
       const height = grid.clientHeight;
       setViewport((prev) => (prev.width === width && prev.height === height ? prev : { width, height }));
     };
@@ -204,7 +205,10 @@ export function useJustifiedGrid({ items, rowHeight, enabled }) {
   const layout = useMemo(() => {
     const list = enabled && items ? items : [];
     const aspects = list.map(tileAspect);
-    return { ...justifyRows(aspects, viewport.width, rowHeight), aspects };
+    const placed = justifyRows(aspects, viewport.width, rowHeight);
+    // the side space is part of every tile's left, so box selection and the layout agree with what is drawn
+    for (let k = 0; k < placed.lefts.length; k++) placed.lefts[k] += GRID_SIDE;
+    return { ...placed, aspects };
     // aspectVersion: a thumbnail loaded with a new shape
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, items, viewport.width, rowHeight, aspectVersion]);

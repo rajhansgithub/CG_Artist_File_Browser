@@ -1,29 +1,86 @@
+/* Farm & dailies look (1.28.0). Two surface palettes, charcoal (dark) and eggshell (light); the accent colour
+   is set on top of either by utils/accent.js (--acc, --acc-text, --acc-soft, --acc-line, --acc-ink, --acc-glow).
+   data-theme on <html> is always 'dark' or 'light': utils/themes.js resolves System to one of them.
+   The older token names (--bg-primary, --text-main ...) stay and point at the same palette. */
 :root {
-  /* Pure Neutral Grayscale Palette - No Blue, No Color Tints */
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #121212;
-  --bg-tertiary: #1a1a1a;
-  --bg-elevated: #262626;
-  --bg-glass: rgba(18, 18, 18, 0.88);
-  --bg-hover: rgba(255, 255, 255, 0.06);
-  --bg-active: rgba(255, 255, 255, 0.12);
+  --bg: #101112;
+  --panel: #151617;
+  --raised: #1c1e1f;
+  --hover: #222525;
+  --line: #26292a;
+  --line2: #34383a;
+  --fg: #eef0e8;
+  --dim: #8c9089;
+  --faint: #5b5f59;
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.15);
-  --border-strong: rgba(255, 255, 255, 0.3);
-  --border-focus: #ffffff;
+  /* accent defaults (Lime); accent.js overwrites them */
+  --acc: #c6f24e;
+  --acc-ink: #101112;
+  --acc-text: #c6f24e;
+  --acc-soft: rgba(198, 242, 78, 0.1);
+  --acc-line: rgba(198, 242, 78, 0.5);
+  --acc-rgb: 198 242 78;
+  --acc-glow: rgba(198, 242, 78, 0.55);
+  --fail: #ef4444;
+  --ok: #4ade80;
+  --warn: #f5b83d;
+  --crit: #ef4444;
 
-  --text-main: #f0f0f0;
-  --text-secondary: #a0a0a0;
-  --text-muted: #666666;
-  --text-inverse: #0a0a0a;
+  /* dots: LED numerals, chunk strips, meters */
+  --dot-off: #232625;
+  --dot-on: #c6f24e;
+  --dot-mid: #5d6a3c;
+  --farm-done: #c6f24e;
+  --farm-q: #2a2e2c;
+  --ink-rgb: 238 240 232; /* the text colour as r g b, for translucent lines and fills */
 
-  /* Neutral Monochrome Accents */
-  --accent-white: #ffffff;
-  --accent-light: #e0e0e0;
-  --accent-mid: #737373;
-  --accent-dark: #262626;
-  --accent-glow: rgba(255, 255, 255, 0.12);
+  --chip-bg: rgba(14, 15, 15, 0.78);
+  --chip-fg: #eef0e8;
+  --tip-bg: #eef0e8;
+  --tip-fg: #101112;
+  --scrim: rgba(6, 7, 7, 0.62);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  --shadow-s: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  /* slate and burn-ins are always dark, whatever the theme */
+  --slate-bg: #0b0c0c;
+  --slate-fg: #eef0e8;
+  --slate-line: rgba(238, 240, 232, 0.22);
+  --slate-dim: rgba(238, 240, 232, 0.5);
+  --burn-fg: #f4f5f0;
+  --burn-bg: rgba(0, 0, 0, 0.52);
+  --led-off-d: rgba(238, 240, 232, 0.08);
+
+  --f-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --f-sans: 'Inter Tight', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --spring: cubic-bezier(0.3, 1.45, 0.45, 1);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* previous names */
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--panel);
+  --bg-tertiary: var(--raised);
+  --bg-elevated: var(--hover);
+  --bg-glass: rgba(21, 22, 23, 0.88);
+  --bg-hover: rgba(238, 240, 232, 0.06);
+  --bg-active: rgba(238, 240, 232, 0.11);
+
+  --border-subtle: var(--line);
+  --border-medium: var(--line2);
+  --border-strong: #4b5052;
+  --border-focus: var(--acc-text);
+
+  --text-main: var(--fg);
+  --text-secondary: var(--dim);
+  --text-muted: #6b6f69;
+  --text-inverse: #101112;
+
+  --accent-white: var(--fg);
+  --accent-light: #d6d8d0;
+  --accent-mid: #5d6a3c;
+  --accent-dark: var(--hover);
+  --accent-glow: var(--acc-soft);
+  --accent-emerald: var(--ok);
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -35,61 +92,56 @@
   --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.75);
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: var(--f-sans);
+  --font-mono: var(--f-mono);
 
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  color-scheme: dark;
+  scrollbar-color: rgba(238, 240, 232, 0.18) transparent;
   scrollbar-width: thin;
 }
 
-[data-theme="light"] {
-  --bg-primary: #f5f5f5;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #ebebeb;
-  --bg-elevated: #dedede;
-  --bg-glass: rgba(255, 255, 255, 0.9);
-  --bg-hover: rgba(0, 0, 0, 0.04);
-  --bg-active: rgba(0, 0, 0, 0.08);
+[data-theme='light'] {
+  --bg: #efeee9;
+  --panel: #f6f5f1;
+  --raised: #ffffff;
+  --hover: #e6e5df;
+  --line: #dcdad2;
+  --line2: #c8c5bc;
+  --fg: #141514;
+  --dim: #6b6a64;
+  --faint: #a3a199;
 
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-medium: rgba(0, 0, 0, 0.16);
-  --border-strong: rgba(0, 0, 0, 0.3);
-  --border-focus: #000000;
+  --ink-rgb: 20 21 20;
+  --dot-off: #dedcd4;
+  --dot-on: #161716;
+  --dot-mid: #9a988f;
+  --farm-q: #d3d1c7;
+  --ok: #1f9d55;
+  --warn: #b7791f;
 
-  --text-main: #141414;
-  --text-secondary: #555555;
-  --text-muted: #888888;
-  --text-inverse: #ffffff;
+  --chip-bg: rgba(255, 255, 255, 0.84);
+  --chip-fg: #141514;
+  --tip-bg: #141514;
+  --tip-fg: #efeee9;
+  --scrim: rgba(225, 224, 218, 0.62);
+  --shadow: 0 24px 60px rgba(40, 38, 30, 0.22);
+  --shadow-s: 0 8px 22px rgba(40, 38, 30, 0.14);
 
-  --accent-white: #0a0a0a;
-  --accent-light: #222222;
-  --accent-mid: #888888;
-  --accent-dark: #e0e0e0;
-  --accent-glow: rgba(0, 0, 0, 0.1);
+  --bg-glass: rgba(246, 245, 241, 0.9);
+  --bg-hover: rgba(20, 21, 20, 0.05);
+  --bg-active: rgba(20, 21, 20, 0.09);
+  --border-strong: #a9a69c;
+  --text-muted: #8d8b84;
+  --text-inverse: #efeee9;
+  --accent-light: #2b2c2a;
+  --accent-mid: #9a988f;
 
-  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
-}
+  --shadow-sm: 0 2px 6px rgba(40, 38, 30, 0.12);
+  --shadow-md: 0 6px 18px rgba(40, 38, 30, 0.16);
+  --shadow-lg: 0 12px 32px rgba(40, 38, 30, 0.22);
 
-/* Extra colour schemes (Settings > Appearance). They only change surface and text tokens. */
-[data-theme="gray"] {
-  --bg-primary: #2b2b2b;
-  --bg-secondary: #303030;
-  --bg-tertiary: #373737;
-  --bg-elevated: #444444;
-  --bg-glass: rgba(48, 48, 48, 0.88);
-  --bg-hover: rgba(255, 255, 255, 0.07);
-  --bg-active: rgba(255, 255, 255, 0.14);
-
-  --text-secondary: #bcbcbc;
-  --text-muted: #8c8c8c;
-}
-
-[data-theme="oled"] {
-  --bg-primary: #000000;
-  --bg-secondary: #000000;
-  --bg-tertiary: #0d0d0d;
-  --bg-elevated: #1a1a1a;
-  --bg-glass: rgba(0, 0, 0, 0.88);
+  color-scheme: light;
+  scrollbar-color: rgba(20, 21, 20, 0.22) transparent;
 }
 
 /* Scrollbar fallback */
@@ -139,9 +191,9 @@ body {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  background: #222222;
-  border: 1px solid #383838;
-  color: #cccccc;
+  background: var(--raised);
+  border: 1px solid var(--line2);
+  color: var(--text-secondary);
   padding: 2px 6px;
   border-radius: var(--radius-xs);
   margin-left: 2px;
@@ -214,9 +266,9 @@ body {
 }
 
 .filter-btn.active {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
+  background: var(--acc);
+  color: var(--acc-ink);
+  border-color: var(--acc);
   font-weight: 600;
 }
 
@@ -250,9 +302,9 @@ select option {
 }
 
 .icon-btn.active {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
+  background: var(--acc);
+  color: var(--acc-ink);
+  border-color: var(--acc);
 }
 
 /* Back / forward when there is nowhere to go */
@@ -334,7 +386,7 @@ select option {
 
 .nav-item.active {
   background: var(--bg-elevated);
-  color: #ffffff;
+  color: var(--text-main);
   font-weight: 500;
 }
 
@@ -358,7 +410,7 @@ select option {
 }
 
 .breadcrumb-crumb:hover {
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .breadcrumb-crumb.active {
@@ -402,7 +454,7 @@ select option {
 }
 
 .path-error {
-  color: #f28b82;
+  color: var(--fail);
   cursor: default;
 }
 
@@ -696,8 +748,8 @@ select option {
 }
 
 .asset-card.selected {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 1px #ffffff;
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
 }
 
 /* Box selection: the rectangle drawn while dragging on empty space in the grid or the Details list */
@@ -716,7 +768,7 @@ select option {
   height: 100%;
   flex: 1 1 auto;
   min-height: 0;
-  background: #080808;
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -725,7 +777,7 @@ select option {
 }
 
 .folder-preview {
-  background: #141414 !important;
+  background: var(--raised) !important;
 }
 
 /* The tile already has the picture's shape, so it fills it edge to edge */
@@ -733,7 +785,7 @@ select option {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #080808;
+  background: var(--bg);
   display: block;
   transition: transform 0.25s ease, opacity 0.25s ease;
   animation: thumbFadeIn 0.3s ease-out;
@@ -780,43 +832,43 @@ select option {
   padding: 2px 5px;
   border-radius: var(--radius-xs);
   background: rgba(0, 0, 0, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgb(var(--ink-rgb) / 0.15);
   backdrop-filter: blur(4px);
-  color: #e5e5e5;
+  color: var(--text-main);
   letter-spacing: 0.4px;
   z-index: 5;
 }
 
 /* Neutral subtle badge variations */
 .badge-obj, .badge-fbx, .badge-gltf, .badge-glb, .badge-abc, .badge-usd {
-  background: rgba(26, 26, 26, 0.85);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border-color: rgb(var(--ink-rgb) / 0.2);
 }
 .badge-hdr, .badge-exr {
   background: rgba(36, 36, 36, 0.85);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #ffffff;
+  border-color: rgb(var(--ink-rgb) / 0.3);
+  color: var(--text-main);
 }
 .badge-tiff, .badge-tga {
   background: rgba(30, 30, 30, 0.85);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #f0f0f0;
+  border-color: rgb(var(--ink-rgb) / 0.25);
+  color: var(--text-main);
 }
 .badge-video, .badge-mp4, .badge-mov, .badge-webm {
   background: rgba(30, 30, 30, 0.85);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #ffffff;
+  border-color: rgb(var(--ink-rgb) / 0.35);
+  color: var(--text-main);
 }
 .badge-audio, .badge-wav, .badge-mp3, .badge-ogg, .badge-flac {
-  background: rgba(24, 24, 24, 0.85);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #e0e0e0;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border-color: rgb(var(--ink-rgb) / 0.25);
+  color: var(--text-main);
 }
 .badge-pdf,
 .badge-md {
   background: rgba(30, 30, 30, 0.85);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #f0f0f0;
+  border-color: rgb(var(--ink-rgb) / 0.3);
+  color: var(--text-main);
 }
 
 /* Compact Metadata Footer - Solves "text below preview is too big" */
@@ -851,7 +903,7 @@ select option {
 .viewport-wrapper {
   flex: 1;
   position: relative;
-  background: #080808;
+  background: var(--bg);
   overflow: hidden;
   width: 100%;
   height: 100%;
@@ -869,7 +921,7 @@ select option {
   top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(18, 18, 18, 0.92);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
@@ -944,9 +996,9 @@ select option {
 }
 
 .hud-btn.active {
-  background: #2a2a2a;
-  border-color: #555555;
-  color: #ffffff;
+  background: var(--raised);
+  border-color: var(--line2);
+  color: var(--text-main);
 }
 
 .hud-divider {
@@ -984,7 +1036,7 @@ select option {
 }
 
 .stat-value {
-  color: #ffffff;
+  color: var(--text-main);
   font-weight: 600;
 }
 
@@ -994,7 +1046,7 @@ select option {
   bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(18, 18, 18, 0.92);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
@@ -1009,7 +1061,7 @@ select option {
 
 .scrubber-slider {
   flex: 1;
-  accent-color: #ffffff;
+  accent-color: var(--acc);
   cursor: pointer;
 }
 
@@ -1048,7 +1100,7 @@ select option {
   max-height: calc(100vh - 24px);
   overflow-y: auto;
   overflow-x: hidden;
-  background: rgba(16, 16, 16, 0.94);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
@@ -1073,15 +1125,15 @@ select option {
 
 /* Collapsible Inspector Accordion Card */
 .inspector-section-card {
-  background: rgba(24, 24, 24, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid rgb(var(--ink-rgb) / 0.08);
   border-radius: var(--radius-sm);
   overflow: hidden;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .inspector-section-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgb(var(--ink-rgb) / 0.16);
 }
 
 .inspector-section-header {
@@ -1090,13 +1142,13 @@ select option {
   justify-content: space-between;
   padding: 6px 8px;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(var(--ink-rgb) / 0.03);
   user-select: none;
   transition: background 0.15s ease;
 }
 
 .inspector-section-header:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--ink-rgb) / 0.08);
 }
 
 .inspector-section-title {
@@ -1120,7 +1172,7 @@ select option {
 
 .section-badge-pill {
   background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
   border-radius: 3px;
   padding: 1px 5px;
   font-size: 9px;
@@ -1132,7 +1184,7 @@ select option {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.05);
   background: rgba(10, 10, 10, 0.45);
 }
 
@@ -1141,7 +1193,7 @@ select option {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: rgba(18, 18, 18, 0.94);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
@@ -1159,9 +1211,9 @@ select option {
 }
 
 .hdr-sidebar-open-tab:hover {
-  background: #282828;
-  border-color: #555555;
-  color: #ffffff;
+  background: var(--raised);
+  border-color: var(--line2);
+  color: var(--text-main);
 }
 
 .control-group {
@@ -1180,14 +1232,14 @@ select option {
 
 .range-slider {
   width: 100%;
-  accent-color: #ffffff;
+  accent-color: var(--acc);
   cursor: pointer;
 }
 
 /* Dynamic Range Luminance Histogram */
 .hdr-histogram-box {
-  background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
   display: flex;
@@ -1200,7 +1252,7 @@ select option {
   height: 64px;
   display: block;
   border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgb(var(--ink-rgb) / 0.08);
 }
 
 .hdr-histogram-stats {
@@ -1211,7 +1263,7 @@ select option {
   color: var(--text-muted);
   margin-top: 2px;
   padding-top: 3px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.06);
 }
 
 /* White Balance Kelvin & Tint Slider Tracks */
@@ -1299,9 +1351,9 @@ select option {
 }
 
 .channel-btn.active {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
+  background: var(--acc);
+  color: var(--acc-ink);
+  border-color: var(--acc);
 }
 
 /* Split-Screen Wipe Overlay Divider */
@@ -1387,7 +1439,7 @@ select option {
   position: absolute;
   bottom: 16px;
   left: 16px;
-  background: rgba(14, 14, 14, 0.88);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -1435,9 +1487,9 @@ select option {
   bottom: auto;
   right: auto;
   width: 100%;
-  background: rgba(16, 16, 16, 0.96);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgb(var(--ink-rgb) / 0.22);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   font-family: var(--font-mono);
@@ -1456,27 +1508,27 @@ select option {
   grid-template-columns: 1fr 1fr;
   height: 100%;
   gap: 1px;
-  background: #222222;
+  background: var(--raised);
   overflow: hidden;
 }
 
 .compare-viewport {
   position: relative;
-  background: #080808;
+  background: var(--bg);
   overflow: hidden;
   height: 100%;
 }
 
 .compare-badge-overlay {
   position: absolute;
-  background: rgba(14, 14, 14, 0.85);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgb(var(--ink-rgb) / 0.15);
   border-radius: 4px;
   padding: 4px 10px;
   font-size: 11px;
   font-weight: 600;
-  color: #eeeeee;
+  color: var(--text-main);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
   z-index: 20;
   display: flex;
@@ -1489,9 +1541,9 @@ select option {
   bottom: 48px; /* mac-shell.css lifts it above the filter dock */
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(18, 18, 18, 0.94);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(12px);
-  border: 1px solid #333333;
+  border: 1px solid var(--line2);
   border-radius: 8px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
   display: flex;
@@ -1517,8 +1569,8 @@ select option {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #141414;
-  border: 1px solid #282828;
+  background: var(--raised);
+  border: 1px solid var(--line2);
   padding: 4px 10px;
   border-radius: 5px;
   font-size: 12px;
@@ -1533,8 +1585,8 @@ select option {
 }
 
 .dock-slot-tag.a {
-  background: #ffffff;
-  color: #000000;
+  background: var(--acc);
+  color: var(--acc-ink);
 }
 
 .dock-slot-tag.b {
@@ -1543,7 +1595,7 @@ select option {
 }
 
 .dock-name {
-  color: #cccccc;
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1553,20 +1605,20 @@ select option {
 .dock-clear-btn {
   background: transparent;
   border: none;
-  color: #888888;
+  color: var(--text-muted);
   cursor: pointer;
   padding: 2px 4px;
   border-radius: 3px;
 }
 
 .dock-clear-btn:hover {
-  color: #ffffff;
-  background: #333333;
+  color: var(--text-main);
+  background: var(--hover);
 }
 
 .dock-launch-btn {
-  background: #ffffff;
-  color: #000000;
+  background: var(--acc);
+  color: var(--acc-ink);
   border: none;
   font-weight: 700;
   font-size: 12px;
@@ -1636,8 +1688,8 @@ select option {
 }
 
 .btn-primary {
-  background: #ffffff;
-  color: #000000;
+  background: var(--acc);
+  color: var(--acc-ink);
   font-weight: 600;
   padding: 6px 14px;
   border-radius: var(--radius-xs);
@@ -1792,7 +1844,7 @@ select option {
 }
 
 .transfer-row-status.failed {
-  color: #ff6666;
+  color: var(--fail);
 }
 
 /* Cut items wait dimmed until they are pasted, like File Explorer */
@@ -1822,7 +1874,7 @@ select option {
 .loading-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 10, 0.85);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(6px);
   display: flex;
   flex-direction: column;
@@ -1840,7 +1892,7 @@ select option {
   flex: 1;
   height: 100%;
   width: 100%;
-  background: #080808;
+  background: var(--bg);
   overflow: hidden;
   position: relative;
   user-select: none;
@@ -1902,7 +1954,7 @@ select option {
   appearance: none;
   width: 100%;
   height: 6px;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgb(var(--ink-rgb) / 0.15);
   border-radius: 3px;
   outline: none;
   cursor: pointer;
@@ -1934,8 +1986,8 @@ select option {
 }
 
 .loop-marker.in {
-  background: #38bdf8;
-  box-shadow: 0 0 4px #38bdf8;
+  background: var(--acc-text);
+  box-shadow: 0 0 4px var(--acc-text);
 }
 
 .loop-marker.out {
@@ -1945,8 +1997,8 @@ select option {
 
 .loop-indicator-badge {
   background: rgba(0, 0, 0, 0.75);
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  color: #38bdf8;
+  border: 1px solid rgb(var(--acc-rgb) / 0.4);
+  color: var(--acc-text);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
@@ -2047,7 +2099,7 @@ select option {
   align-items: center;
   justify-content: center;
   padding: 30px;
-  background: #0a0a0a;
+  background: var(--bg);
 }
 
 .audio-card-box {
@@ -2063,7 +2115,7 @@ select option {
 .waveform-wrapper {
   width: 100%;
   height: 160px;
-  background: #0c0c0c;
+  background: var(--bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   position: relative;
@@ -2140,7 +2192,7 @@ select option {
 }
 
 .context-menu-item.danger {
-  color: #ff6666;
+  color: var(--fail);
 }
 
 .context-menu-icon-gap {
@@ -2279,9 +2331,9 @@ select option {
 }
 
 .icon-tile.selected {
-  border-color: #ffffff;
-  color: #ffffff;
-  box-shadow: 0 0 0 1px #ffffff;
+  border-color: var(--acc);
+  color: var(--text-main);
+  box-shadow: 0 0 0 1px var(--acc);
 }
 
 .icon-tile-label {
@@ -2321,7 +2373,7 @@ select option {
 }
 
 .icon-tile-remove:hover {
-  color: #ffffff;
+  color: var(--text-main);
   border-color: var(--border-strong);
 }
 
@@ -2375,9 +2427,9 @@ select option {
 }
 
 .txtex-chip.active {
-  background: #2a2a2a;
-  border-color: #38bdf8;
-  color: #ffffff;
+  background: var(--raised);
+  border-color: var(--acc-text);
+  color: var(--text-main);
 }
 
 .txtex-link {
@@ -2386,7 +2438,7 @@ select option {
   padding: 0;
   background: none;
   border: none;
-  color: #38bdf8;
+  color: var(--acc-text);
   font-size: 10.5px;
   font-weight: 600;
   cursor: pointer;
@@ -2474,7 +2526,7 @@ select option {
 }
 
 .txtex-level.selected {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--ink-rgb) / 0.08);
   border-color: var(--border-medium);
   color: var(--text-main);
 }
@@ -2488,7 +2540,7 @@ select option {
   display: flex;
   justify-content: center;
   height: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--ink-rgb) / 0.04);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -2523,7 +2575,7 @@ select option {
   align-items: center;
   gap: 4px;
   padding: 5px 8px;
-  background: rgba(18, 18, 18, 0.92);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
@@ -2532,7 +2584,7 @@ select option {
 
 .txtex-framemap {
   padding: 8px 10px;
-  background: rgba(18, 18, 18, 0.92);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -2546,8 +2598,8 @@ select option {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(20, 20, 20, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid rgb(var(--ink-rgb) / 0.15);
   backdrop-filter: blur(8px);
   z-index: 15;
 }
@@ -2857,7 +2909,7 @@ select option {
   position: relative;
   flex: 1;
   min-height: 0;
-  background: #080808;
+  background: var(--bg);
   overflow: hidden;
 }
 

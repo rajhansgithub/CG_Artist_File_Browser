@@ -4,55 +4,28 @@
  * theme tokens (dark, gray, oled, light), plus the few new tokens below.
  */
 
+/* The few tokens the shell adds on top of index.css. Colours are the farm & dailies palette. */
 :root {
-  --accent: #0a84ff;
-  --accent-soft: rgba(10, 132, 255, 0.22);
-  --seg-bg: rgba(255, 255, 255, 0.08);
-  --seg-active: rgba(255, 255, 255, 0.17);
-  --topbar-bg: rgba(26, 26, 26, 0.86);
-  --sidebar-bg: #121212;
-  --card-bg: #141414;
-  --topbar-shadow: var(--shadow-md);
-  --chip-bg: rgba(0, 0, 0, 0.55);
-  --chip-fg: #ffffff;
-  --chip-ring: rgba(255, 255, 255, 0.12);
-  --slot-b: #ff9f0a;
-  --star: #ffd60a;
+  --accent: var(--acc);
+  --accent-soft: var(--acc-soft);
+  --seg-bg: var(--panel);
+  --seg-active: var(--acc);
+  --topbar-bg: color-mix(in srgb, var(--panel) 88%, transparent);
+  --sidebar-bg: var(--panel);
+  --card-bg: var(--raised);
+  --topbar-shadow: var(--shadow-s);
+  --chip-ring: rgba(238, 240, 232, 0.12);
+  --slot-b: var(--acc-text);
+  --star: var(--acc);
 
   --radius-xs: 5px;
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 14px;
-
-  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 [data-theme='light'] {
-  --accent: #007aff;
-  --accent-soft: rgba(0, 122, 255, 0.16);
-  --seg-bg: rgba(0, 0, 0, 0.06);
-  --seg-active: #ffffff;
-  --topbar-bg: rgba(255, 255, 255, 0.88);
-  --sidebar-bg: #ececec;
-  --card-bg: #e6e6e6;
-  --topbar-shadow: 0 2px 14px rgba(0, 0, 0, 0.1);
-  --chip-bg: rgba(255, 255, 255, 0.84);
-  --chip-fg: #141414;
-  --chip-ring: rgba(0, 0, 0, 0.1);
-  --slot-b: #f08c00;
-  --star: #e6a800;
-}
-
-[data-theme='gray'] {
-  --topbar-bg: rgba(52, 52, 52, 0.88);
-  --sidebar-bg: #303030;
-  --card-bg: #383838;
-}
-
-[data-theme='oled'] {
-  --topbar-bg: rgba(10, 10, 10, 0.9);
-  --sidebar-bg: #000000;
-  --card-bg: #0d0d0d;
+  --chip-ring: rgba(20, 21, 20, 0.1);
 }
 
 /* ---------- Floating toolbar ---------- */
@@ -143,7 +116,7 @@
 
 .tb-popover-item:hover {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--acc-ink);
 }
 
 .tb-popover-item.active {
@@ -151,7 +124,7 @@
 }
 
 .tb-popover-item.active:hover {
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .tb-tools {
@@ -429,11 +402,11 @@
 
 .dock-btn.active {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--acc-ink);
 }
 
 .dock-btn.active em {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgb(var(--ink-rgb) / 0.78);
 }
 
 /* A kind the folder has none of: just its icon, dimmed (still one click) */
@@ -527,7 +500,7 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  color: #ffffff;
+  color: var(--text-main);
   background: linear-gradient(145deg, #6cb8ff, #2d6fe8);
 }
 
@@ -905,7 +878,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 4px rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 4px rgb(var(--ink-rgb) / 0.5);
   pointer-events: none;
   z-index: 9;
 }
@@ -1113,7 +1086,7 @@
   align-items: center;
   justify-content: center;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--acc-ink);
   box-shadow: 0 0 0 2px #ffffff;
   z-index: 10;
 }
@@ -1138,7 +1111,7 @@
   border: none;
   border-radius: 6px;
   font: 700 11px var(--font-sans);
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .card-mark.slot-a {
@@ -1161,7 +1134,7 @@
   position: absolute;
   display: flex;
   backdrop-filter: blur(20px) saturate(1.6);
-  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 0.5px rgb(var(--ink-rgb) / 0.14), 0 4px 14px rgba(0, 0, 0, 0.4);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.12s ease, transform 0.12s ease;
@@ -1179,7 +1152,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #ffffff;
+  color: var(--text-main);
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -1187,7 +1160,7 @@
 }
 
 .card-act:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgb(var(--ink-rgb) / 0.18);
 }
 
 .asset-card .card-actions {
@@ -1201,7 +1174,7 @@
   gap: 1px;
   padding: 0 4px;
   border-radius: 10px;
-  background: rgba(20, 20, 22, 0.72);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   transform: translateY(4px);
   z-index: 8;
 }
@@ -1241,7 +1214,7 @@
   height: 16px;
   margin: 0 2px;
   flex: none;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgb(var(--ink-rgb) / 0.18);
 }
 
 /* Details list rows pick up the accent */
@@ -1277,13 +1250,13 @@
 
 .floating-compare-dock .dock-slot-tag.a {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--acc-ink);
   border: none;
 }
 
 .floating-compare-dock .dock-slot-tag.b {
   background: var(--slot-b);
-  color: #ffffff;
+  color: var(--acc-ink);
   border: none;
 }
 
@@ -1291,7 +1264,7 @@
   border: none;
   border-radius: 9px;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--acc-ink);
 }
 
 .floating-compare-dock .icon-btn {
@@ -1343,7 +1316,7 @@
   border: none;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.5);
-  color: #ffffff;
+  color: var(--text-main);
   cursor: pointer;
   z-index: 3;
 }
@@ -1389,13 +1362,13 @@
   border-radius: 5px;
   background: none;
   font: 600 10.5px var(--font-sans);
-  color: #cccccc;
+  color: var(--text-secondary);
   cursor: pointer;
 }
 
 .inspector-channels button.active {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  background: rgb(var(--ink-rgb) / 0.22);
+  color: var(--text-main);
 }
 
 .inspector-channels .ch-r { color: #ff6961; }
@@ -1459,13 +1432,13 @@
 .ins-act.primary {
   flex: 1.6;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--acc-ink);
 }
 
 .ins-act.slot-a { color: var(--accent); }
 .ins-act.slot-b { color: var(--slot-b); }
-.ins-act.slot-a.active { background: var(--accent); color: #ffffff; }
-.ins-act.slot-b.active { background: var(--slot-b); color: #ffffff; }
+.ins-act.slot-a.active { background: var(--accent); color: var(--acc-ink); }
+.ins-act.slot-b.active { background: var(--slot-b); color: var(--acc-ink); }
 
 .ins-act.square {
   flex: none;
@@ -1527,7 +1500,7 @@
   background: rgba(0, 0, 0, 0.55);
   font: 600 9.5px var(--font-sans);
   font-style: normal;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .inspector-colors {
@@ -1622,12 +1595,12 @@
 
 .context-menu-item:hover:not(:disabled) {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--acc-ink);
 }
 
 .btn-primary {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--acc-ink);
   border-radius: var(--radius-sm);
 }
 

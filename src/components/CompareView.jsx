@@ -473,7 +473,7 @@ export default function CompareView({
         flexDirection: 'column',
         height: '100%',
         overflow: 'hidden',
-        background: '#0a0a0a',
+        background: 'var(--bg)',
         userSelect: 'none'
       }}
       onMouseMove={handleMouseMove}
@@ -851,7 +851,7 @@ export default function CompareView({
             justifyContent: 'center',
             color: '#888888',
             gap: 12,
-            background: '#0a0a0a',
+            background: 'var(--bg)',
             padding: 24
           }}
         >

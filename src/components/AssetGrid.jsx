@@ -40,6 +40,9 @@ import {
 } from '../utils/gridVirtual';
 import { MAX_ASPECT, MIN_ASPECT, knownAspect, rememberAspect } from '../utils/tileAspects';
 import { hoverKind } from '../utils/hoverPreview';
+import { parseVersion } from '../utils/dailies';
+import { ChunkStrip, Stamp, VersionTag } from './FarmBits';
+import AppMark from './AppMark';
 import DetailsView from './DetailsView';
 import FolderIcon from './FolderIcon';
 import HoverPreview from './HoverPreview';
@@ -155,6 +158,7 @@ function AssetCard({
   onOpenExternal,
   peekEnabled,
   getDragPaths,
+  series,
   tileStyle
 }) {
   const { openMenu, assignments } = useFolderIcons();
@@ -164,6 +168,8 @@ function AssetCard({
   // Thumbnails already in memory are shown at once, so a card remounted by scrolling does not flash its placeholder
   const [thumbUrl, setThumbUrl] = useState(() => item.thumbnail || getCachedThumbnail(item.path));
   const [isLoadingThumb, setIsLoadingThumb] = useState(false);
+  // Whether the picture is on screen yet: the tile's chunk strip is dim until then (a real load state, not an effect)
+  const [decoded, setDecoded] = useState(false);
   const cardRef = useRef(null);
   const imgRef = useRef(null);
   // The tile follows the picture's shape. A very thin or very wide picture gets a clamped tile and is shown whole.
@@ -172,16 +178,19 @@ function AssetCard({
 
   useEffect(() => {
     setThumbUrl(item.thumbnail || getCachedThumbnail(item.path));
+    setDecoded(false);
   }, [item.path, item.thumbnail]);
 
   // A loaded thumbnail tells the grid its real shape, and the row is laid out again to fit it
   const handleImgLoad = (e) => {
+    setDecoded(true);
     const { naturalWidth, naturalHeight } = e.target;
     if (naturalWidth && naturalHeight) rememberAspect(item.path, naturalWidth / naturalHeight);
   };
 
   useEffect(() => {
     if (imgRef.current?.complete && imgRef.current?.naturalWidth && imgRef.current?.naturalHeight) {
+      setDecoded(true);
       rememberAspect(item.path, imgRef.current.naturalWidth / imgRef.current.naturalHeight);
     }
   }, [thumbUrl]);
@@ -266,7 +275,10 @@ function AssetCard({
             <FolderIcon item={item} size={52} color="var(--accent)" strokeWidth={1.25} />
           )}
           {check}
-          {marks}
+          <div className="card-trw">
+            <Stamp color={labelColor} />
+            {marks}
+          </div>
           <HoverPreview
             item={item}
             kind={hoverKind(item, showPeek ? peekUrls.length : 0)}
@@ -333,6 +345,7 @@ function AssetCard({
   const ext = (item.extension || '').replace(/^\./, '').toUpperCase();
   const badgeClass = getFileBadgeClass(item.extension);
   const KindIcon = KIND_ICONS[item.category];
+  const version = parseVersion(item.name);
 
   return (
     <div
@@ -359,14 +372,20 @@ function AssetCard({
       {/* Thumbnail: fills the tile, which the grid sizes to the picture's shape */}
       <div className={`card-preview ${showWhole ? 'show-whole' : ''}`}>
         {/* Pro shows the extension; Simple shows a small kind icon on anything that is not a plain picture */}
-        <span className={`card-badge card-badge-ext ${badgeClass}`}>{ext || 'FILE'}</span>
-        {KindIcon && (
-          <span className="card-badge card-badge-kind" title={ext}>
-            <KindIcon size={12} />
-          </span>
-        )}
+        <div className="card-tl">
+          <span className={`card-badge card-badge-ext ${badgeClass}`}>{ext || 'FILE'}</span>
+          {KindIcon && (
+            <span className="card-badge card-badge-kind" title={ext}>
+              <KindIcon size={12} />
+            </span>
+          )}
+          <VersionTag version={version} />
+        </div>
         {check}
-        {marks}
+        <div className="card-trw">
+          <Stamp color={labelColor} />
+          {marks}
+        </div>
 
         {thumbUrl ? (
           <img
@@ -490,6 +509,7 @@ function AssetCard({
 
       {/* Name chip on the picture. Pro adds the size (or frame count) and the tags. */}
       <div className="card-meta">
+        <ChunkStrip info={series} lit={thumbUrl ? decoded : !isLoadingThumb} />
         <CardTags tags={tags} />
         <span className="card-chip">
           {labelColor && <span className="card-dot" style={{ background: labelColor.hex }} />}
@@ -532,7 +552,8 @@ export default function AssetGrid({
   onGoUp,
   onOpenFolderMenu,
   onOpenExternal,
-  canPeekFolder
+  canPeekFolder,
+  seriesIndex
 }) {
   const wrapRef = useRef(null);
   const folderViewRef = useRef(folderView);
@@ -805,7 +826,7 @@ export default function AssetGrid({
           gap: 10
         }}
       >
-        <Box size={40} strokeWidth={1} style={{ opacity: 0.4 }} />
+        <AppMark size={64} className="empty-mark" />
         <div style={{ fontSize: 14, fontWeight: 500 }}>No assets found in this folder</div>
         <div style={{ fontSize: 12 }}>Choose another drive or folder from the sidebar</div>
       </div>
@@ -864,6 +885,7 @@ export default function AssetGrid({
               onSetCompareA={onSetCompareA}
               onSetCompareB={onSetCompareB}
               onOpenExternal={onOpenExternal}
+              series={seriesIndex?.get(item.path.toLowerCase())}
               peekEnabled={item.isDirectory && (canPeekFolder ? canPeekFolder(item.path) : true)}
             />
           );

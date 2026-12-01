@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { CheckCircle2, AlertCircle, Download, X } from 'lucide-react';
+import AppMark from './AppMark.jsx';
 import { useUpdates, closeNotice, dismissReport } from '../utils/updateStore.js';
 
 // Small notice in the bottom-right corner: "updated to vX" after an update, "the update did not finish" when
@@ -18,14 +19,14 @@ export default function UpdateNotice({ onOpenSettings }) {
   let body = null;
   if (report?.status === 'updated') {
     body = {
-      icon: <CheckCircle2 size={16} color="#30d158" />,
+      icon: <CheckCircle2 size={16} color="var(--ok)" />,
       title: `Updated to v${report.to}`,
       text: report.notes ? report.notes.split('\n').find((l) => l.trim())?.replace(/^[-*•]\s*/, '') : `You were on v${report.from}.`,
       onClose: dismissReport,
     };
   } else if (report?.status === 'failed') {
     body = {
-      icon: <AlertCircle size={16} color="#ef4444" />,
+      icon: <AlertCircle size={16} color="var(--fail)" />,
       title: `The update to v${report.to} did not finish`,
       text: `You are still on v${report.from}. You can try again in Settings.`,
       action: { label: 'Open Settings', run: () => { dismissReport(); onOpenSettings(); } },
@@ -33,7 +34,7 @@ export default function UpdateNotice({ onOpenSettings }) {
     };
   } else if (u.noticeOpen && u.found && u.status === 'available') {
     body = {
-      icon: <Download size={16} color="var(--accent, #0a84ff)" />,
+      icon: <Download size={16} color="var(--acc)" />,
       title: `Version ${u.found.version} is available`,
       text: 'See what is new and install it from Settings.',
       action: { label: 'View', run: () => { closeNotice(); onOpenSettings(); } },
@@ -45,7 +46,10 @@ export default function UpdateNotice({ onOpenSettings }) {
 
   return (
     <div className="update-notice" role="status" aria-live="polite">
-      <div className="update-notice-icon">{body.icon}</div>
+      <div className="update-notice-icon">
+        <AppMark size={30} />
+        <span className="update-notice-state">{body.icon}</span>
+      </div>
       <div className="update-notice-text">
         <div className="update-notice-title">{body.title}</div>
         {body.text && <div className="update-notice-sub">{body.text}</div>}

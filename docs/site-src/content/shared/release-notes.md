@@ -2,11 +2,22 @@
 title: Release notes
 layer: shared
 nav: Release notes
-summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.27.0.
+summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.28.0.
 order: 2
 ---
 
-The current version is **1.27.0**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+The current version is **1.28.0**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+
+## A new look: farm and dailies (1.28.0)
+
+- The whole app has a new look: charcoal and eggshell surfaces, mono labels, rounded tiles and one accent colour. The theme is **Dark**, **Light** or **System**. Older saved themes (Obsidian Dark, Dark Gray, True Black) become Dark, and Light stays Light.
+- Pick the accent colour yourself: a colour square, a hue strip, H, S and V fields (drag a label to scrub, Shift for fine steps, Ctrl for coarse ones), a hex box, an eyedropper and ten presets. The Accent button in the top bar opens a small picker; Settings has the full one. The app nudges the colour where it would be hard to read on charcoal or eggshell and tells you so.
+- A new app icon, a clapper slate over two rings made of dots, in the window, the installer files, the sidebar, the About card, Quick Look and the guide. The mark follows the accent colour inside the app.
+- Number series show what they hold: a strip of dots above the name of an image sequence, a UDIM set or a texture set, one dot per chunk, with missing frames or tiles left dim. A version from the name (`v012`) shows as a small numeral on the tile, and the Inspector lists the other versions of the same file in the folder (**Version stack**); click one to select it.
+- A colour label also shows on the tile as a stamp with the label's name.
+- A short slate with the file's details appears before a viewer or Quick Look opens (click or press any key to skip it), and burn-ins in the corners of pictures and video show the name, shot, version, frame, timecode and pixel size. Both can be turned off in Settings > Dailies. The slate is skipped when Windows asks for reduced motion.
+- The strip on a playing hover preview is a row of dots (played ones in the accent colour, the playhead as a ringed dot) with the shot and the frame or time over it.
+- A **Jobs** list in the sidebar shows copies, moves and a running batch convert while they work, with one dot per file. The batch converter shows each file's own time.
 
 ## Folders, network and navigation
 
@@ -55,7 +66,7 @@ The current version is **1.27.0**. This list groups the changes by what you see 
 
 - Check for updates from inside the app: Settings > Updates shows what is new and installs it with one click. The installed app updates itself and opens again; the portable exe replaces itself where it is.
 - Every update is checked against our signature first, so a broken, changed or older file is never installed. If the new portable version does not start, the old one is put back.
-- A quiet check once a day (can be turned off) puts a small blue dot on the Settings button when a new version is out. Nothing installs without a click.
+- A quiet check once a day (can be turned off) puts a small dot on the Settings button when a new version is out. Nothing installs without a click.
 
 ## Achievements
 

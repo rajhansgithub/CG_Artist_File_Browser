@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useImperativeHandle, forwardRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { accentHex3d } from "../utils/accent";
+import { stageColors, useStageSync } from '../utils/stage3d';
 import { load3DModel, normalizeModel, focusCameraOnModel } from '../utils/assetLoader';
 
 // One lightweight 3D pane for the Compare view. Two of these run side by side; the
@@ -58,6 +60,8 @@ const CompareModelPane = forwardRef(function CompareModelPane(
     }
   }));
 
+  useStageSync(sceneRef, needsRenderRef);
+
   // Scene, renderer, controls and render-on-demand loop
   useEffect(() => {
     const container = containerRef.current;
@@ -67,7 +71,7 @@ const CompareModelPane = forwardRef(function CompareModelPane(
     const height = container.clientHeight || 1;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0c0c0c);
+    scene.background = new THREE.Color(stageColors().bg);
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
@@ -92,7 +96,7 @@ const CompareModelPane = forwardRef(function CompareModelPane(
     controls.target.set(0, 1.0, 0);
     controlsRef.current = controls;
 
-    const grid = new THREE.GridHelper(10, 20, 0x555555, 0x222222);
+    const grid = new THREE.GridHelper(10, 20, stageColors().grid1, stageColors().grid2);
     scene.add(grid);
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0x1c1c1c, 0.8));
@@ -228,7 +232,7 @@ function applyRenderMode(root, mode) {
 
     if (mode === 'wire') {
       if (!child.userData.wireMat) {
-        child.userData.wireMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true });
+        child.userData.wireMat = new THREE.MeshBasicMaterial({ color: accentHex3d(), wireframe: true });
       }
       child.material = child.userData.wireMat;
     } else if (mode === 'normals') {

@@ -18,6 +18,7 @@ import {
 import { isQuickLookNavKey } from '../utils/quickLook';
 import { formatBytes, formatDuration, formatTimecode } from '../utils/formatHelpers';
 import { opened, watched } from '../achievements/observer.js';
+import BurnIns from './BurnIns';
 
 // Color Matrix computation for Channel soloing (RGB, R, G, B, Alpha, Lum) and Exposure EV
 function getVideoColorMatrix(channel, exposure) {
@@ -962,6 +963,13 @@ export default function VideoPlayer({
         onClick={handleStageClick}
         onDoubleClick={handleStageDoubleClick}
       >
+        <BurnIns
+          asset={asset}
+          frame={currentFrame}
+          timecode={formatTimecode(currentTime, fps)}
+          size={videoDims}
+          floating={floating}
+        />
         <video
           ref={videoRef}
           autoPlay={floating}
@@ -1052,7 +1060,7 @@ export default function VideoPlayer({
               transform: 'translateX(-50%)',
               background: 'rgba(12, 12, 12, 0.92)',
               backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(56, 189, 248, 0.4)',
+              border: '1px solid rgb(var(--acc-rgb) / 0.4)',
               borderRadius: 8,
               padding: '8px 18px',
               display: 'flex',
@@ -1075,7 +1083,7 @@ export default function VideoPlayer({
             title="Click or Double-Click to Reset Zoom (0)"
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Maximize2 size={15} color="#38bdf8" />
+              <Maximize2 size={15} color="var(--acc-text)" />
               <span style={{ fontSize: 13, fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-mono)' }}>
                 Zoom: {Math.round(zoomLevel * 100)}%
               </span>
@@ -1088,10 +1096,10 @@ export default function VideoPlayer({
                   setZoomLevel(1.0);
                 }}
                 style={{
-                  background: 'rgba(56, 189, 248, 0.2)',
-                  border: '1px solid #38bdf8',
+                  background: 'rgb(var(--acc-rgb) / 0.2)',
+                  border: '1px solid var(--acc-text)',
                   borderRadius: 4,
-                  color: '#38bdf8',
+                  color: 'var(--acc-text)',
                   fontSize: 10,
                   fontWeight: 700,
                   padding: '2px 8px',
@@ -1119,7 +1127,7 @@ export default function VideoPlayer({
               transform: 'translateX(-50%)',
               background: 'rgba(12, 12, 12, 0.92)',
               backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(56, 189, 248, 0.5)',
+              border: '1px solid rgb(var(--acc-rgb) / 0.5)',
               borderRadius: 8,
               padding: '8px 18px',
               display: 'flex',
@@ -1132,11 +1140,11 @@ export default function VideoPlayer({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Film size={15} color="#38bdf8" />
+              <Film size={15} color="var(--acc-text)" />
               <span style={{ fontSize: 13, fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-mono)' }}>
                 {formatTimecode(currentTime, fps)} / {formatTimecode(duration, fps)}
               </span>
-              <span style={{ fontSize: 11, color: '#38bdf8' }}>
+              <span style={{ fontSize: 11, color: 'var(--acc-text)' }}>
                 [Frame {currentFrame}]
               </span>
             </div>
@@ -1179,9 +1187,9 @@ export default function VideoPlayer({
             <span
               className="loop-indicator-badge"
               style={{
-                background: 'rgba(245, 158, 11, 0.2)',
-                color: '#fbbf24',
-                border: '1px solid rgba(245, 158, 11, 0.4)'
+                background: 'rgb(245 158 11 / 0.2)',
+                color: 'var(--warn)',
+                border: '1px solid rgb(245 158 11 / 0.4)'
               }}
             >
               EXP: {exposure >= 0 ? `+${exposure.toFixed(2)}` : exposure.toFixed(2)} EV
@@ -1191,9 +1199,9 @@ export default function VideoPlayer({
             <span
               className="loop-indicator-badge"
               style={{
-                background: 'rgba(56, 189, 248, 0.2)',
-                color: '#38bdf8',
-                border: '1px solid rgba(56, 189, 248, 0.4)'
+                background: 'rgb(var(--acc-rgb) / 0.2)',
+                color: 'var(--acc-text)',
+                border: '1px solid rgb(var(--acc-rgb) / 0.4)'
               }}
             >
               ZOOM: {Math.round(zoomLevel * 100)}%

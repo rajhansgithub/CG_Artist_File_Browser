@@ -13,6 +13,10 @@ A sequence is a set of frames with the same name and a number that goes up, such
 
 ![A folder of numbered frames](media:sequence-folder.webp "Each frame is a card, so you can still pick out a single frame")
 
+## The strip on the tile
+
+A sequence tile shows a strip of dots above its name, one dot per chunk of frames between the first and the last. A lit dot means every frame of that chunk is there; a dim one means a frame is missing. The count beside it (`12/12`) is frames found over frames expected. UDIM sets and texture sets get the same strip.
+
 ## Playing a sequence
 
 Right-click any frame and choose **Play as sequence**. The player shows the frames in order. Use it to check motion, flicker and missing frames before you hand a render on.

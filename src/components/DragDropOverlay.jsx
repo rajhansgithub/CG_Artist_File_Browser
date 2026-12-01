@@ -1,4 +1,5 @@
 import React from 'react';
+import AppMark from './AppMark';
 import { Box, SunMedium, Image as ImageIcon, Film, Volume2 } from 'lucide-react';
 
 export default function DragDropOverlay({ viewMode, dropTargetSlot }) {
@@ -15,7 +16,7 @@ export default function DragDropOverlay({ viewMode, dropTargetSlot }) {
         alignItems: 'center',
         justifyContent: 'center',
         pointerEvents: 'none',
-        border: '3px dashed #ffffff',
+        border: '2px dashed var(--acc)',
         margin: 12,
         borderRadius: 12,
         boxShadow: 'inset 0 0 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.1)'
@@ -110,6 +111,7 @@ export default function DragDropOverlay({ viewMode, dropTargetSlot }) {
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+          <AppMark size={96} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div
               style={{
@@ -124,7 +126,7 @@ export default function DragDropOverlay({ viewMode, dropTargetSlot }) {
               }}
               title="3D Models"
             >
-              <Box size={22} color="#00e5ff" />
+              <Box size={22} color="var(--acc)" />
             </div>
             <div
               style={{
@@ -139,7 +141,7 @@ export default function DragDropOverlay({ viewMode, dropTargetSlot }) {
               }}
               title="HDR & EXR 360 Maps"
             >
-              <SunMedium size={22} color="#ffb300" />
+              <SunMedium size={22} color="var(--acc)" />
             </div>
             <div
               style={{
@@ -154,7 +156,7 @@ export default function DragDropOverlay({ viewMode, dropTargetSlot }) {
               }}
               title="2D Images & Textures"
             >
-              <ImageIcon size={22} color="#00e676" />
+              <ImageIcon size={22} color="var(--acc)" />
             </div>
             <div
               style={{
@@ -169,7 +171,7 @@ export default function DragDropOverlay({ viewMode, dropTargetSlot }) {
               }}
               title="Videos"
             >
-              <Film size={22} color="#b388ff" />
+              <Film size={22} color="var(--acc)" />
             </div>
             <div
               style={{
@@ -184,7 +186,7 @@ export default function DragDropOverlay({ viewMode, dropTargetSlot }) {
               }}
               title="Audio"
             >
-              <Volume2 size={22} color="#ff80ab" />
+              <Volume2 size={22} color="var(--acc)" />
             </div>
           </div>
 
@@ -193,8 +195,8 @@ export default function DragDropOverlay({ viewMode, dropTargetSlot }) {
               Drop File to Inspect
             </div>
 
-            <div style={{ fontSize: 13, color: '#00e5ff', fontWeight: 600, marginBottom: 6 }}>
-              ⚡ Smart Auto-Switching Viewport
+            <div style={{ fontSize: 13, color: 'var(--acc)', fontWeight: 600, marginBottom: 6 }}>
+              Opens each file in the viewer that fits it
             </div>
 
             <div style={{ fontSize: 12, color: '#888888', fontFamily: 'monospace' }}>

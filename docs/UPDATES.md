@@ -1,7 +1,7 @@
 # In-app updates
 
 Settings > **Updates** checks for a newer version, shows what is new, then downloads and installs it.
-The app also checks quietly once a day (can be turned off there) and puts a small blue dot on the Settings
+The app also checks quietly once a day (can be turned off there) and puts a small dot on the Settings
 button plus a notice in the corner when a new version is out. Nothing installs without a click.
 
 Code: `src-tauri/src/app_update.rs` (Rust, uses `tauri-plugin-updater`), `src/utils/updateStore.js`,

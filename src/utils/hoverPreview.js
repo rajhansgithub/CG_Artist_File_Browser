@@ -7,6 +7,7 @@
 // The overlay is built by hand inside the tile (components/HoverPreview.jsx gives the controller an empty box),
 // so a playing preview never re-renders the grid.
 import { useSyncExternalStore } from 'react';
+import { parseShot, parseVersion } from './dailies';
 import { isDragOutActive } from './dragOut';
 import { toStreamUrl } from './formatHelpers';
 
@@ -465,6 +466,7 @@ export class HoverController {
       this.shown.chip = label.chip;
       layer.timeChip.textContent = label.chip;
       layer.timeChip.hidden = !label.chip;
+      if (layer.burnRight) layer.burnRight.textContent = label.chip;
     }
     if (label.bubble !== this.shown.bubble) {
       this.shown.bubble = label.bubble;
@@ -494,7 +496,14 @@ export class HoverController {
       segments: null
     };
     layer.ticks.appendChild(layer.lit);
-    layer.strip.append(make('span', 'hp-strip-label', 'SCRUB'), layer.ticks);
+    // burn-in line: the shot codes from the name on the left, the frame, time or page on the right
+    const item = this.getState().item;
+    const codes = parseShot(item?.name);
+    const version = parseVersion(item?.name);
+    layer.burnRight = make('span', 'r');
+    layer.burn = make('div', 'hp-burn');
+    layer.burn.append(make('span', 'l', [codes.seq, codes.shot, version?.text].filter(Boolean).join(' ') || ' '), layer.burnRight);
+    layer.strip.append(layer.burn, layer.ticks);
     layer.head.appendChild(layer.bubble);
     layer.timeChip.hidden = true;
     this.host.append(layer.media, layer.dwell, layer.strip, layer.head, layer.modeChip, layer.timeChip);

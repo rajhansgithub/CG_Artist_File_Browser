@@ -46,19 +46,19 @@ float tri(vec2 p, vec2 a, vec2 b, vec2 c){
   vec2 d=min(min(vec2(dot(pq0,pq0), s*(v0.x*e0.y-v0.y*e0.x)), vec2(dot(pq1,pq1), s*(v1.x*e1.y-v1.y*e1.x))), vec2(dot(pq2,pq2), s*(v2.x*e2.y-v2.y*e2.x)));
   return -sqrt(d.x)*sign(d.y);
 }
-// CG Artist File Browser mark: the Layers icon (a rhombus over two chevrons), distance to its lines in icon units (24 box)
+// CG Artist File Browser mark: a clapper slate (the board and its raised stick) over two interlocked rings, distance to their centre lines in icon units (24 box)
 float markD(vec2 p){
-  float d=min(min(seg(p,vec2(12.,3.2),vec2(19.4,6.2)),seg(p,vec2(19.4,6.2),vec2(12.,9.2))),min(seg(p,vec2(12.,9.2),vec2(4.6,6.2)),seg(p,vec2(4.6,6.2),vec2(12.,3.2))));
-  d=min(d,min(seg(p,vec2(4.6,9.6),vec2(12.,12.6)),seg(p,vec2(12.,12.6),vec2(19.4,9.6))));
-  return min(d,min(seg(p,vec2(4.6,12.6),vec2(12.,15.6)),seg(p,vec2(12.,15.6),vec2(19.4,12.6))));
+  float d=min(seg(p,vec2(1.74,4.62),vec2(21.94,1.78)),seg(p,vec2(1.92,7.2),vec2(22.08,7.2)));
+  d=min(d,abs(length(p-vec2(8.88,15.84))-4.92));
+  return min(d,abs(length(p-vec2(15.12,15.84))-4.92));
 }
-// the app's mark (icon units, 24 box). This app: the Layers mark, centred; breathes very slightly.
+// the app's mark (icon units, 24 box). This app: the clapper and rings mark, centred; breathes very slightly.
 vec4 logo(vec2 q, float aa){
   float cs=1.+uMotAmt*.05*sin(uTime*TAU/uMotT);
   q/=cs;
-  vec2 p=vec2(12.+q.x*9., 9.4-q.y*9.);
-  float a=aa*9.;
-  float pl=markD(p)-.95;
+  vec2 p=vec2(12.+q.x*12.2, 11.27-q.y*12.2);
+  float a=aa*12.2;
+  float pl=markD(p)-1.;
   float m=smoothstep(a,-a,pl);
   return vec4(m,m,m,m);
 }
@@ -97,10 +97,10 @@ vec4 liquid(vec2 q, float aa, vec3 dc, float k){
   w=rot(.035*uLqMove*sin(t*.37))*w;
   float cs=1.+uMotAmt*.05*sin(t*TAU/uMotT);
   w/=cs;
-  vec2 p=vec2(12.+w.x/.62*9., 9.4-w.y/.62*9.);
-  float R=.95*(1.+(.006*sin(w.x*14.-t*2.1)+.003*sin(w.x*33.+w.y*9.+t*3.3))*uLqWob*2./.062);
+  vec2 p=vec2(12.+w.x/.62*12.2, 11.27-w.y/.62*12.2);
+  float R=1.*(1.+(.006*sin(w.x*14.-t*2.1)+.003*sin(w.x*33.+w.y*9.+t*3.3))*uLqWob*2./.062);
   float d0=pulseD(p);
-  float a=aa*9.;
+  float a=aa*12.2;
   float m=smoothstep(a,-a,d0-R);
   vec3 n=vec3(0.,0.,1.);
   if(m>0.){

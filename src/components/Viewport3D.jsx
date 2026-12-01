@@ -54,7 +54,10 @@ import {
   X
 } from 'lucide-react';
 import { formatBytes, formatDate } from '../utils/formatHelpers';
+import { accentHex3d } from '../utils/accent';
+import { stageColors, useStageSync } from '../utils/stage3d';
 import { opened, openFailed } from '../achievements/observer.js';
+import BurnIns from './BurnIns';
 
 // Every triangle edge, for very dense models and as the fallback.
 // Pre-allocates a contiguous Uint32Array (no V8 array reallocations / 1.5GB heap spikes).
@@ -120,7 +123,7 @@ function getOrCreateWireframeHelper(mesh) {
 
   // High performance opaque line material with early-Z depth testing (avoids massive alpha blending overdraw)
   const lineMat = new THREE.LineBasicMaterial({
-    color: 0x38bdf8,
+    color: accentHex3d(),
     transparent: false,
     depthTest: true,
     depthWrite: false
@@ -200,7 +203,8 @@ export default function Viewport3D({
   onRevealInExplorer,
   onOpenExternal,
   onViewChange,
-  viewApiRef
+  viewApiRef,
+  floating = false
 }) {
   const [panelOpen, setPanelOpenState] = useState(readPanelOpen);
   const setPanelOpen = (open) => {
@@ -284,6 +288,9 @@ export default function Viewport3D({
   const actionsRef = useRef({});
   onViewChangeRef.current = onViewChange;
   appliedAngleRef.current = appliedAngle;
+
+  // Background, grid, wire and outline follow the theme and the accent
+  useStageSync(sceneRef, needsRenderRef);
 
   // Synchronize turntable and controls autoRotate
   useEffect(() => {
@@ -381,7 +388,7 @@ export default function Viewport3D({
     const height = containerRef.current.clientHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0c0c0c);
+    scene.background = new THREE.Color(stageColors().bg);
     sceneRef.current = scene;
 
     const rig = createCameraRig(width, height);
@@ -418,7 +425,7 @@ export default function Viewport3D({
     controlsRef.current = controls;
 
     // Neutral monochrome ground grid
-    const grid = new THREE.GridHelper(10, 20, 0x555555, 0x222222);
+    const grid = new THREE.GridHelper(10, 20, stageColors().grid1, stageColors().grid2);
     grid.position.y = 0;
     scene.add(grid);
     gridRef.current = grid;
@@ -581,7 +588,7 @@ export default function Viewport3D({
     clearSelectionBox();
     setSelectedObject(obj);
     if (obj && !new THREE.Box3().setFromObject(obj).isEmpty()) {
-      const outline = new THREE.BoxHelper(obj, 0x3b9eff);
+      const outline = new THREE.BoxHelper(obj, accentHex3d());
       outline.userData.isHelper = true;
       sceneRef.current?.add(outline);
       selectionBoxRef.current = outline;
@@ -1039,7 +1046,7 @@ export default function Viewport3D({
           const wireHelper = getOrCreateWireframeHelper(child);
           if (wireHelper) {
             wireHelper.visible = true;
-            wireHelper.material.color.setHex(0x38bdf8);
+            wireHelper.material.color.setHex(accentHex3d());
           }
         } else {
           if (child.userData.wireframeHelper) {
@@ -1124,6 +1131,7 @@ export default function Viewport3D({
       className={`viewport-wrapper v3d ${panelOpen && stats ? 'panel-open' : ''} ${outlinerOpen && modelRoot ? 'outliner-open' : ''}`}
     >
       <div ref={containerRef} className="canvas-container" />
+      <BurnIns asset={asset} floating={floating} />
 
       {/* Bottom dock: view toggles, look and light, camera, then actions. Pro adds Normals, UV, light angle and camera. */}
       <div className={`viewport-hud v3d-dock ${panelOpen ? 'with-panel' : ''}`}>

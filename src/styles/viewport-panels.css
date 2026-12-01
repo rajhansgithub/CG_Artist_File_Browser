@@ -8,7 +8,7 @@
   left: 12px;
   display: flex;
   flex-direction: column;
-  background: rgba(18, 18, 18, 0.92);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
@@ -60,9 +60,9 @@
 }
 
 .uv-view-btn.active {
-  background: #2a2a2a;
-  border-color: #555555;
-  color: #ffffff;
+  background: var(--raised);
+  border-color: var(--line2);
+  color: var(--text-main);
 }
 
 .uv-view-close {
@@ -85,7 +85,7 @@
 
 .uv-view-body {
   position: relative;
-  background: #0c0c0c;
+  background: var(--bg);
   cursor: grab;
 }
 
@@ -121,7 +121,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(18, 18, 18, 0.92);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);

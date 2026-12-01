@@ -293,18 +293,18 @@ float env(vec3 r){
   return .05+1.15*win+floorL+spot;
 }
 float seg(vec2 p, vec2 a, vec2 b){ vec2 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h); }
-// CG Artist File Browser mark: the Layers icon (a rhombus over two chevrons), distance to its lines in icon units (24 box)
+// CG Artist File Browser mark: a clapper slate (the board and its raised stick) over two interlocked rings, distance to their centre lines in icon units (24 box)
 float markD(vec2 p){
-  float d=min(min(seg(p,vec2(12.,3.2),vec2(19.4,6.2)),seg(p,vec2(19.4,6.2),vec2(12.,9.2))),min(seg(p,vec2(12.,9.2),vec2(4.6,6.2)),seg(p,vec2(4.6,6.2),vec2(12.,3.2))));
-  d=min(d,min(seg(p,vec2(4.6,9.6),vec2(12.,12.6)),seg(p,vec2(12.,12.6),vec2(19.4,9.6))));
-  return min(d,min(seg(p,vec2(4.6,12.6),vec2(12.,15.6)),seg(p,vec2(12.,15.6),vec2(19.4,12.6))));
+  float d=min(seg(p,vec2(1.74,4.62),vec2(21.94,1.78)),seg(p,vec2(1.92,7.2),vec2(22.08,7.2)));
+  d=min(d,abs(length(p-vec2(8.88,15.84))-4.92));
+  return min(d,abs(length(p-vec2(15.12,15.84))-4.92));
 }
 // the app's mark (example: a pulse line), floating in the middle of the bubble (same mark as the badge). Swap per app.
 float logo(vec2 q, float aa){
   q/=1.+uMotAmt*.05*sin(uTime*TAU/uMotT);
-  vec2 p=vec2(12.+q.x*9., 9.4-q.y*9.);
-  float a=aa*9.;
-  float pl=markD(p)-.95;
+  vec2 p=vec2(12.+q.x*12.2, 11.27-q.y*12.2);
+  float a=aa*12.2;
+  float pl=markD(p)-1.;
   return smoothstep(a,-a,pl);
 }
 vec3 glow(vec2 q, float k){
@@ -343,15 +343,12 @@ float liq(vec3 p){
   p.xy=rot(.035*uLqMove*sin(t*.37))*p.xy;
   float sc=1.+uMotAmt*.05*sin(t*TAU/uMotT);
   p/=sc;
-  // the Layers mark: icon points (x,y) -> ((x-12)*.06889, (9.4-y)*.06889). A rhombus on top, two chevrons under it.
-  vec3 A=vec3(0.,.4271,0.), B=vec3(.5098,.2204,0.), C=vec3(0.,.0138,0.), D=vec3(-.5098,.2204,0.);
-  vec3 E=vec3(-.5098,-.0138,0.), F=vec3(0.,-.2204,0.), G=vec3(.5098,-.0138,0.);
-  vec3 H=vec3(-.5098,-.2204,0.), I=vec3(0.,-.4271,0.), J=vec3(.5098,-.2204,0.);
-  float d=sg3(p,A,B);
-  d=smn(d,sg3(p,B,C),.035); d=smn(d,sg3(p,C,D),.035); d=smn(d,sg3(p,D,A),.035);
-  float c1=smn(sg3(p,E,F),sg3(p,F,G),.035), c2=smn(sg3(p,H,I),sg3(p,I,J),.035);
-  d=min(d,min(c1,c2));
-  float rad=.062+(.006*sin(p.x*14.-t*2.1)+.003*sin(p.x*33.+p.y*9.+t*3.3))*uLqWob*2.;
+  // the app mark: icon points (x,y) -> ((x-12)*.051, (11.27-y)*.051). A clapper (board and raised stick) over two interlocked rings.
+  float d=smn(sg3(p,vec3(-.5233,.3392,0.),vec3(.5069,.4840,0.)),sg3(p,vec3(-.5141,.2077,0.),vec3(.5141,.2077,0.)),.03);
+  vec2 ra=p.xy-vec2(-.1591,-.2331), rb=p.xy-vec2(.1591,-.2331);
+  float r1=length(vec2(length(ra)-.2509,p.z)), r2=length(vec2(length(rb)-.2509,p.z));
+  d=min(d,min(r1,r2));
+  float rad=.056+(.006*sin(p.x*14.-t*2.1)+.003*sin(p.x*33.+p.y*9.+t*3.3))*uLqWob*2.;
   d-=rad;
   for(int i=0;i<12;i++){
     float fi=float(i);

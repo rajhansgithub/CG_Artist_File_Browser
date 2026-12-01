@@ -15,6 +15,8 @@ There are seven colours: red, orange, yellow, green, blue, purple and gray. Each
 
 Folders take labels and tags in the same way.
 
+A colour label also shows at the top right of the tile as a stamp written in dots, with the name of the colour (RED, GREEN and so on).
+
 ## Tags
 
 In the **Tags** part of the panel, type a word and press `Enter`. Tags are lower case, inner spaces are collapsed, and a tag can be up to 24 characters long. A file can have up to 12 tags. Tags on a card show as small chips, with a count when there are more than fit.

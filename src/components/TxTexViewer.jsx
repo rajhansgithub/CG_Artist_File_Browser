@@ -34,6 +34,7 @@ import {
 } from '../utils/txTexAnalysis';
 import { CHANNEL_MODES, applyChannel, paintRenderPreview } from '../utils/txTexPreview';
 import { opened, openFailed } from '../achievements/observer.js';
+import BurnIns from './BurnIns';
 
 const TONE_COLORS = {
   soft: '#ef4444',
@@ -475,7 +476,7 @@ export default function TxTexViewer({
 
   const hasAlpha = !!info?.hasAlpha;
   const verdict = analysis?.verdict;
-  const accent = verdict ? TONE_COLORS[verdict.level] : '#38bdf8';
+  const accent = verdict ? TONE_COLORS[verdict.level] : 'var(--acc-text)';
   const copyPx = verdict ? verdict.footprint : 0;
   const totalBytes = info?.fileBytes || asset.size;
 
@@ -485,7 +486,7 @@ export default function TxTexViewer({
       ref={containerRef}
       className="viewport-wrapper"
       style={{
-        background: '#0a0a0a',
+        background: 'var(--bg)',
         userSelect: 'none',
         overflow: 'hidden',
         cursor: dragRef.current ? 'grabbing' : 'grab'
@@ -499,6 +500,8 @@ export default function TxTexViewer({
         if (!e.target.closest('.viewport-hud') && !e.target.closest('.hdr-inspector-sidebar') && !e.target.closest('.txtex-floating')) resetPan();
       }}
     >
+      <BurnIns asset={asset} size={info?.width ? { width: info.width, height: info.height } : null} floating={floating} />
+
       {/* Top toolbar */}
       <div className={`viewport-hud with-sidebar ${!sidebarOpen ? 'sidebar-collapsed' : ''}`}>
         <button className={`hud-btn ${tab === 'texture' ? 'active' : ''}`} onClick={() => setTab('texture')} title="Look at the texture itself, one mip level at a time">
@@ -751,7 +754,7 @@ export default function TxTexViewer({
         <div className="hdr-controls-panel">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 6, borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 12.5, color: '#ffffff' }}>
-              <Layers size={15} color="#38bdf8" />
+              <Layers size={15} color="var(--acc-text)" />
               <span>{asset.extension?.toLowerCase() === '.tex' ? 'TEX TEXTURE' : asset.extension?.toLowerCase() === '.tx' ? 'TX TEXTURE' : 'TX / TEX TEXTURE'}</span>
               <span style={{ fontSize: 9.5, color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{asset.extension}</span>
             </div>
@@ -1092,8 +1095,8 @@ function FrameMap({ frameW, frameH, analysis, renderLabel, coverage, zoom, right
             width: ow,
             height: oh,
             transform: 'translate(-50%, -50%)',
-            background: 'rgba(56, 189, 248, 0.55)',
-            border: '1px solid #38bdf8'
+            background: 'rgb(var(--acc-rgb) / 0.55)',
+            border: '1px solid var(--acc-text)'
           }}
         />
       </div>

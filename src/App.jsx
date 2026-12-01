@@ -3,7 +3,7 @@ import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import AssetGrid from './components/AssetGrid';
 import { isDragOutActive, dockSlotAt } from './utils/dragOut';
-import { loadSavedTheme, rememberTheme, applyTheme } from './utils/themes';
+import { loadSavedTheme, rememberTheme, applyTheme, resolveTheme } from './utils/themes';
 import PathInput from './components/PathInput';
 import ShortcutCheatsheet from './components/ShortcutCheatsheet';
 import ConnectNetworkModal from './components/ConnectNetworkModal';
@@ -59,6 +59,8 @@ import {
 } from './utils/navHistory';
 import { groupImageSequences, sequenceContaining } from './utils/imageSequence';
 import { findTextureSet } from './utils/textureSets';
+import { buildSeriesIndex, findVersionStack, SLATE_VIEWS } from './utils/dailies';
+import Slate from './components/Slate';
 import { parseNetworkError } from './utils/networkErrors';
 import { useExternalApps, refreshExternalApps, sendToExternalApp } from './utils/externalAppStore';
 import { useQuickLook } from './hooks/useQuickLook';
@@ -245,7 +247,7 @@ export default function App() {
     rememberTheme(nextTheme);
   };
 
-  const toggleTheme = () => changeTheme(theme === 'light' ? 'dark' : 'light');
+  const toggleTheme = () => changeTheme(resolveTheme(theme) === 'light' ? 'dark' : 'light');
 
   // Initial load
   useEffect(() => {
@@ -1278,6 +1280,8 @@ export default function App() {
   // Every file is shown on its own. A numbered series is folded into one item only for "Play as sequence" (and the player's
   // previous / next, which step through the sequences in the folder)
   const sequenceGroups = useMemo(() => groupImageSequences(folderItems), [folderItems]);
+  // Dots for the frames and tiles of series found in the folder (utils/dailies.js)
+  const seriesIndex = useMemo(() => buildSeriesIndex(folderItems, sequenceGroups), [folderItems, sequenceGroups]);
   const sequenceFor = (item) => sequenceContaining(sequenceGroups, item);
 
   // Filter and sort items for display
@@ -1501,6 +1505,7 @@ export default function App() {
           onOpenAchievements={() => setAchievementsOpen(true)}
           onOpenFolderPicker={handleOpenFolderPicker}
           uiMode={uiMode}
+          transferJobs={transfers.jobs}
         />
 
 
@@ -1518,6 +1523,7 @@ export default function App() {
             searchInputRef={searchInputRef}
             uiMode={uiMode}
             onChangeUiMode={changeUiMode}
+            onOpenSettings={() => setIsSettingsOpen(true)}
             navNode={
               <>
             <button
@@ -1746,6 +1752,7 @@ export default function App() {
                     onGoUp={goUp}
                     onOpenFolderMenu={openFolderMenu}
                     onOpenExternal={handleOpenExternal}
+                    seriesIndex={seriesIndex}
                     canPeekFolder={canPeekFolder}
                   />
                 )}
@@ -1876,6 +1883,9 @@ export default function App() {
                     onSetCompareA={handleSetCompareA}
                     onSetCompareB={handleSetCompareB}
                     textureSet={selectionInFolder && !selectionInFolder.isDirectory ? findTextureSet(selectionInFolder, folderItems) : null}
+                    versionStack={selectionInFolder ? findVersionStack(selectionInFolder, displayedItems) : null}
+                    onSelectVersion={(it) => setSelectedAsset(it)}
+                    series={selectionInFolder ? seriesIndex.get(selectionInFolder.path.toLowerCase()) : null}
                     onViewTextureSet={(set) => setTextureSet(set)}
                     externalApps={externalApps}
                     onSendToApp={handleSendToApp}
@@ -1983,6 +1993,10 @@ export default function App() {
               onClose={() => setViewMode('grid')}
               onRevealInExplorer={handleRevealInExplorer}
             />
+          )}
+
+          {SLATE_VIEWS.has(viewMode) && (selectedAsset || viewMode === 'studio3d' || viewMode === 'hdrexr') && (
+            <Slate key={viewMode} asset={selectedAsset || folderItems.find((i) => i.category === (viewMode === 'hdrexr' ? 'hdr' : '3d'))} />
           )}
 
           {viewMode === 'grid' && previewOpen && selectionInFolder && (

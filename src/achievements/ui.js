@@ -117,6 +117,7 @@ const P = {
   film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
   compare: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M8 9l-2 3 2 3M16 9l2 3-2 3"/>',
   book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',
+  appmark: '<path d="M2.6 5.3L21.4 2.8M2.8 8H21.2"/><circle cx="8.9" cy="16" r="4.6"/><circle cx="15.1" cy="16" r="4.6"/>',
   layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
   move: '<path d="M4 12h14M14 7l5 5-5 5"/>',
   rename: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
@@ -260,7 +261,7 @@ const badge = (def, got, size, tierArg) => {
 };
 const recordSize = { sm: ' ach-frame-sm', lg: ' ach-frame-lg' };
 const setName = (id) => (Core.SETS.find((s) => s.id === id) || {}).title || id;
-const MARK = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P.layers}</svg>`;
+const MARK = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P.appmark}</svg>`;
 /** A set's certified showreel: a framed film reel in the metal of the set's record (m 1-7) with a plate. m 0 = not made yet (dim). */
 const record = (setId, m, size) => {
   const reel = `<span class="ach-disc is-reel${m >= 7 ? ' is-vinyl' : m ? ` is-m${m}` : ''}"><span class="ach-holes"></span><span class="ach-lab">${MARK}</span></span>`;
@@ -424,7 +425,7 @@ const gateCard = () => {
   const rows = g.conds.map((c) => `<div class="ach-k${c.ok || g.open ? ' is-ok' : ''}"><span>${c.ok || g.open ? '✓ ' : ''}${esc(c.label)}</span><span>${c.ok || g.open ? fmt(c.need) : `${fmt(c.have)} / ${fmt(c.need)}`}</span></div>`).join('');
   return `<div class="ach-gate card${g.open ? ' is-open' : ''}">
     <div class="ach-card-head"><strong>${esc(T.gateTitle)}</strong><span class="ach-count">${g.open ? esc(T.gateOpen(dateOf(g.day))) : T.of(g.conds.filter((c) => c.ok).length, g.conds.length)}</span></div>
-    <div class="ach-gate-body"><span class="ach-gate-orb${g.open ? '' : ' is-shut'}">${material(7, 'layers', 'lg', 'gate', 64)}</span><div class="ach-notes">${rows}</div></div>
+    <div class="ach-gate-body"><span class="ach-gate-orb${g.open ? '' : ' is-shut'}">${material(7, 'appmark', 'lg', 'gate', 64)}</span><div class="ach-notes">${rows}</div></div>
     <span class="ach-row-desc">${esc(T.gateHelp)}</span>
   </div>`;
 };
@@ -459,7 +460,7 @@ const moment = (top, more) => new Promise((resolve) => {
   if (isGate) {
     const st = state();
     m = 7;
-    art = material(7, 'layers', 'xl', 'gate', px);
+    art = material(7, 'appmark', 'xl', 'gate', px);
     eye = T.gateEye;
     title = T.gateMomentTitle;
     desc = T.gateMomentSub(st.c.adays, levelInfo(st).level, st.c.changes, (st.c.models || 0) + (st.c.hdrs || 0));
@@ -896,7 +897,7 @@ export function mountSettings(box) {
     saveCfg();
   });
   const prev = $('ach-set-preview');
-  prev.innerHTML = material(7, 'layers', 'xl', 'preview', 72);
+  prev.innerHTML = material(7, 'appmark', 'xl', 'preview', 72);
   const c = prev.querySelector('canvas.ach-bubble');
   if (c) c.setAttribute('data-reflect', '');
   Bubble.reflect(box, prev);

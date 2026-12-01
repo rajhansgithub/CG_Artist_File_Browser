@@ -15,6 +15,10 @@ Files without a viewer, such as text or archives, are skipped. Quick Look only w
 
 ![Quick Look over a folder](media:quick-look.webp "The window shows the selected texture at a size that fits")
 
+## The slate and the burn-ins
+
+Quick Look and the full viewers open on a short slate (about half a second) with the file's name, shot, version, size, date and, when the file says so, its pixel size, frame rate and duration. Click or press any key to skip it. Pictures, sequences, videos, textures and models then carry burn-ins in the corners: the name with its SEQ and SH codes, the version, the frame number, the timecode and the pixel size. Only what the file name, the file header or the player knows is shown. Both are switches in [Settings](@deep/settings-themes#dailies), and the slate does not appear when Windows asks for reduced motion.
+
 ## Moving through the folder
 
 The arrow keys move the selection in the grid, and the window follows the selection. Nothing opens until you press `Enter`, so you can look through a folder without leaving it.
