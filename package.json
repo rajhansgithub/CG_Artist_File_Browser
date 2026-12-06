@@ -1,6 +1,6 @@
 {
   "name": "cg-artist-file-browser",
-  "version": "1.29.1",
+  "version": "1.29.2",
   "description": "High-Performance 3D & HDR/EXR File Browser and Inspector for CG & VFX Artists",
   "type": "module",
   "repository": {
@@ -23,6 +23,7 @@
     "version:check": "node scripts/version-check.js",
     "updater:keygen": "node scripts/updater.js keygen",
     "updater:sign": "node scripts/updater.js sign",
+    "sign:status": "node scripts/sign-windows.mjs --status",
     "test:achievements": "node --test test/achievements.test.mjs"
   },
   "keywords": [

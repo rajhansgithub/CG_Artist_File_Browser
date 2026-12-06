@@ -166,6 +166,7 @@ We follow an iterative release cadence with standalone testable builds for each 
 - [x] **v1.0.9**: Multi-threaded folder indexing (Rayon), native Rust thumbnail pipeline (HDR, EXR, TIFF, TGA, PNG, JPEG, WebP, BMP), raw IPC ArrayBuffer streaming, and Hold-E exposure EV grading in HDR/EXR inspector.
 - [x] **v1.0.10**: Seamless viewport lifecycle management — auto-closes any open asset viewer when navigating to folders from sidebar, pinned favorites, drives, or breadcrumbs.
 - [x] **v1.28.0**: Farm & dailies look: Dark / Light / System with a picked accent colour, a new app icon, series strips and version numerals on tiles, version stack in the Inspector, slate and burn-ins, and a Jobs list.
+- [x] **v1.29.2**: The installer and uninstaller show the app icon, the files carry publisher and copyright details, and the build is ready for code signing (no more "Unknown publisher" once a certificate is added).
 - [x] **v1.29.1**: The app icon in Indigo, and Windows now refreshes its cached shortcut icons after an update.
 - [x] **v1.29.0**: Clean & tactile look: studio palette with an Indigo accent, Geist fonts, Exploded folder tiles, a filmstrip pill under the viewers, sidebar hide (`Ctrl` + `B`), quiet UI sounds and Settings > Sound.
 - [ ] **v1.0.11**: Next patch release (bug fixes, small UI adjustments, dependency updates, and maintenance).

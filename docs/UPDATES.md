@@ -25,6 +25,9 @@ file it names.
 
 ## The signing key (once per app)
 
+(This key is only for updates. The Windows "Unknown publisher" warning needs a code signing certificate: see
+[CODE-SIGNING.md](CODE-SIGNING.md).)
+
 ```
 npm run updater:keygen
 ```

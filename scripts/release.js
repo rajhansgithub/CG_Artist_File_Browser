@@ -3,6 +3,7 @@ import path from 'path';
 import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { checkKey, githubRepoOf } from './updater.js';
+import { loadSigningConfig, describe as describeSigning } from './sign-windows.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -120,6 +121,11 @@ try {
   execSync('npm run build', { cwd: rootDir, stdio: 'inherit' });
 }
 
+// Code signing (Authenticode) happens inside tauri build through scripts/sign-windows.mjs. Say which setup was used.
+const signing = loadSigningConfig();
+if (signing) console.log(`\n🔏 Code signing: ${describeSigning(signing)}`);
+else console.warn('\n⚠️ Code signing is not set up: Windows will show "Unknown publisher" for this release. See docs/CODE-SIGNING.md.');
+
 // Check the built files before anything is committed or pushed.
 const setupAsset = path.join(rootDir, 'release', `CG-Artist-File-Browser-Setup-v${cleanVersion}.exe`);
 const portableAsset = path.join(rootDir, 'release', `CG-Artist-File-Browser-v${cleanVersion}-Portable.exe`);
@@ -146,10 +152,22 @@ try {
     cwd: rootDir,
     stdio: 'inherit'
   });
-  execSync(`git commit -m "chore(release): bump version to ${cleanVersion}"`, {
-    cwd: rootDir,
-    stdio: 'inherit'
-  });
+  // The version may already be on main (bumped in the pull request): then there is nothing to commit, only to tag.
+  let staged = true;
+  try {
+    execSync('git diff --cached --quiet', { cwd: rootDir });
+    staged = false;
+  } catch {
+    // exit code 1: there are staged changes
+  }
+  if (staged) {
+    execSync(`git commit -m "chore(release): bump version to ${cleanVersion}"`, {
+      cwd: rootDir,
+      stdio: 'inherit'
+    });
+  } else {
+    console.log('✓ Version files already committed, nothing new to commit');
+  }
   execSync(`git tag -a ${tag} -m "Release ${tag}"`, {
     cwd: rootDir,
     stdio: 'inherit'
