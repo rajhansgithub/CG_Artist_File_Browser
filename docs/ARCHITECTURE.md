@@ -346,7 +346,8 @@ Local_WebFileBrowser_Tauri/
 │   ├── Cargo.toml                 # Rust dependencies (tauri, rayon, image, exr, sysinfo)
 │   └── tauri.conf.json            # Window dimensions, bundle targets, asset protocol
 ├── scripts/
-│   └── make-icons.mjs             # Renders the app mark (Indigo on graphite) into src-tauri/icons (png, ico, icns); run it again after changing utils/appMark.js
+│   ├── make-icons.mjs             # Renders the app mark (Indigo on graphite) into src-tauri/icons (png, ico, icns, installer sidebar); run it again after changing utils/appMark.js
+│   └── sign-windows.mjs           # Authenticode signing hook for tauri build (no-op until a certificate is set up, see docs/CODE-SIGNING.md)
 ├── package.json                   # Pure Tauri scripts and dependencies
 ├── vite.config.mjs                # Vite build configuration
 └── README.md                      # Public documentation and versioned roadmap
@@ -419,7 +420,7 @@ git remote set-url origin https://github.com/rajhansgithub/CG_Artist_File_Browse
 
 All agents (**Antigravity**, **Claude Code**) and human contributors must strictly adhere to **Semantic Versioning (`MAJOR.MINOR.PATCH`)** when determining the next release version.
 
-**Current release version:** `1.29.1`
+**Current release version:** `1.29.2`
 
 `npm run version:check` (also run in CI) fails unless `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and the line above all carry the same plain `MAJOR.MINOR.PATCH` version.
 

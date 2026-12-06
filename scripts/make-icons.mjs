@@ -1,5 +1,6 @@
 // Renders the app mark (src/utils/appMark.js) into the Windows and Tauri icon files in src-tauri/icons:
-// 32x32.png, 128x128.png, 128x128@2x.png, icon.png, icon.ico (16 to 256) and icon.icns.
+// 32x32.png, 128x128.png, 128x128@2x.png, icon.png, icon.ico (16 to 256) and icon.icns, plus installer-sidebar.bmp:
+// the 164 x 314 picture on the Windows installer's Welcome and Finish pages (the mark on graphite).
 // The mark is drawn in the default Indigo on a graphite plate (1.29.1; it was Lime on charcoal in 1.28.0). 16 px uses the pixel version, 24 and 32 px the
 // small 16-dot grid, bigger sizes a finer grid. Needs only Node: it has its own tiny rasterizer and PNG writer.
 //
@@ -177,6 +178,49 @@ function icns(entries) {
   return Buffer.concat([h, ...parts]);
 }
 
+// ---- installer sidebar (24-bit BMP, what NSIS wants) ---------------------------------------------------------
+function sidebarBmp(w, h, markSize, top) {
+  const mark = render(markSize, 3, variantFor(markSize)); // straight RGBA
+  const left = Math.round((w - markSize) / 2);
+  const px = (x, y) => {
+    let c = PLATE;
+    const mx = x - left;
+    const my = y - top;
+    if (mx >= 0 && my >= 0 && mx < markSize && my < markSize) {
+      const o = (my * markSize + mx) * 4;
+      const a = mark[o + 3] / 255;
+      c = [0, 1, 2].map(k => Math.round(mark[o + k] * a + PLATE[k] * (1 - a)));
+    }
+    // a thin Indigo line near the bottom
+    if (y >= h - 26 && y < h - 24 && x >= 24 && x < w - 24) c = COLORS.acc;
+    return c;
+  };
+  const rowLen = Math.ceil((w * 3) / 4) * 4;
+  const data = Buffer.alloc(rowLen * h);
+  for (let y = 0; y < h; y++) {
+    const row = (h - 1 - y) * rowLen; // bottom-up
+    for (let x = 0; x < w; x++) {
+      const [r, g, b] = px(x, y);
+      data[row + x * 3] = b;
+      data[row + x * 3 + 1] = g;
+      data[row + x * 3 + 2] = r;
+    }
+  }
+  const head = Buffer.alloc(54);
+  head.write('BM', 0, 'ascii');
+  head.writeUInt32LE(54 + data.length, 2);
+  head.writeUInt32LE(54, 10);
+  head.writeUInt32LE(40, 14);
+  head.writeInt32LE(w, 18);
+  head.writeInt32LE(h, 22);
+  head.writeUInt16LE(1, 26);
+  head.writeUInt16LE(24, 28);
+  head.writeUInt32LE(data.length, 34);
+  head.writeInt32LE(2835, 38);
+  head.writeInt32LE(2835, 42);
+  return Buffer.concat([head, data]);
+}
+
 fs.mkdirSync(outDir, { recursive: true });
 const write = (name, data) => {
   fs.writeFileSync(path.join(outDir, name), data);
@@ -188,3 +232,4 @@ write('128x128@2x.png', pngFor(256));
 write('icon.png', pngFor(512));
 write('icon.ico', ico([16, 24, 32, 48, 64, 128, 256]));
 write('icon.icns', icns([['icp4', 16], ['icp5', 32], ['icp6', 64], ['ic07', 128], ['ic08', 256], ['ic09', 512], ['ic10', 1024]]));
+write('installer-sidebar.bmp', sidebarBmp(164, 314, 112, 64));

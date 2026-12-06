@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "CG Artist File Browser",
-  "version": "1.29.1",
+  "version": "1.29.2",
   "identifier": "com.cg.artistfilebrowser",
   "build": {
     "frontendDist": "../dist",
@@ -39,6 +39,12 @@
       "deb",
       "appimage"
     ],
+    "publisher": "Emulsion Labs",
+    "copyright": "© 2026 Emulsion Labs",
+    "homepage": "https://github.com/rajhansgithub/CG_Artist_File_Browser",
+    "category": "GraphicsAndDesign",
+    "shortDescription": "3D, HDR/EXR, image, video and sequence file browser for CG and VFX artists",
+    "longDescription": "A fast file browser for CG and VFX artists: thumbnails and viewers for 3D models, HDR/EXR, images, image sequences, video, audio and PDF, with compare, versions and batch tools.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -47,8 +53,18 @@
       "icons/icon.ico"
     ],
     "windows": {
+      "signCommand": {
+        "cmd": "node",
+        "args": [
+          "../scripts/sign-windows.mjs",
+          "%1"
+        ]
+      },
       "nsis": {
-        "installMode": "currentUser"
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "icons/installer-sidebar.bmp"
       }
     }
   },

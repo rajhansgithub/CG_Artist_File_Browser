@@ -2,11 +2,17 @@
 title: Release notes
 layer: shared
 nav: Release notes
-summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.29.1.
+summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.29.2.
 order: 2
 ---
 
-The current version is **1.29.1**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+The current version is **1.29.2**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+
+## A trusted-looking installer (1.29.2)
+
+- The installer and the uninstaller now show the app icon instead of the generic installer icon, and the installer's Welcome and Finish pages show the app mark.
+- The program files carry full details: publisher Emulsion Labs, a copyright line, a description and a home page. Windows shows them in the file's Properties and in Settings > Apps.
+- The build can now sign the app, the installer and the uninstaller with a code signing certificate, so Windows names the publisher instead of "Unknown publisher". It switches on once a certificate is set up.
 
 ## App icon in Indigo (1.29.1)
 

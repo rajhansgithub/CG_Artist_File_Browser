@@ -29,6 +29,10 @@ __pycache__/
 # Update signing keys (kept outside the repo, see docs/UPDATES.md; never commit one)
 *.key
 *.key.pub
+# Code signing certificates and settings (kept outside the repo, see docs/CODE-SIGNING.md; never commit one)
+*.pfx
+*.p12
+*-signing.json
 
 # Logs
 logs/
@@ -55,3 +59,5 @@ ehthumbs.db
 temp_patch/
 AssetStudioCache/
 emulsion-share/
+# Offline copies of design artifacts, kept on the PC only
+artifacts-html/
