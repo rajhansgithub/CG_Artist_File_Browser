@@ -61,3 +61,9 @@ AssetStudioCache/
 emulsion-share/
 # Offline copies of design artifacts, kept on the PC only
 artifacts-html/
+# mpv DLLs, fetched by `npm run mpv:setup` (docs/MPV.md); the licence files next to them are tracked
+src-tauri/lib/*.dll
+src-tauri/lib/*.so
+src-tauri/lib/*.dylib
+src-tauri/lib/temp/
+src-tauri/lib/MPV-BUILD.txt

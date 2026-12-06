@@ -6,8 +6,8 @@
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
-    "beforeDevCommand": "npm run dev:vite",
-    "beforeBuildCommand": "npm run build"
+    "beforeDevCommand": "node scripts/mpv-setup.mjs && npm run dev:vite",
+    "beforeBuildCommand": "node scripts/mpv-setup.mjs --strict && npm run build"
   },
   "app": {
     "windows": [
@@ -19,7 +19,8 @@
         "minWidth": 1000,
         "minHeight": 700,
         "resizable": true,
-        "fullscreen": false
+        "fullscreen": false,
+        "transparent": true
       }
     ],
     "security": {
@@ -34,6 +35,9 @@
   },
   "bundle": {
     "active": true,
+    "resources": [
+      "lib/*"
+    ],
     "targets": [
       "nsis",
       "deb",
