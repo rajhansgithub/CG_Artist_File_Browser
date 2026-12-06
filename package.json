@@ -24,7 +24,8 @@
     "updater:keygen": "node scripts/updater.js keygen",
     "updater:sign": "node scripts/updater.js sign",
     "sign:status": "node scripts/sign-windows.mjs --status",
-    "test:achievements": "node --test test/achievements.test.mjs"
+    "test:achievements": "node --test test/achievements.test.mjs",
+    "mpv:setup": "node scripts/mpv-setup.mjs --force"
   },
   "keywords": [
     "3d",
@@ -56,6 +57,7 @@
   "devDependencies": {
     "@tauri-apps/cli": "^2.12.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "tauri-plugin-libmpv-api": "0.3.2",
     "vite": "^8.3.1"
   }
 }

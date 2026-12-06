@@ -31,6 +31,9 @@ base64 = "0.22"
 exr = "1"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp", "hdr", "tga", "tiff"] }
 trash = "5"
+# mpv video engine: loads libmpv-wrapper.dll + libmpv-2.dll (LGPL builds, fetched by `npm run mpv:setup`) at run time
+# and draws video into the main window behind the web page (see docs/MPV.md)
+tauri-plugin-libmpv = "0.3.2"
 
 # Native drag of real files out of the window (OLE drag source) and the Explorer-compatible file clipboard, Windows only
 [target.'cfg(windows)'.dependencies]

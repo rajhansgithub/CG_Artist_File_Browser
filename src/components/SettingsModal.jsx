@@ -18,7 +18,8 @@ import {
   Box,
   ExternalLink,
   Database,
-  FileType
+  FileType,
+  Film
 } from 'lucide-react';
 import { APP_VERSION } from '../version.js';
 import { THEMES } from '../utils/themes.js';
@@ -30,6 +31,7 @@ import AppMark from './AppMark.jsx';
 import { setDailiesSettings, useDailiesSettings } from '../utils/dailies.js';
 import { DWELL_CHOICES, setHoverPreviewSettings, useHoverPreviewSettings } from '../utils/hoverPreview.js';
 import { SOUND_KITS, playSound, setSoundSettings, useSoundSettings } from '../utils/uiSound.js';
+import { setVideoEngineSettings, useMpvStatus, useVideoEngineSettings } from '../utils/mpvEngine.js';
 
 // The list on the left: one entry per section, a click scrolls to it
 const SECTIONS = [
@@ -37,6 +39,7 @@ const SECTIONS = [
   { id: 'accent', label: 'Accent', icon: Droplet },
   { id: 'dailies', label: 'Dailies', icon: Clapperboard },
   { id: 'hover', label: 'Hover preview', icon: MousePointer2 },
+  { id: 'video', label: 'Video engine', icon: Film },
   { id: 'sound', label: 'Sound', icon: Volume2 },
   { id: 'updates', label: 'Updates', icon: Download },
   { id: 'achievements', label: 'Achievements', icon: Trophy },
@@ -56,6 +59,36 @@ const TRY_SOUNDS = [
   { id: 'fav', label: 'Star' },
   { id: 'done', label: 'Done' }
 ];
+
+const ENGINE_CHOICES = [
+  { value: 'builtin', label: 'Built-in (default)' },
+  { value: 'mpv', label: 'mpv' }
+];
+
+// Settings > Video engine: mpv (utils/mpvEngine.js, docs/MPV.md) or the web page's own <video>
+function VideoEngineSection() {
+  const { engine } = useVideoEngineSettings();
+  const { status, failed } = useMpvStatus();
+  let note = null;
+  if (engine === 'mpv' && failed) note = `mpv did not start, so videos use the built-in player until the app restarts. (${failed})`;
+  else if (engine === 'mpv' && status && !status.available)
+    note = 'The mpv files are not next to the app (the portable exe has none), so videos use the built-in player. The installer includes them.';
+  return (
+    <div data-sec="video" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>Video engine</label>
+      <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+        mpv plays almost any video in the full viewer: ProRes, DNxHR, HEVC, AV1, MKV, AVI and more, with exact frame steps. The
+        built-in player only plays what the web view can (mostly H.264 MP4 and WebM). Quick Look and hover previews always use the
+        built-in player.
+      </div>
+      <ChoiceRow label="Full video viewer" choices={ENGINE_CHOICES} value={engine} onChange={(e) => setVideoEngineSettings({ engine: e })} />
+      {note && <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{note}</div>}
+      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+        mpv and FFmpeg are free software under the LGPL 2.1 or later. Their licences and source links are in the app's lib folder.
+      </div>
+    </div>
+  );
+}
 
 // Settings > Sound: the quiet clicks of utils/uiSound.js
 function SoundSection() {
@@ -402,6 +435,11 @@ export default function SettingsModal({ isOpen, onClose, theme, onThemeChange, o
               </>
             )}
           </div>
+
+          <div style={{ height: 1, background: 'var(--border-subtle)' }} />
+
+          {/* Video engine: mpv or the built-in player for the full video viewer (utils/mpvEngine.js) */}
+          <VideoEngineSection />
 
           <div style={{ height: 1, background: 'var(--border-subtle)' }} />
 

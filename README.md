@@ -45,6 +45,7 @@
 - A calmer **studio palette** (graphite and paper, Indigo accent by default) with colour only where it carries meaning: one colour per file type, coral / sky for Compare A / B, amber for stars.
 - **Geist** and **Geist Mono** fonts, bundled (SIL Open Font License). Frosted glass toolbar and filter dock.
 - **Exploded folder tiles**: real pictures from inside the folder float in layers; move across the tile to bring each to the front.
+- **mpv video engine (optional)**: Settings > Video engine > mpv plays ProRes, DNxHR, HEVC, AV1, MKV, AVI and more in the full video viewer with exact frame steps. Off by default. Uses an LGPL build of mpv/FFmpeg shipped as separate DLLs (see [docs/MPV.md](docs/MPV.md)).
 - **Viewer filmstrip**: a glass pill under every viewer (or `T`) slides up the folder's files; it starts hidden in 3D, video, sequences and audio and remembers your choice per viewer.
 - **Hide the sidebar** with `Ctrl` + `B`.
 - **Tactile sounds**: very quiet clicks, never on hover or scroll, silent while media plays. Settings > Sound: on / off, volume, three sets and a preview.

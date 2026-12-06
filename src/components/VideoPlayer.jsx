@@ -19,6 +19,7 @@ import { isQuickLookNavKey } from '../utils/quickLook';
 import { formatBytes, formatDuration, formatTimecode } from '../utils/formatHelpers';
 import { opened, watched } from '../achievements/observer.js';
 import BurnIns from './BurnIns';
+import { useMpvPlayer, useVideoEngine } from '../utils/mpvEngine';
 
 // Color Matrix computation for Channel soloing (RGB, R, G, B, Alpha, Lum) and Exposure EV
 function getVideoColorMatrix(channel, exposure) {
@@ -54,6 +55,12 @@ export default function VideoPlayer({
 }) {
   const videoRef = useRef(null);
   const containerRef = useRef(null);
+  const stageRef = useRef(null);
+
+  // 'mpv' (libmpv draws under the page, docs/MPV.md), 'builtin' (<video>), or 'pending' for a moment at first open.
+  // Quick Look's floating window always uses the built-in player.
+  const engine = useVideoEngine(floating);
+  const [mpvError, setMpvError] = useState(false);
 
   // Playback state
   const [isPlaying, setIsPlaying] = useState(false);
@@ -140,6 +147,7 @@ export default function VideoPlayer({
     setExposure(0);
     setZoomLevel(1.0);
     setActiveChannel('rgb');
+    setMpvError(false);
   }, [asset]);
 
   // Global mousemove and mouseup listeners for Exposure Drag (E), Zoom Drag (Z), and Timeline Scrubbing
@@ -248,6 +256,37 @@ export default function VideoPlayer({
     }
   };
 
+  const handleEnded = () => {
+    if (loopEnabled && loopIn !== null) {
+      videoRef.current.currentTime = loopIn;
+      videoRef.current.play().catch(() => {});
+    } else {
+      setIsPlaying(false);
+      watched('video', asset?.path);
+    }
+  };
+
+  // mpv engine: the same handlers as the <video> element's, through the <video>-like MpvMedia
+  const mpvHandlersRef = useRef(null);
+  mpvHandlersRef.current = {
+    loadedmetadata: handleLoadedMetadata,
+    timeupdate: handleTimeUpdate,
+    play: () => setIsPlaying(true),
+    pause: () => setIsPlaying(false),
+    ended: handleEnded,
+    error: () => setMpvError(true)
+  };
+  const mpvMedia = useMpvPlayer({
+    active: engine === 'mpv',
+    path: asset?.path,
+    stageRef,
+    handlersRef: mpvHandlersRef,
+    onMedia: (m, old) => {
+      if (m) videoRef.current = m;
+      else if (videoRef.current === old) videoRef.current = null; // a <video> that replaced it keeps its ref
+    }
+  });
+
   const togglePlay = () => {
     if (!videoRef.current) return;
     if (videoRef.current.paused) {
@@ -323,6 +362,23 @@ export default function VideoPlayer({
   // Capture uncompressed video snapshot frame (hotkey: S)
   const captureSnapshot = async () => {
     if (!videoRef.current) return;
+    if (engine === 'mpv') {
+      // mpv holds the decoded frame (with the exposure / channel filters); the page can't read native video
+      try {
+        const frameNum = Math.round(currentTime * fps);
+        const baseName = asset?.name ? asset.name.replace(/\.[^/.]+$/, '') : 'video';
+        const channelSuffix = activeChannel !== 'rgb' ? `_${activeChannel}` : '';
+        const expSuffix = exposure !== 0 ? `_ev${exposure >= 0 ? '+' : ''}${exposure.toFixed(1)}` : '';
+        const res = await videoRef.current.screenshot(`${baseName}_frame_${frameNum}${channelSuffix}${expSuffix}.png`);
+        if (res?.success) {
+          setSnapshotFeedback(true);
+          setTimeout(() => setSnapshotFeedback(false), 2000);
+        }
+      } catch (err) {
+        console.error('Failed to capture mpv frame grab:', err);
+      }
+      return;
+    }
     try {
       const v = videoRef.current;
       const canvas = document.createElement('canvas');
@@ -729,6 +785,21 @@ export default function VideoPlayer({
     }
   };
 
+  // mpv engine: exposure / channel solo as ffmpeg filters, fit mode and zoom as mpv's own sizing
+  useEffect(() => {
+    if (mpvMedia) mpvMedia.setLook(activeChannel, exposure);
+  }, [mpvMedia, activeChannel, exposure]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!mpvMedia || !stage) return undefined;
+    const apply = () => mpvMedia.setFit(fitMode, zoomLevel, stage.clientWidth, stage.clientHeight);
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, [mpvMedia, fitMode, zoomLevel, videoDims.width, videoDims.height]);
+
   return (
     <div ref={containerRef} className="media-viewer-container">
       {/* SVG Color Matrix Filter for Exposure & Channel Soloing */}
@@ -946,7 +1017,8 @@ export default function VideoPlayer({
 
       {/* Main Video Viewport Stage */}
       <div
-        className="media-viewport-stage"
+        ref={stageRef}
+        className={`media-viewport-stage${engine === 'mpv' ? ' mpv-stage' : ''}`}
         style={{
           overflow: fitMode === 'best' || fitMode === 'fill' ? (zoomLevel > 1.0 ? 'auto' : 'hidden') : 'auto',
           cursor: isEActive || isDraggingExposure
@@ -970,6 +1042,10 @@ export default function VideoPlayer({
           size={videoDims}
           floating={floating}
         />
+        {engine === 'mpv' && mpvError && (
+          <div className="mpv-error-note">mpv could not open this file.</div>
+        )}
+        {engine === 'builtin' && (
         <video
           ref={videoRef}
           autoPlay={floating}
@@ -982,17 +1058,10 @@ export default function VideoPlayer({
           onTimeUpdate={handleTimeUpdate}
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
-          onEnded={() => {
-            if (loopEnabled && loopIn !== null) {
-              videoRef.current.currentTime = loopIn;
-              videoRef.current.play().catch(() => {});
-            } else {
-              setIsPlaying(false);
-              watched('video', asset?.path);
-            }
-          }}
+          onEnded={handleEnded}
           playsInline
         />
+        )}
 
         {/* Guides Overlay */}
         {guideMode !== 'none' && (

@@ -11,6 +11,7 @@ mod file_info;
 mod file_labels;
 mod folder_icons;
 mod media_info;
+mod mpv_engine;
 mod network;
 mod network_login;
 mod open_url;
@@ -1705,6 +1706,8 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
+        // mpv video engine for the full video viewer (DLLs load lazily, on the first play)
+        .plugin(tauri_plugin_libmpv::init())
         .manage(app_update::UpdateState::default())
         .setup(|app| {
             if cfg!(debug_assertions) {
@@ -1786,7 +1789,8 @@ pub fn run() {
             app_update::update_info,
             app_update::update_check,
             app_update::update_install,
-            app_update::update_startup
+            app_update::update_startup,
+            mpv_engine::mpv_status
         ])
         .run(tauri::generate_context!())
         .expect("error while building tauri application");
