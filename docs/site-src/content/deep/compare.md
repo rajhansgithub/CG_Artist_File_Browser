@@ -34,4 +34,18 @@ When the two pictures have different sizes, **Align Features** (on by default) s
 
 ## Video and 3D
 
-Two videos compare the same way. `X` switches between A and B, `Space` plays and pauses, and the arrow keys step one frame (`Shift` with an arrow steps one second). Two 3D models compare in the same window, and `F` frames them. > **Note:** For 3D models the fourth key (diff) does nothing.
+Two videos compare the same way. `X` switches between A and B, `Space` plays and pauses, and the arrow keys step one frame (`Shift` with an arrow steps one second). Two 3D models compare in the same window, and `F` frames them.
+
+### Sound of two videos
+
+The sound is off at first. Press **A** or **B** next to the speaker to hear only that clip, and press it again to turn the sound off. `M` turns the sound on and off, and `S` switches to the other clip while they play. A clip without sound has its letter greyed out.
+
+The strip above the timeline shows both sounds, A in coral and B in sky. The clip you hear is drawn stronger. Three buttons at the right pick what it shows, and pressing the active one hides the strip:
+
+- **Loudness curve**: how loud each clip is over time, on one scale, so the louder clip sits higher.
+- **Waveform**: A above B. With **B offset** you can line up two takes by their peaks.
+- **Frequencies at the playhead**: what sounds right now, low notes at the left and high notes at the right. A clip that lost its high end drops off early.
+
+Click or drag in the curve or the waveform to move through both clips.
+
+> **Note:** For 3D models the fourth key (diff) does nothing.

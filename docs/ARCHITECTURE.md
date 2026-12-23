@@ -95,6 +95,7 @@ The Rust backend is defined in [`src-tauri/src/lib.rs`](../src-tauri/src/lib.rs)
 | `get_item_details` | `target_path` | `FileItem` | Resolves single item size, modified timestamp, category, and extension. |
 | `read_file_buffer` | `file_path` | `Vec<u8>` | Streams raw binary files into JavaScript as `ArrayBuffer` without JSON/Base64 overhead. |
 | `read_file_range` | `file_path`, `start`, `length` | `Vec<u8>` | Reads a byte range as an `ArrayBuffer`; the EXR viewer reads just the header with it. |
+| `decode_clip_audio` / `cancel_clip_audio` | `file_path`, `job_id` / `job_id` | `Vec<u8>` / `()` | Sound of a video clip as mono samples for the video compare (`symphonia` crate, streamed packet by packet): sample rate (`u32`, 0 = no sound), then `i16` samples, moved by the MP4 edit list so they line up with the picture. An error sends the viewer to the webview's own decoder. |
 | `decode_exr_rgba` | `file_path`, `r`, `g`, `b`, `a?`, `prefer_half?` | `Vec<u8>` | Decodes the named EXR channels on all cores (`exr` crate) into interleaved RGBA, bottom row first: half float when the channels are all half and `prefer_half` is set, otherwise float32. An error sends the viewer to the JavaScript loader. |
 | `generate_thumbnail` | `file_path` | `Option<String>` | High-speed Rust-native thumbnail decoding and disk caching. |
 | `save_thumbnail` | `file_path`, `data_url` | `String` | Saves a client-side rendered thumbnail to disk cache. |
@@ -178,6 +179,7 @@ The Rust backend is defined in [`src-tauri/src/lib.rs`](../src-tauri/src/lib.rs)
 - Difference blend mode with gain multiplier.
 - Instant A/B toggle flipping.
 - Synchronized pan and zoom.
+- **Video sound** ([`CompareVideoTransport.jsx`](../src/components/CompareVideoTransport.jsx), [`CompareAudioLane.jsx`](../src/components/CompareAudioLane.jsx), [`clipAudio.js`](../src/utils/clipAudio.js)): one clip is heard at a time and it is the playback clock, so only the clip you do not hear is ever nudged back in step. The lane draws from the decoded samples (loudness curve, waveform, or an FFT at the playhead) and never touches the `<video>` audio path. The chosen view is kept in `localStorage` (`cg_artist_compare_audio_view`).
 
 ### 🗂️ Folder Views (Large icons / Details)
 - **View switcher** (breadcrumb bar, right side) toggles between **Large icons** (the thumbnail grid, default) and **Details** (an Explorer-style list with Name, Date modified, Type and Size columns). The choice is remembered in `localStorage` (`cg_artist_folder_view`). Details rows load no thumbnails, so very large folders stay light, and clicking a column header sorts by it (see Sorting below).
@@ -332,6 +334,7 @@ Local_WebFileBrowser_Tauri/
 │   ├── src/
 │   │   ├── drag_out.rs            # Native drag-out: OLE file drag from the grid into other apps (Windows)
 │   │   ├── folder_icons.rs        # Folder icon store (portable-aware) and Windows desktop.ini icon export
+│   │   ├── clip_audio.rs          # Sound of a video clip as samples (video compare)
 │   │   ├── exr_view.rs            # Native multi-core EXR decode for the viewer
 │   │   ├── lib.rs                 # Rust IPC commands, drive scan, config storage
 │   │   ├── app_update.rs          # In-app updates: signed check/download, installer run, portable exe swap with rollback
@@ -420,7 +423,7 @@ git remote set-url origin https://github.com/rajhansgithub/CG_Artist_File_Browse
 
 All agents (**Antigravity**, **Claude Code**) and human contributors must strictly adhere to **Semantic Versioning (`MAJOR.MINOR.PATCH`)** when determining the next release version.
 
-**Current release version:** `1.29.2`
+**Current release version:** `1.30.0`
 
 `npm run version:check` (also run in CI) fails unless `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and the line above all carry the same plain `MAJOR.MINOR.PATCH` version.
 

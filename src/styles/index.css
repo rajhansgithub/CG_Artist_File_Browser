@@ -2051,6 +2051,105 @@ select option {
   border-color: var(--border-medium);
 }
 
+/* Video compare: which clip you hear, and its sound over the timeline (A coral, B sky) */
+.cmp-audio-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding: 2px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.cmp-audio-group button {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font: 700 11px var(--font-mono);
+  cursor: pointer;
+  transition: background-color 0.12s ease-out, color 0.12s ease-out;
+}
+
+.cmp-audio-group button:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.cmp-audio-group button.on {
+  background: var(--bg-active);
+  color: var(--text-main);
+}
+
+.cmp-audio-group button.slot.a {
+  color: var(--c-coral);
+}
+
+.cmp-audio-group button.slot.b {
+  color: var(--c-sky);
+}
+
+.cmp-audio-group button.slot.a.on {
+  background: var(--c-coral);
+  color: var(--bg);
+}
+
+.cmp-audio-group button.slot.b.on {
+  background: var(--c-sky);
+  color: var(--bg);
+}
+
+.cmp-audio-group button:disabled,
+.cmp-audio-group input:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.cmp-audio-group input {
+  width: 56px;
+  margin: 0 6px 0 4px;
+}
+
+.cmp-audio-lane {
+  position: relative;
+  width: 100%;
+  color: var(--text-main);
+  touch-action: none;
+}
+
+.cmp-audio-lane.seekable {
+  cursor: pointer;
+}
+
+.cmp-audio-lane canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* a quiet line until the sound is decoded */
+.cmp-audio-lane.loading::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--border-strong);
+  animation: cmp-audio-wait 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes cmp-audio-wait {
+  from { opacity: 0.25; }
+  to { opacity: 0.9; }
+}
+
 /* Video Guides & Safe Areas */
 .video-guides-overlay {
   position: absolute;

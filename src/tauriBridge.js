@@ -375,6 +375,14 @@ export function setupTauriBridge() {
       return bytes instanceof ArrayBuffer ? bytes : new Uint8Array(bytes).buffer;
     },
 
+    // Sound of a video clip as mono samples: sample rate (u32, 0 = no sound), then i16 samples.
+    // Rejects when the webview should decode it instead, or when the job was cancelled.
+    decodeClipAudio: async (filePath, jobId) => {
+      const bytes = await invoke('decode_clip_audio', { filePath, jobId });
+      return bytes instanceof ArrayBuffer ? bytes : new Uint8Array(bytes).buffer;
+    },
+    cancelClipAudio: (jobId) => invoke('cancel_clip_audio', { jobId }),
+
     getItemDetails: async (filePath) => {
       return await invoke('get_item_details', { targetPath: filePath });
     },

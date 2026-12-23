@@ -403,6 +403,49 @@ fn parse_moov(moov: &[u8]) -> MediaInfo {
     info
 }
 
+// Seconds to add to the timestamps of an MP4's audio track to get the time it plays at, from the track's edit list:
+// an empty edit holds the sound back, and the first real edit skips the encoder's lead-in.
+fn moov_audio_offset(moov: &[u8]) -> Option<f64> {
+    let timescale = |header: &BoxRef| if header.body.first() == Some(&1) { be32(header.body, 20) } else { be32(header.body, 12) };
+    let top = boxes(moov);
+    let movie_scale = find(&top, b"mvhd").and_then(timescale).filter(|s| *s > 0)?;
+    for trak in top.iter().filter(|b| &b.kind == b"trak") {
+        let trak_boxes = boxes(trak.body);
+        let Some(mdia) = find(&trak_boxes, b"mdia") else { continue };
+        let mdia_boxes = boxes(mdia.body);
+        if find(&mdia_boxes, b"hdlr").and_then(|h| h.body.get(8..12)) != Some(b"soun") {
+            continue;
+        }
+        let media_scale = find(&mdia_boxes, b"mdhd").and_then(timescale).filter(|s| *s > 0)?;
+        let edits = boxes(find(&trak_boxes, b"edts")?.body);
+        let list = find(&edits, b"elst")?.body;
+        let wide = list.first() == Some(&1);
+        let mut offset = 0.0;
+        for i in 0..be32(list, 4)?.min(64) as usize {
+            let (duration, media_time) = if wide {
+                (be64(list, 8 + i * 20)?, be64(list, 16 + i * 20)? as i64)
+            } else {
+                (be32(list, 8 + i * 12)? as u64, be32(list, 12 + i * 12)? as i32 as i64)
+            };
+            if media_time >= 0 {
+                return Some(offset - media_time as f64 / media_scale as f64);
+            }
+            offset += duration as f64 / movie_scale as f64;
+        }
+        return None;
+    }
+    None
+}
+
+/// See `moov_audio_offset`. 0 for a file without an edit list, or that is no MP4 or MOV.
+pub fn mp4_audio_offset(path: &Path) -> f64 {
+    std::fs::File::open(path)
+        .ok()
+        .and_then(|mut f| read_top_level_box(&mut f, b"moov", MAX_MOOV_BYTES))
+        .and_then(|moov| moov_audio_offset(&moov))
+        .unwrap_or(0.0)
+}
+
 fn read_mp4<R: Read + Seek>(r: &mut R) -> Option<MediaInfo> {
     let moov = read_top_level_box(r, b"moov", MAX_MOOV_BYTES)?;
     Some(parse_moov(&moov))
@@ -1140,6 +1183,21 @@ mod tests {
         let ftyp = mp4_box(b"ftyp", b"isom\0\0\0\0isom");
         let mdat = mp4_box(b"mdat", &[0u8; 1000]);
         if moov_first { [ftyp, moov, mdat].concat() } else { [ftyp, mdat, moov].concat() }
+    }
+
+    #[test]
+    fn mp4_edit_list_gives_the_audio_offset() {
+        let header = |scale: u32| [&[0u8; 12][..], &scale.to_be_bytes(), &[0; 4]].concat();
+        let edit = |duration: u32, media_time: i32| [duration.to_be_bytes(), media_time.to_be_bytes(), [0, 1, 0, 0]].concat();
+        let moov = |edits: Vec<Vec<u8>>| {
+            let list = [&[0u8; 4][..], &(edits.len() as u32).to_be_bytes(), &edits.concat()].concat();
+            let mdia = [mp4_box(b"mdhd", &header(48000)), mp4_box(b"hdlr", b"\0\0\0\0\0\0\0\0soun")].concat();
+            let trak = [mp4_box(b"edts", &mp4_box(b"elst", &list)), mp4_box(b"mdia", &mdia)].concat();
+            [mp4_box(b"mvhd", &header(1000)), mp4_box(b"trak", &trak)].concat()
+        };
+        assert_eq!(moov_audio_offset(&moov(vec![edit(2000, -1), edit(3000, 0)])), Some(2.0));
+        assert_eq!(moov_audio_offset(&moov(vec![edit(3000, 24000)])), Some(-0.5));
+        assert_eq!(moov_audio_offset(&moov(vec![])), None);
     }
 
     #[test]
