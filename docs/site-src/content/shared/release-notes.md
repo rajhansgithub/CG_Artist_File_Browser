@@ -2,11 +2,18 @@
 title: Release notes
 layer: shared
 nav: Release notes
-summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.29.2.
+summary: What has been added and fixed, grouped by area, in plain words. The current version is 1.30.0.
 order: 2
 ---
 
-The current version is **1.29.2**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+The current version is **1.30.0**. This list groups the changes by what you see in the app. Version numbers for each release are in the project's history on GitHub.
+
+## Sound in the video compare (1.30.0)
+
+- When you compare two videos you can now listen to either one: press **A** or **B** next to the speaker to hear only that clip. `M` turns the sound on and off, `S` switches to the other clip, and there is a volume slider. The sound is off until you turn it on.
+- The sound of both clips shows above the timeline, A in coral and B in sky, with the clip you hear drawn stronger. Pick a loudness curve, the waveform, or the frequencies at the playhead. Click or drag in the curve or the waveform to move through the clips.
+- **B offset** moves B's sound along with its picture, so two takes can be lined up by their waveforms.
+- Fixed: with a negative B offset, playback jumped past the start and got stuck.
 
 ## A trusted-looking installer (1.29.2)
 

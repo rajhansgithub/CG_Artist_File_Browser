@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 mod achievements;
 mod app_update;
 mod batch_convert;
+mod clip_audio;
 mod drag_out;
 mod duplicates;
 mod exr_view;
@@ -1737,6 +1738,8 @@ pub fn run() {
             read_file_buffer,
             read_file_range,
             decode_exr_rgba,
+            clip_audio::decode_clip_audio,
+            clip_audio::cancel_clip_audio,
             show_in_folder,
             open_external,
             rename_item,

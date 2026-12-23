@@ -183,7 +183,9 @@ export const SHORTCUT_GROUPS = [
       { keys: [['R']], action: 'Reset the view (F also does it for 3D models)' },
       { keys: [['Space']], action: 'Play / pause the video compare' },
       { keys: [['Left'], ['Right']], action: 'Step one frame in the video compare (Shift: one second)' },
-      { keys: [['Home']], action: 'Back to the start of the video compare' }
+      { keys: [['Home']], action: 'Back to the start of the video compare' },
+      { keys: [['M']], action: 'Sound on / off in the video compare' },
+      { keys: [['S']], action: 'Listen to the other clip in the video compare' }
     ]
   },
   {

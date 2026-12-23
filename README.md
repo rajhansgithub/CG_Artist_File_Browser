@@ -76,6 +76,7 @@
   - `Key 3`: Difference Blend Mode
   - `Key 4`: Overlay Blend Mode with opacity slider
   - `Key 5`: Instant A/B Toggle Flips
+- **Video sound**: Listen to clip A or clip B alone while both play in step, and see both sounds over the timeline as a loudness curve, a waveform or live frequencies.
 
 ### 🧱 Arnold `.tx` & RenderMan `.tex` Texture Viewer
 - **Opens render textures directly** (straight onto the "In the render" view, with a Texture tab for browsing levels): the mip levels, tiles and channels of `.tx` and `.tex` files, with grid thumbnails read from a small mip level so big folders stay fast.
@@ -166,6 +167,7 @@ We follow an iterative release cadence with standalone testable builds for each 
 - [x] **v1.0.9**: Multi-threaded folder indexing (Rayon), native Rust thumbnail pipeline (HDR, EXR, TIFF, TGA, PNG, JPEG, WebP, BMP), raw IPC ArrayBuffer streaming, and Hold-E exposure EV grading in HDR/EXR inspector.
 - [x] **v1.0.10**: Seamless viewport lifecycle management — auto-closes any open asset viewer when navigating to folders from sidebar, pinned favorites, drives, or breadcrumbs.
 - [x] **v1.28.0**: Farm & dailies look: Dark / Light / System with a picked accent colour, a new app icon, series strips and version numerals on tiles, version stack in the Inspector, slate and burn-ins, and a Jobs list.
+- [x] **v1.30.0**: Sound in the video compare: listen to A or B alone, and see both as a loudness curve, a waveform or live frequencies.
 - [x] **v1.29.2**: The installer and uninstaller show the app icon, the files carry publisher and copyright details, and the build is ready for code signing (no more "Unknown publisher" once a certificate is added).
 - [x] **v1.29.1**: The app icon in Indigo, and Windows now refreshes its cached shortcut icons after an update.
 - [x] **v1.29.0**: Clean & tactile look: studio palette with an Indigo accent, Geist fonts, Exploded folder tiles, a filmstrip pill under the viewers, sidebar hide (`Ctrl` + `B`), quiet UI sounds and Settings > Sound.
@@ -218,6 +220,8 @@ We follow an iterative release cadence with standalone testable builds for each 
 ## 📄 License
 
 Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
+
+The sound of video clips is read with [Symphonia](https://github.com/pdeljanov/Symphonia), used unmodified under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/).
 
 ---
 

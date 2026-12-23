@@ -565,7 +565,7 @@ export default function CompareView({
             style={{
               padding: '2px 6px',
               borderRadius: 3,
-              background: '#ffffff',
+              background: 'var(--c-coral)',
               color: '#000000',
               fontWeight: 800,
               fontSize: 11
@@ -643,7 +643,7 @@ export default function CompareView({
             style={{
               padding: '2px 6px',
               borderRadius: 3,
-              background: '#888888',
+              background: 'var(--c-sky)',
               color: '#000000',
               fontWeight: 800,
               fontSize: 11
@@ -999,15 +999,15 @@ export default function CompareView({
                     gap: 3
                   }}
                 >
-                  <span style={{ color: '#ffffff' }}>A</span>
+                  <span style={{ color: 'var(--c-coral)' }}>A</span>
                   <span style={{ color: '#666666', fontSize: 10 }}>|</span>
-                  <span style={{ color: '#888888' }}>B</span>
+                  <span style={{ color: 'var(--c-sky)' }}>B</span>
                 </div>
               </div>
 
               {/* Floating Metadata Badges */}
               <div className="compare-badge-overlay" style={{ top: 14, left: 14 }}>
-                <span style={{ fontWeight: 800, color: '#ffffff', marginRight: 4 }}>[A]</span>
+                <span style={{ fontWeight: 800, color: 'var(--c-coral)', marginRight: 4 }}>[A]</span>
                 <span>{assetA?.name}</span>
                 <span style={{ color: '#888888', marginLeft: 6 }}>
                   {slotInfo('A')}
@@ -1015,7 +1015,7 @@ export default function CompareView({
               </div>
 
               <div className="compare-badge-overlay" style={{ top: 14, right: 14 }}>
-                <span style={{ fontWeight: 800, color: '#888888', marginRight: 4 }}>[B]</span>
+                <span style={{ fontWeight: 800, color: 'var(--c-sky)', marginRight: 4 }}>[B]</span>
                 <span>{assetB?.name}</span>
                 <span style={{ color: '#888888', marginLeft: 6 }}>
                   {slotInfo('B')}
@@ -1040,7 +1040,7 @@ export default function CompareView({
               {/* Left Viewport: Asset A */}
               <div style={{ position: 'relative', overflow: 'hidden', background: '#080808' }}>
                 <div className="compare-badge-overlay" style={{ top: 12, left: 12 }}>
-                  <span style={{ fontWeight: 800, color: '#ffffff', marginRight: 4 }}>[A]</span>
+                  <span style={{ fontWeight: 800, color: 'var(--c-coral)', marginRight: 4 }}>[A]</span>
                   <span>{assetA?.name}</span>
                   <span style={{ color: '#888888', marginLeft: 6 }}>
                     {slotInfo('A')}
@@ -1059,7 +1059,7 @@ export default function CompareView({
               {/* Right Viewport: Asset B */}
               <div style={{ position: 'relative', overflow: 'hidden', background: '#080808' }}>
                 <div className="compare-badge-overlay" style={{ top: 12, left: 12 }}>
-                  <span style={{ fontWeight: 800, color: '#888888', marginRight: 4 }}>[B]</span>
+                  <span style={{ fontWeight: 800, color: 'var(--c-sky)', marginRight: 4 }}>[B]</span>
                   <span>{assetB?.name}</span>
                   <span style={{ color: '#888888', marginLeft: 6 }}>
                     {slotInfo('B')}
@@ -1224,12 +1224,12 @@ export default function CompareView({
               {compareMode === 'split' && (
                 <>
                   <div className="compare-badge-overlay" style={{ top: 12, left: 12 }}>
-                    <span style={{ fontWeight: 800, color: '#ffffff', marginRight: 4 }}>[A]</span>
+                    <span style={{ fontWeight: 800, color: 'var(--c-coral)', marginRight: 4 }}>[A]</span>
                     <span>{assetA?.name}</span>
                     <span style={{ color: '#888888', marginLeft: 6 }}>{slotInfo('A')}</span>
                   </div>
                   <div className="compare-badge-overlay" style={{ top: 12, left: 'calc(50% + 12px)' }}>
-                    <span style={{ fontWeight: 800, color: '#888888', marginRight: 4 }}>[B]</span>
+                    <span style={{ fontWeight: 800, color: 'var(--c-sky)', marginRight: 4 }}>[B]</span>
                     <span>{assetB?.name}</span>
                     <span style={{ color: '#888888', marginLeft: 6 }}>{slotInfo('B')}</span>
                   </div>
@@ -1343,7 +1343,8 @@ export default function CompareView({
           ref={transportRef}
           videoARef={videoARef}
           videoBRef={videoBRef}
-          resetKey={`${assetA.path}|${assetB.path}`}
+          assetA={assetA}
+          assetB={assetB}
         />
       )}
 
@@ -1426,7 +1427,7 @@ export default function CompareView({
                       {isA && (
                         <span
                           style={{
-                            background: '#ffffff',
+                            background: 'var(--c-coral)',
                             color: '#000000',
                             fontWeight: 800,
                             fontSize: 9,
@@ -1440,7 +1441,7 @@ export default function CompareView({
                       {isB && (
                         <span
                           style={{
-                            background: '#888888',
+                            background: 'var(--c-sky)',
                             color: '#000000',
                             fontWeight: 800,
                             fontSize: 9,
